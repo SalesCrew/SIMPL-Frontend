@@ -17,7 +17,7 @@
 .personal-skeleton-card { min-width: 0; padding: 22px; border: 1px solid #e8ede5; border-radius: 16px; background: #fff; }
 .personal-skeleton-filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 14px; padding: 18px; margin-bottom: 17px; border: 1px solid #e8ede5; border-radius: 15px; background: #fff; }
 .personal-skeleton-filters > span { height: 39px; border-radius: 11px; }
-.personal-skeleton-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.personal-skeleton-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
 .personal-skeleton-label { height: 9px; width: 70%; max-width: 160px; }
 .personal-skeleton-value { height: 32px; width: 64px; margin: 18px 0 13px; border-radius: 7px; background: #e5ecdf; }
 .personal-skeleton-note { height: 8px; width: 84%; max-width: 290px; margin-top: 10px; }
@@ -56,3 +56,7 @@
   .personal-skeleton-grid { height: 180px; margin-left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .personal-skeleton-content { animation: none; } }
+
+@media(max-width:750px){.personal-skeleton-metrics>.personal-skeleton-card:last-child{grid-column:1/-1}}
+
+@media screen and (min-width:751px) and (max-width:1050px){.personal-skeleton-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}

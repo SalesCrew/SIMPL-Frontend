@@ -16,7 +16,7 @@ export function PersonalAnalyticsSkeleton() {
           <span className="personal-skeleton-block" />
         </div>
         <div className="personal-skeleton-metrics">
-          {[0, 1, 2, 3].map(index => <div className="personal-skeleton-card" key={index}>
+          {[0, 1, 2, 3, 4].map(index => <div className="personal-skeleton-card" key={index}>
             <span className="personal-skeleton-block personal-skeleton-label" />
             <span className="personal-skeleton-block personal-skeleton-value" />
             <span className="personal-skeleton-block personal-skeleton-note" />
