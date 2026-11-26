@@ -1,7 +1,7 @@
 import { monday } from './calendar-series.js';
 
 /** Current Vienna calendar week, independent of the report's historical date window.
- * Input is audited and already scoped to the selected label and special-card filters.
+ * Input is audited and already scoped to the selected label.
  * An archive-only fallback is not evidence of a real completion.
  */
 export function completedThisWeek(tasks, snapshotDay) {

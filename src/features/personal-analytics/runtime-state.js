@@ -8,12 +8,12 @@ export function restoreAnalyticsView({state,overlayState,data,weeks,projects,doc
  if(state.from>state.to)state.from=state.to;
  state.project=projects.includes(saved.project)?saved.project:'';
  if(['pace','cumulative','phases','flow'].includes(saved.progressMode))state.progressMode=saved.progressMode;
- for(const key of ['excludeSpecial','showRaw'])if(typeof saved[key]==='boolean')state[key]=saved[key];
+ if(typeof saved.showRaw==='boolean')state.showRaw=saved.showRaw;
  for(const key of ['search','detailDay'])if(typeof saved[key]==='string')state[key]=saved[key];
  if(Number.isInteger(saved.page)&&saved.page>=0)state.page=saved.page;
  if(typeof saved.historyStart==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(saved.historyStart)&&Number.isFinite(Date.parse(saved.historyStart+'T12:00:00Z')))state.historyStart=[data.meta.first_date,[saved.historyStart,data.meta.last_date].sort()[0]].sort().at(-1);
  for(const [id,key]of [['from-week','from'],['to-week','to'],['project-filter','project'],['progress-mode','progressMode'],['history-start','historyStart'],['task-search','search']])byId(id).value=state[key];
- byId('exclude-special').checked=state.excludeSpecial;byId('show-raw').checked=state.showRaw;
+ byId('show-raw').checked=state.showRaw;
  for(const button of document.querySelectorAll('[data-preset]'))button.classList.toggle('active',button.dataset.preset===preset);
  const allowed=['readCycleDaily','readCycle28','pace28','incomingPace','median8','open','openOld','cumulative','count','mean14','phaseChange','flowRatio','cohort7','cohort14','cohort28'];
  if(Array.isArray(overlay.selected))overlayState.selected=restoreReadCycleSelection(overlay.selected.filter(k=>allowed.includes(k)),overlay.readCycleDisplayVersion);

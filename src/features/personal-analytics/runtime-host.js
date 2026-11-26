@@ -40,7 +40,7 @@ export function createAnalyticsHost(host, markup, options) {
     host.querySelector('#snapshot').textContent='Live · Datenstand '+new Intl.DateTimeFormat('de-AT',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Vienna'}).format(new Date(options.snapshotAt))+' · jede Minute';
     const total=options.completedCount??0,open=options.openCount??0;host.querySelector('#intro').textContent='Development · '+total+' erledigt · '+open+' offen · gesamte verfügbare Historie';
     const archiveFallback=options.archiveFallbackCount||0;
-    if(archiveFallback){let note=host.querySelector('#archive-fallback-note');if(!note){note=ownerDocument.createElement('p');note.id='archive-fallback-note';note.className='coverage-note';host.querySelector('.quality-strip').after(note)}note.textContent=archiveFallback+' archivierte Karten ohne Fertig-Stempel: Das Archivdatum wird als gekennzeichnetes Ersatzdatum verwendet.';disclosure(note,'Archivdaten als Ersatzstempel')}
+    if(archiveFallback){let note=host.querySelector('#archive-fallback-note');if(!note){note=ownerDocument.createElement('p');note.id='archive-fallback-note';note.className='coverage-note';host.querySelector('#metrics').after(note)}note.textContent=archiveFallback+' archivierte Karten ohne Fertig-Stempel: Das Archivdatum wird als gekennzeichnetes Ersatzdatum verwendet.';disclosure(note,'Archivdaten als Ersatzstempel')}
   }
   listen(realm,'beforeprint',()=>{ownerDocument.body.dataset.personalAnalyticsPrint='true';});
   listen(realm,'afterprint',()=>{delete ownerDocument.body.dataset.personalAnalyticsPrint;});
