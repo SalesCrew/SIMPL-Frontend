@@ -45,6 +45,8 @@ import {
 } from "../types";
 import { orderedColumns, type Action } from "../domain";
 import { cardReadLabel } from "../card-review";
+import { UrgentTagPicker } from "../features/urgent/UrgentTagPicker";
+import type { WeekEnd } from "../features/urgent/deadline";
 
 const descriptionPlaceholders = [
   "Ein bisschen Kontext macht Zusammenarbeit leichter …",
@@ -100,12 +102,14 @@ export function CardEditor({
   editLabels,
   workspaceId,
   session,
+  urgency,
 }: EditorProps & {
   workspaceId: string;
   card?: Card;
   initialColumn?: string;
   editLabels: () => void;
   session?: CardEditSession;
+  urgency?: { deadline: string | null; onChange: (deadline: string | null) => void; today?: string; weekEnd?: WeekEnd };
 }) {
   const mutate = session?.mutate || generalMutate;
   const [title, setTitle] = useState(card?.title || "");
@@ -314,6 +318,7 @@ export function CardEditor({
               </button>
             </span>
             <div className="label-selector">
+              {urgency && <UrgentTagPicker value={urgency.deadline} onChange={urgency.onChange} today={urgency.today} weekEnd={urgency.weekEnd} disabled={busy || uploading || creationLocked} />}
               {state.labels.map((l) => (
                 <button
                   type="button"

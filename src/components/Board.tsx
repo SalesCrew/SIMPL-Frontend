@@ -33,6 +33,7 @@ import { orderedCards, orderedColumns, type Action } from "../domain";
 import { boardCollisionDetection, boardKeyboardCoordinates } from "../board-dnd";
 import { Tooltip, type TooltipContentProps } from "./ui/Tooltip";
 import { cardReadLabel } from "../card-review";
+import { UrgentBadge, UrgentDeadlineLine } from "../features/urgent/UrgentTagPicker";
 import {
   initials,
   type BoardState,
@@ -80,6 +81,7 @@ function CardFace({
   busy,
   moving = false,
   overlay = false,
+  urgentDeadline,
 }: {
   card: Card;
   state: BoardState;
@@ -89,6 +91,7 @@ function CardFace({
   busy: boolean;
   moving?: boolean;
   overlay?: boolean;
+  urgentDeadline?: string;
 }) {
   const {
     attributes,
@@ -151,6 +154,7 @@ function CardFace({
         <GripVertical size={14} />
       </button>
       <div className="card-labels">
+        {urgentDeadline && <UrgentBadge />}
         {card.label_ids.map((id) => {
           const label = state.labels.find((l) => l.id === id);
           return label ? (
@@ -167,6 +171,7 @@ function CardFace({
         </button>
       </h3>
       {card.description && <p className="card-excerpt">{card.description}</p>}
+      {urgentDeadline && <UrgentDeadlineLine deadline={urgentDeadline} completed={!!card.completed_at} />}
       <div className="card-footer">
         <Tooltip
           content={
@@ -244,6 +249,7 @@ function BoardColumn({
   edit,
   busy,
   movingCardIds,
+  urgentDeadlines,
 }: {
   column: Column;
   cards: Card[];
@@ -255,6 +261,7 @@ function BoardColumn({
   edit: () => void;
   busy: boolean;
   movingCardIds?: ReadonlySet<string>;
+  urgentDeadlines?: Readonly<Record<string, string>>;
 }) {
   const { setNodeRef, isOver, over } = useDroppable({
     id: column.id,
@@ -311,6 +318,7 @@ function BoardColumn({
               key={card.id}
               {...{ card, state, current, open, mutate, busy }}
               moving={movingCardIds?.has(card.id)}
+              urgentDeadline={urgentDeadlines?.[card.id]}
             />
           ))}
         </div>
@@ -365,6 +373,7 @@ export function Board({
   mutate,
   busy,
   movingCardIds,
+  urgentDeadlines,
 }: {
   state: BoardState;
   current: Profile;
@@ -375,6 +384,7 @@ export function Board({
   mutate: (a: Action) => Promise<boolean>;
   busy: boolean;
   movingCardIds?: ReadonlySet<string>;
+  urgentDeadlines?: Readonly<Record<string, string>>;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const sensors = useSensors(
@@ -433,7 +443,7 @@ export function Board({
           {orderedColumns(state.columns).map((column) => (
             <BoardColumn
               key={column.id}
-              {...{ column, state, current, open, mutate, busy, movingCardIds }}
+              {...{ column, state, current, open, mutate, busy, movingCardIds, urgentDeadlines }}
               cards={visible
                 .filter((c) => c.column_id === column.id)
                 .sort(
@@ -459,6 +469,7 @@ export function Board({
               card={active}
               {...{ state, current, open, mutate, busy }}
               overlay
+              urgentDeadline={urgentDeadlines?.[active.id]}
             />
           </div>
         ) : null}
