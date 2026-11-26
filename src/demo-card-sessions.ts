@@ -17,6 +17,7 @@ const fields = [
   "description",
   "assignee_id",
   "label_ids",
+  "urgent_due_on",
   "checklists",
   "column_id",
   "completed_at",

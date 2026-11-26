@@ -96,3 +96,10 @@ An expanding calendar underneath the input made the popover unnecessarily tall a
 - Friday interpretation and all-day Vienna deadline.
 - Calendar selection, explicit apply, cancel and removal flow.
 - Card preview showing Urgent before the other labels and the visible deadline.
+
+
+## Approved final release behavior
+
+Urgent is a sidebar filter in both Web and macOS, not a combined board column. Cards keep their actual project/status column and rise within it by deadline, with stable activation order for equal dates. The Mac large widget includes the same filter. Project label filters use stable IDs across all statuses, including Compass, Inkognito, Rechnungstool and the renamed PULSE / MEGA label. Existing archived project identities and card history are retained.
+
+The custom calendar stays in the same popover as the quick actions; all six week rows fit above the footer at the standard desktop viewport. Friday is the workweek shortcut. The canonical deadline is inclusive in Europe/Vienna. Async save errors keep the selection open for retry.

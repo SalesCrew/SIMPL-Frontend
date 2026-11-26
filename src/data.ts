@@ -178,6 +178,7 @@ export async function createCardRemote(action: CardCreateAction): Promise<Card> 
       assignee_id: action.assignee_id,
       label_ids: action.label_ids || [],
       checklists: action.checklists || [],
+      ...(action.urgent_due_on ? { urgent_due_on: action.urgent_due_on } : {}),
     })
     .select("*")
     .single();

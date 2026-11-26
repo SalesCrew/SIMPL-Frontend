@@ -27,9 +27,10 @@ public struct LabelChip: View {
             Circle().fill(SIMPLStyle.color(label.color)).frame(width: compact ? 4 : 5, height: compact ? 4 : 5)
             Text(label.name).lineLimit(1)
         }
-        .simplFont(compact ? .caption : .caption2).foregroundStyle(.secondary)
+        .simplFont(compact ? .caption : .caption2).foregroundStyle(label.systemKey == "urgent" ? Color.red : Color.secondary)
         .padding(.horizontal, compact ? 5 : 6).padding(.vertical, compact ? 1 : 3)
-        .background(.quaternary, in: Capsule())
+        .background(label.systemKey == "urgent" ? Color.red.opacity(0.09) : Color.primary.opacity(0.05), in: Capsule())
+        .shadow(color: label.systemKey == "urgent" ? .red.opacity(0.12) : .clear, radius: 3)
         .accessibilityLabel("Label: \(label.name)")
         .help(label.name)
     }
@@ -45,6 +46,10 @@ public struct TaskListMetadata: View {
     public var body: some View {
         TaskMetadataFlow(spacing: 5) {
             ForEach(snapshot.labels(for: card)) { LabelChip($0, compact: true) }
+            if let deadline = card.urgentDueOn {
+                Text("bis " + deadline.split(separator: "-").reversed().joined(separator: "."))
+                    .simplFont(.caption).foregroundStyle(.red.opacity(0.8))
+            }
             HStack(spacing: 4) {
                 Text(snapshot.section(of: card) == .new ? "Offen" : snapshot.section(of: card).title)
                     .foregroundStyle(.secondary).fixedSize()

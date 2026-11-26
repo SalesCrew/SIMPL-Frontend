@@ -1,3 +1,5 @@
+import { projectFilters, matchesProject } from "./project-filters";
+import { isUrgentLabel, orderedLabels } from "./features/urgent/model";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import {
@@ -332,13 +334,12 @@ export default function App() {
     w.activeWorkspaceId,
   );
   const admin = current.role === "admin";
+  const projects = projectFilters(state, view === "archive");
   const cards = state.cards.filter(
     (c) =>
       (view === "archive" ? !!c.archived_at : !c.archived_at) &&
-      (!projectFilter ||
-        (view === "archive" && projectFilter === "unassigned"
-          ? !c.project_id
-          : c.project_id === projectFilter)) &&
+      matchesProject(c, projectFilter) &&
+      (view !== "urgent" || !!c.urgent_due_on && !c.completed_at) &&
       (!search ||
         `${c.title} ${c.description}`
           .toLowerCase()
@@ -355,6 +356,7 @@ export default function App() {
     .filter((n) => n.recipient_id === current.id && !n.seen_at)
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
   const title =
+    view === "urgent" ? "Urgent" :
     view === "analytics" ? (analyticsActor ? "Dein Fortschritt" : "Seite nicht gefunden") :
     view === "archive"
       ? "Archiv"
@@ -367,7 +369,7 @@ export default function App() {
           : view === "docs"
             ? "Docs"
           : projectFilter
-            ? state.columns.find((c) => c.id === projectFilter)?.name ||
+            ? projects.find((c) => c.id === projectFilter)?.name ||
               "Taskboard"
             : "Taskboard";
   const filtersActive = [
@@ -475,6 +477,10 @@ export default function App() {
                 <LayoutGrid />
                 Taskboard<span className="nav-count">{state.cards.filter((card) => !card.archived_at).length}</span>
               </button>
+              <button aria-label="Urgent" className={`nav-item ${view === "urgent" ? "active" : ""}`} onClick={() => navigate("urgent")}>
+                <span className="urgent-filter-mark" aria-hidden="true" />Urgent
+                <span className="nav-count">{state.cards.filter(card => card.urgent_due_on && !card.completed_at && !card.archived_at).length}</span>
+              </button>
               <button
                 aria-label="Meine Karten"
                 className={`nav-item ${view === "mine" ? "active" : ""}`}
@@ -508,21 +514,18 @@ export default function App() {
               )}
             </span>
             <nav aria-label="Projektfilter">
-              {state.columns
-                .filter((c) => c.kind === "project" && (!c.archived_at || view === "archive"))
-                .sort((a, b) => a.position - b.position)
-                .map((c) => (
+              {projects.map((c) => (
                   <button
                     className={`nav-item project-nav ${projectFilter === c.id ? "active" : ""}`}
                     key={c.id}
-                    onClick={() => navigate(c.archived_at ? "archive" : "board", c.id)}
+                    onClick={() => navigate(c.archived ? "archive" : "board", c.id)}
                   >
                     <i className={`dot ${c.color}`} />
                     {c.name}
                     <span className="subtle-count">
                       {
                         state.cards.filter(
-                          (t) => t.project_id === c.id && (view === "archive" ? !!t.archived_at : !t.completed_at && !t.archived_at),
+                          (t) => matchesProject(t, c.id) && (view === "archive" ? !!t.archived_at : !t.completed_at && !t.archived_at),
                         ).length
                       }
                     </span>
@@ -824,7 +827,7 @@ export default function App() {
                         onValueChange={setProjectFilter}
                         options={[
                           { value: "", label: "Alle Projekte", icon: <LayoutGrid size={15} /> },
-                          ...state.columns.filter((column) => column.kind === "project").map((column) => ({
+                          ...projects.map((column) => ({
                             value: column.id, label: column.name, icon: <i className={`dot ${column.color}`} />,
                           })),
                           { value: "unassigned", label: "Nicht zugeordnet", icon: <Archive size={15} /> },
@@ -922,11 +925,11 @@ export default function App() {
                                   label: "Alle Labels",
                                   icon: <Tag size={14} />,
                                 },
-                                ...state.labels.map((l) => ({
+                                ...orderedLabels(state.labels).map((l) => ({
                                   value: l.id,
                                   label: l.name,
                                   icon: (
-                                    <i className={`select-color ${l.color}`} />
+                                    <i className={`select-color ${isUrgentLabel(l) ? "urgent-filter-mark" : l.color}`} />
                                   ),
                                 })),
                               ]}
@@ -978,7 +981,7 @@ export default function App() {
                     {view !== "archive" && <button
                       className="primary"
                       onClick={() =>
-                        setCardEditor({ column: projectFilter || undefined })
+                        setCardEditor({ column: projectFilter && !projectFilter.startsWith("label:") ? projectFilter : undefined })
                       }
                       disabled={
                         !state.columns.some((c) => c.kind === "project" && !c.archived_at)

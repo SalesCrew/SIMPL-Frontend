@@ -2,12 +2,12 @@ import Foundation
 
 public enum ColumnKind: String, Codable, Sendable { case project, work, done }
 public enum TaskSection: String, Codable, CaseIterable, Sendable {
-    case all, new, work, done
+    case all, urgent, new, work, done
     public var title: String {
-        switch self { case .all: "Alle Karten"; case .new: "Neu"; case .work: "In Arbeit"; case .done: "Fertig" }
+        switch self { case .urgent: "Urgent"; case .all: "Alle Karten"; case .new: "Neu"; case .work: "In Arbeit"; case .done: "Fertig" }
     }
     public var symbol: String {
-        switch self { case .all: "rectangle.stack"; case .new: "tray"; case .work: "clock"; case .done: "checkmark.circle" }
+        switch self { case .urgent: "exclamationmark.circle.fill"; case .all: "rectangle.stack"; case .new: "tray"; case .work: "clock"; case .done: "checkmark.circle" }
     }
 }
 public enum AccessState: String, Codable, Sendable {
@@ -36,6 +36,7 @@ public struct BoardColumn: Codable, Equatable, Identifiable, Sendable {
     public var name: String
     public var kind: ColumnKind
     public var position: Double
+    public var archivedAt: Date? = nil
     public init(id: String, workspaceId: String, name: String, kind: ColumnKind, position: Double = 0) {
         self.id = id; self.workspaceId = workspaceId; self.name = name; self.kind = kind; self.position = position
     }
@@ -45,8 +46,9 @@ public struct TaskLabel: Codable, Equatable, Identifiable, Sendable {
     public var workspaceId: String
     public var name: String
     public var color: String
-    public init(id: String, workspaceId: String, name: String, color: String = "green") {
-        self.id = id; self.workspaceId = workspaceId; self.name = name; self.color = color
+    public var systemKey: String? = nil
+    public init(id: String, workspaceId: String, name: String, color: String = "green", systemKey: String? = nil) {
+        self.id = id; self.workspaceId = workspaceId; self.name = name; self.color = color; self.systemKey = systemKey
     }
 }
 public struct TaskCard: Codable, Equatable, Identifiable, Sendable {
@@ -68,6 +70,8 @@ public struct TaskCard: Codable, Equatable, Identifiable, Sendable {
     public var archivedAt: Date?
     public var deletedAt: Date?
     public var editRevision: Int?
+    public var urgentDueOn: String? = nil
+    public var urgentMarkedAt: Date? = nil
     public init(id: String, workspaceId: String, title: String, columnId: String,
                 projectId: String? = nil, createdBy: String, assigneeId: String? = nil,
                 position: Double = 0, completedAt: Date? = nil, createdAt: Date = Date(),
@@ -230,7 +234,8 @@ public struct TaskSnapshot: Codable, Equatable, Sendable {
                 return card.reviewedAt == nil
             }
             guard card.workspaceId == workspaceId else { return false }
-            if section != .all { guard self.section(of: card) == section else { return false } }
+            if section == .urgent { guard card.urgentDueOn != nil && self.section(of: card) != .done else { return false } }
+            else if section != .all { guard self.section(of: card) == section else { return false } }
             if let selection = preferences.projectId {
                 if selection.hasPrefix("label:") {
                     guard let label = projectLabel(for: selection), card.labelIds.contains(label.id) else { return false }
@@ -242,24 +247,40 @@ public struct TaskSnapshot: Codable, Equatable, Sendable {
             return true
         }.sorted {
             if section == .done { return ($0.completedAt ?? .distantPast) > ($1.completedAt ?? .distantPast) }
+            if $0.urgentDueOn != nil || $1.urgentDueOn != nil {
+                if ($0.urgentDueOn != nil) != ($1.urgentDueOn != nil) { return $0.urgentDueOn != nil }
+                if $0.urgentDueOn != $1.urgentDueOn { return ($0.urgentDueOn ?? "") < ($1.urgentDueOn ?? "") }
+                let a = $0.urgentMarkedAt ?? $0.createdAt, b = $1.urgentMarkedAt ?? $1.createdAt
+                return a == b ? $0.id < $1.id : a < b
+            }
             if section == .new { let a = changed($0), b = changed($1); return a == b ? $0.id < $1.id : a > b }
             return $0.position == $1.position ? $0.id < $1.id : $0.position < $1.position
         }
     }
+    // Match the web catalogue by immutable IDs, including renamed project labels.
+    private static let projectLabelIds: Set<String> = [
+        "b8f71d57-9822-5aba-a977-d3dc7ff95655", "ebf05b9e-4ab2-5e5c-a94e-2f988c15ab8e",
+        "87b09cf1-2557-4c94-923d-5329fc2db9d6", "8b97b68c-57fa-503f-a92d-a722ccc23626",
+        "587b794f-b1ea-53b4-ad2c-3c4cdef36b92", "5df72174-f609-4eeb-a5ea-c3dd585f298e",
+        "91984a63-b73b-49f5-b34b-ca4ed773834c", "6f0d718e-e16c-4e0b-a1cb-850ee2d6e3ff",
+        "fbaba61f-ec02-47e0-a63c-87740a70f8b1",
+    ]
+    private var projectLabels: [TaskLabel] {
+        labels.filter { $0.workspaceId == workspaceId && Self.projectLabelIds.contains($0.id) }
+            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+    }
     public var projects: [BoardColumn] {
-        var options = columns.filter { $0.workspaceId == workspaceId && $0.kind == .project }.sorted { $0.position == $1.position ? $0.id < $1.id : $0.position < $1.position }
-        if let label = inkognitoProjectLabel {
-            options.append(BoardColumn(id: "label:" + label.id, workspaceId: label.workspaceId, name: label.name,
+        var options = columns.filter { $0.workspaceId == workspaceId && $0.kind == .project && $0.archivedAt == nil }
+            .sorted { $0.position == $1.position ? $0.id < $1.id : $0.position < $1.position }
+        for label in projectLabels {
+            let name = label.id == "6f0d718e-e16c-4e0b-a1cb-850ee2d6e3ff" && label.name.uppercased() == "PULSE" ? "PULSE / MEGA" : label.name
+            options.append(BoardColumn(id: "label:" + label.id, workspaceId: label.workspaceId, name: name,
                                        kind: .project, position: (options.last?.position ?? 0) + 1))
         }
         return options
     }
-    private var inkognitoProjectLabel: TaskLabel? {
-        labels.first { $0.workspaceId == workspaceId && $0.id == "91984a63-b73b-49f5-b34b-ca4ed773834c" }
-    }
     public func projectLabel(for selection: String?) -> TaskLabel? {
-        guard let label = inkognitoProjectLabel, selection == "label:" + label.id else { return nil }
-        return label
+        projectLabels.first { selection == "label:" + $0.id }
     }
     public func lastChange(of card: TaskCard) -> Date {
         activities.reduce(card.updatedAt) { date, activity in
@@ -280,6 +301,7 @@ public struct TaskSnapshot: Codable, Equatable, Sendable {
     }
     public func labels(for card: TaskCard) -> [TaskLabel] {
         labels.filter { $0.workspaceId == card.workspaceId && card.labelIds.contains($0.id) }
+            .sorted { ($0.systemKey == "urgent" ? 0 : 1) < ($1.systemKey == "urgent" ? 0 : 1) }
     }
     public func projectName(for card: TaskCard) -> String? {
         columns.first(where: { $0.id == (card.projectId ?? card.columnId) && $0.kind == .project })?.name

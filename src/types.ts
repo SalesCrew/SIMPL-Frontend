@@ -56,6 +56,7 @@ export interface Column {
   archived_at?: string | null;
 }
 export interface Label {
+  system_key?: "urgent" | null;
   id: string;
   workspace_id?: string; // Legacy device-local demos are upgraded on load.
   name: string;
@@ -85,6 +86,8 @@ export interface Card {
   deleted_at?: string | null;
   archived_at?: string | null;
   due_at?: string | null;
+  urgent_due_on?: string | null;
+  urgent_marked_at?: string | null;
   checklists?: Checklist[];
 }
 export interface Checklist {

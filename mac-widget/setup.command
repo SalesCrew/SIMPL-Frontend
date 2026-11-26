@@ -24,7 +24,7 @@ if [[ ! "$1" =~ '^[A-Z0-9]{10}$' ]]; then
 fi
 xcodebuild -project SIMPL.xcodeproj -scheme SIMPL -configuration Release \
     -derivedDataPath build/DerivedData -destination 'platform=macOS' \
-    DEVELOPMENT_TEAM="$1" -allowProvisioningUpdates build
+    DEVELOPMENT_TEAM="$1" -allowProvisioningUpdates -allowProvisioningDeviceRegistration build
 "$task_python" Scripts/install.py
 open "$HOME/Applications/SIMPL.app"
 print "Sign in if needed, then right-click the desktop → Edit Widgets → SIMPL."

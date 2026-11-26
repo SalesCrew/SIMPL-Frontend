@@ -1,7 +1,7 @@
-export type AppView = "board" | "mine" | "done" | "team" | "archive" | "docs" | "analytics";
+export type AppView = "board" | "urgent" | "mine" | "done" | "team" | "archive" | "docs" | "analytics";
 
 const routeViews: Record<string, AppView> = {
-  board: "board", mine: "mine", done: "done", team: "team",
+  board: "board", urgent: "urgent", mine: "mine", done: "done", team: "team",
   archive: "archive", docs: "docs", insights: "analytics",
 };
 

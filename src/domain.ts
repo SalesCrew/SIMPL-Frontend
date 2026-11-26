@@ -1,3 +1,4 @@
+import { isUrgentLabel, orderedLabels, urgencyPatch } from "./features/urgent/model";
 import type {
   BoardState,
   Card,
@@ -22,12 +23,13 @@ export type Action =
       assignee_id?: string | null;
       label_ids?: string[];
       checklists?: Card["checklists"];
+      urgent_due_on?: string | null;
     }
   | {
       type: "card.update";
       id: string;
       patch: Partial<
-        Pick<Card, "title" | "description" | "assignee_id" | "label_ids" | "checklists">
+        Pick<Card, "title" | "description" | "assignee_id" | "label_ids" | "checklists" | "urgent_due_on">
       >;
     }
   | {
@@ -102,6 +104,10 @@ export function restoreFixedBuckets(state: BoardState): BoardState {
       });
     }
   }
+  for (const workspace of next.workspaces) {
+    if (!next.labels.some(label => isUrgentLabel(label) && label.workspace_id === workspace.id))
+      next.labels.push({ id: `urgent-${workspace.id}`, workspace_id: workspace.id, name: "Urgent", color: "rose", system_key: "urgent" });
+  }
   next.columns.forEach((c) => {
     c.workspace_id ||= first;
   });
@@ -159,9 +165,9 @@ export function workspaceBoard(state: BoardState, id: string): BoardState {
   return {
     ...state,
     columns: state.columns.filter((c) => c.workspace_id === id),
-    labels: state.labels.filter(
+    labels: orderedLabels(state.labels.filter(
       (l) => (l.workspace_id || state.workspaces[0]?.id) === id,
-    ),
+    )),
     cards,
     comments: state.comments.filter((c) => ids.has(c.card_id)),
     attachments: state.attachments.filter((a) => ids.has(a.card_id)),
@@ -373,6 +379,7 @@ export function applyDemoAction(
           });
         }
       if (!exists) {
+        s.labels.push({ id: crypto.randomUUID(), workspace_id: action.workspace.id, name: "Urgent", color: "rose", system_key: "urgent" });
         for (const [name, color] of [
           ["Feature", "green"],
           ["Verbesserung", "blue"],
@@ -449,6 +456,7 @@ export function applyDemoAction(
         created_at: now,
         updated_at: now,
       };
+      Object.assign(created, urgencyPatch(created, action.urgent_due_on || null, s.labels));
       s.cards.push(created);
       notifyWorkspaceActivity(s, actor, created, "card.created", "Neue Karte erstellt");
       break;
@@ -481,13 +489,15 @@ export function applyDemoAction(
         (key) => JSON.stringify(c[key]) !== JSON.stringify(action.patch[key]),
       );
       if (!changed.length) break;
-      Object.assign(c, action.patch, { updated_at: now });
+      const nextUrgency = urgencyPatch({ ...c, label_ids: action.patch.label_ids || c.label_ids }, action.patch.urgent_due_on === undefined ? c.urgent_due_on || null : action.patch.urgent_due_on, s.labels);
+      Object.assign(c, action.patch, nextUrgency, { updated_at: now });
       const labels: Record<string, string> = {
         title: "Titel geändert",
         description: "Beschreibung geändert",
         assignee_id: "Zuweisung geändert",
         label_ids: "Labels geändert",
         checklists: "Checkliste geändert",
+        urgent_due_on: c.urgent_due_on ? "Urgent Deadline geändert" : "Urgent entfernt",
       };
       notifyWorkspaceActivity(
         s,
@@ -729,6 +739,8 @@ export function applyDemoAction(
       s.profiles = s.profiles.map((p) => p.default_column_id === action.id ? { ...p, default_column_id: null } : p);
       break;
     case "label.save":
+      if (isUrgentLabel(action.label) || s.labels.some(l => l.id === action.label.id && isUrgentLabel(l)) || action.label.name.trim().toLowerCase() === "urgent")
+        throw new Error("Urgent ist ein festes Label und kann nicht geändert werden.");
       if (!action.label.name.trim()) throw new Error("Ein Name fehlt.");
       access(action.label.workspace_id || actor.default_workspace_id);
       if (

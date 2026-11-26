@@ -137,11 +137,11 @@ public actor SIMPLClient {
             let workspaceId = preferences.workspaceId.flatMap { selected in before.workspaces.contains(where: { $0.id == selected }) ? selected : nil } ?? profile.defaultWorkspaceId
             guard before.workspaces.contains(where: { $0.id == workspaceId }) else { throw SIMPLError.forbidden }
             let scope = [URLQueryItem(name: "workspace_id", value: "in.(\(before.workspaces.map(\.id).joined(separator: ",")))")]
-            let columns: [BoardColumn] = try await rows(table: "columns", select: "id,workspace_id,name,kind,position", query: scope)
-            let labels: [TaskLabel] = try await rows(table: "labels", select: "id,workspace_id,name,color", query: scope)
+            let columns: [BoardColumn] = try await rows(table: "columns", select: "id,workspace_id,name,kind,position,archived_at", query: scope)
+            let labels: [TaskLabel] = try await rows(table: "labels", select: "id,workspace_id,name,color,system_key", query: scope)
             let cardQuery = scope + [.init(name: "deleted_at", value: "is.null")]
             let cards: [TaskCard] = try await rows(table: "cards",
-                select: "id,workspace_id,title,description,column_id,project_id,created_by,assignee_id,position,completed_at,reviewed_at,reviewed_by,created_at,updated_at,label_ids,archived_at,deleted_at,edit_revision",
+                select: "id,workspace_id,title,description,column_id,project_id,created_by,assignee_id,position,completed_at,reviewed_at,reviewed_by,created_at,updated_at,label_ids,archived_at,deleted_at,edit_revision,urgent_due_on,urgent_marked_at",
                 query: cardQuery)
             let fourteenDaysAgo = ISO8601DateFormatter().string(from: Date().addingTimeInterval(-14 * 86400))
             let activities: [Activity] = try await rows(table: "notifications",
@@ -211,7 +211,7 @@ public actor SIMPLClient {
         let formatter = ISO8601DateFormatter()
         formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let body = try JSONSerialization.data(withJSONObject: ["reviewed_at": formatter.string(from: Date()), "reviewed_by": profile.id])
-        let fields = "id,workspace_id,title,description,column_id,project_id,created_by,assignee_id,position,completed_at,reviewed_at,reviewed_by,created_at,updated_at,label_ids,archived_at,deleted_at,edit_revision"
+        let fields = "id,workspace_id,title,description,column_id,project_id,created_by,assignee_id,position,completed_at,reviewed_at,reviewed_by,created_at,updated_at,label_ids,archived_at,deleted_at,edit_revision,urgent_due_on,urgent_marked_at"
         var query: [URLQueryItem] = [.init(name: "id", value: "eq.\(card.id)"), .init(name: "workspace_id", value: "eq.\(card.workspaceId)"), .init(name: "archived_at", value: "is.null"), .init(name: "deleted_at", value: "is.null"), .init(name: "reviewed_at", value: "is.null"), .init(name: "select", value: fields)]
         if let revision = card.editRevision { query.append(.init(name: "edit_revision", value: "eq.\(revision)")) }
         let data = try await send(path: "rest/v1/cards", query: query, method: "PATCH", body: body, token: token, headers: ["Prefer": "return=representation"])

@@ -45,7 +45,8 @@ import {
 } from "../types";
 import { orderedColumns, type Action } from "../domain";
 import { cardReadLabel } from "../card-review";
-import { UrgentTagPicker } from "../features/urgent/UrgentTagPicker";
+import { isUrgentLabel, orderedLabels } from "../features/urgent/model";
+import { UrgentBadge, UrgentTagPicker } from "../features/urgent/UrgentTagPicker";
 import type { WeekEnd } from "../features/urgent/deadline";
 
 const descriptionPlaceholders = [
@@ -109,7 +110,7 @@ export function CardEditor({
   initialColumn?: string;
   editLabels: () => void;
   session?: CardEditSession;
-  urgency?: { deadline: string | null; onChange: (deadline: string | null) => void; today?: string; weekEnd?: WeekEnd };
+  urgency?: { deadline: string | null; onChange: (deadline: string | null) => void | boolean | Promise<boolean | void>; today?: string; weekEnd?: WeekEnd };
 }) {
   const mutate = session?.mutate || generalMutate;
   const [title, setTitle] = useState(card?.title || "");
@@ -127,6 +128,8 @@ export function CardEditor({
     card ? card.assignee_id || "" : current.id,
   );
   const [labels, setLabels] = useState(card?.label_ids || []);
+  const [draftUrgent, setDraftUrgent] = useState<string | null>(null);
+  const urgentLabel = state.labels.find(label => isUrgentLabel(label) && (!label.workspace_id || label.workspace_id === workspaceId));
   const [draftChecklists, setDraftChecklists] = useState<NonNullable<Card["checklists"]>>([]);
   const checklistSlots = Math.max(0, 20 - (card?.checklists?.length || 0));
   const [sendingComment, setSendingComment] = useState(false);
@@ -177,7 +180,8 @@ export function CardEditor({
         column_id: columnId,
         project_id: columnId,
         assignee_id: assignee || null,
-        label_ids: labels,
+        label_ids: labels.filter(id => id !== urgentLabel?.id),
+        ...(draftUrgent ? { urgent_due_on: draftUrgent } : {}),
         checklists: checklistsForNewCard(description, draftChecklists),
       }, draftFiles, {
         mutate,
@@ -318,8 +322,8 @@ export function CardEditor({
               </button>
             </span>
             <div className="label-selector">
-              {urgency && <UrgentTagPicker value={urgency.deadline} onChange={urgency.onChange} today={urgency.today} weekEnd={urgency.weekEnd} disabled={busy || uploading || creationLocked} />}
-              {state.labels.map((l) => (
+              {(urgency || urgentLabel) && <UrgentTagPicker value={urgency ? urgency.deadline : card ? card.urgent_due_on || null : draftUrgent} onChange={urgency ? urgency.onChange : card ? deadline => mutate({ type: "card.update", id: card.id, patch: { urgent_due_on: deadline } }) : deadline => setDraftUrgent(deadline)} today={urgency?.today} weekEnd={urgency?.weekEnd} disabled={busy || uploading || creationLocked} />}
+              {state.labels.filter(label => !isUrgentLabel(label)).map((l) => (
                 <button
                   type="button"
                   key={l.id}
@@ -781,7 +785,7 @@ export function LabelEditor({
     >
       <div className="simple-form">
         <div className="existing-labels">
-          {state.labels.map((l) => (
+          {orderedLabels(state.labels).map((l) => isUrgentLabel(l) ? <span key={l.id} title="Festes Label · Deadline direkt in der Karte setzen"><UrgentBadge /></span> : (
             <button
               key={l.id}
               className={`label ${l.color}`}

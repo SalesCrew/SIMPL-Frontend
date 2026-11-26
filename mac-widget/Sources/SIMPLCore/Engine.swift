@@ -152,7 +152,10 @@ public actor SIMPLEngine {
         defer { withExtendedLifetime(lease) {} }
         let snapshot = store.snapshot()
         var preferences = readPreferences()
-        if let section { preferences.widgetSection = section; preferences.widgetPage = 0 }
+        if let section {
+            preferences.widgetSection = section; preferences.widgetPage = 0
+            if section == .urgent { preferences.projectId = nil; preferences.filterLabelIds = [] }
+        }
         if toggleScope { preferences.onlyMyCards.toggle(); preferences.widgetPage = 0 }
         if projectDirection != 0 {
             let ids: [String?] = [nil] + snapshot.projects.map { Optional($0.id) }

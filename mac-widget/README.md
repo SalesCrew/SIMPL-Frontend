@@ -41,3 +41,9 @@ Scripts/preview.sh
 Tests and design preview use isolated fixture data. The live application uses the signed-in caller and existing Supabase permissions. Account credentials stay in Data Protection Keychain; local configuration, private caches, provisioning profiles, build artifacts and internal verification notes are excluded from Git.
 
 Version 1.4.2, build 9 adds the label-only Inkognito sidebar filter. Website source is in the parent directory; the API is maintained in SalesCrew/SIMPL-Backend.
+
+## Version 1.5.0
+
+Urgent is available in the sidebar and the large widget. It filters unfinished urgent cards and sorts by the earliest deadline, then by the original activation time. The red label and deadline also appear in list metadata. Compass and the other project labels can be filtered across columns. PULSE / MEGA keeps the existing label identity and its historical cards. Removed project columns remain in historical data and no longer clutter the active project picker.
+
+Builds use the existing signing team and shared groups, preserving login and widget data. Automatic setup also registers this Mac with that developer team when needed. A paid development profile avoids the Personal Team seven day renewal but still has its own expiration date; check the embedded profile after signing.

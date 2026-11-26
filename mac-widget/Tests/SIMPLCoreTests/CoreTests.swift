@@ -3,6 +3,40 @@ import Testing
 @testable import SIMPLCore
 
 struct CoreTests {
+    @Test func urgencyUsesDeadlinesAndActivationOrderAndExcludesFinishedCards() throws {
+        var snapshot = PreviewData.snapshot()
+        snapshot.cards[0].urgentDueOn = "2026-11-27"; snapshot.cards[0].urgentMarkedAt = Date(timeIntervalSince1970: 20)
+        snapshot.cards[1].urgentDueOn = "2026-11-27"; snapshot.cards[1].urgentMarkedAt = Date(timeIntervalSince1970: 10)
+        snapshot.cards[2].urgentDueOn = "2026-11-26"
+        snapshot.cards[3].urgentDueOn = "2026-11-25"
+        let result = snapshot.visibleCards(.urgent, preferences: UserPreferences())
+        #expect(result.map(\.id) == [snapshot.cards[2].id, snapshot.cards[1].id, snapshot.cards[0].id])
+        var prefs = UserPreferences(); prefs.onlyMyCards = true; prefs.projectId = "unknown"
+        #expect(snapshot.visibleCards(.urgent, preferences: prefs).isEmpty)
+    }
+    @Test func projectCatalogueIncludesCompassAndRenamedMegaAcrossAnyStatus() throws {
+        var snapshot = PreviewData.snapshot(); let workspace = try #require(snapshot.workspaceId)
+        let compass = "87b09cf1-2557-4c94-923d-5329fc2db9d6", mega = "6f0d718e-e16c-4e0b-a1cb-850ee2d6e3ff"
+        snapshot.labels += [TaskLabel(id: compass, workspaceId: workspace, name: "Compass"), TaskLabel(id: mega, workspaceId: workspace, name: "PULSE")]
+        snapshot.cards[2].labelIds.append(compass)
+        snapshot.cards[3].labelIds.append(mega)
+        #expect(snapshot.projects.contains { $0.name == "Compass" })
+        #expect(snapshot.projects.contains { $0.name == "PULSE / MEGA" })
+        var prefs = UserPreferences(); prefs.projectId = "label:" + compass
+        #expect(snapshot.visibleCards(.work, preferences: prefs).map(\.id) == [snapshot.cards[2].id])
+        prefs.projectId = "label:" + mega
+        #expect(snapshot.visibleCards(.done, preferences: prefs).map(\.id) == [snapshot.cards[3].id])
+    }
+    @Test func urgencyWireFieldsDecodeAndOldCachesRemainReadable() throws {
+        let old = PreviewData.snapshot().cards[0]
+        let encoder = JSONEncoder(); encoder.keyEncodingStrategy = .convertToSnakeCase; encoder.dateEncodingStrategy = .iso8601
+        let oldData = try encoder.encode(old)
+        #expect(try WireJSON.decoder().decode(TaskCard.self, from: oldData).urgentDueOn == nil)
+        var card = old; card.urgentDueOn = "2026-11-27"; card.urgentMarkedAt = Date(timeIntervalSince1970: 10)
+        card.createdAt = Date(timeIntervalSince1970: 1); card.updatedAt = Date(timeIntervalSince1970: 2)
+        let data = try encoder.encode(card)
+        #expect(try WireJSON.decoder().decode(TaskCard.self, from: data) == card)
+    }
     @Test func inkognitoSidebarOptionUsesOnlyItsExistingLabelAcrossProjects() throws {
         var snapshot = PreviewData.snapshot()
         let labelID = "91984a63-b73b-49f5-b34b-ca4ed773834c"

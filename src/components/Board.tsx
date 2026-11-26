@@ -32,6 +32,7 @@ import {
 import { orderedCards, orderedColumns, type Action } from "../domain";
 import { boardCollisionDetection, boardKeyboardCoordinates } from "../board-dnd";
 import { Tooltip, type TooltipContentProps } from "./ui/Tooltip";
+import { compareUrgency, isUrgentLabel } from "../features/urgent/model";
 import { cardReadLabel } from "../card-review";
 import { UrgentBadge, UrgentDeadlineLine } from "../features/urgent/UrgentTagPicker";
 import {
@@ -106,6 +107,7 @@ function CardFace({
     data: { type: "card", column: card.column_id },
     disabled: busy || moving || overlay,
   });
+  const deadline = urgentDeadline ?? card.urgent_due_on;
   const count = state.comments.filter((c) => c.card_id === card.id).length;
   const attachments = state.attachments.filter(
     (a) => a.card_id === card.id && a.status === "ready",
@@ -154,10 +156,10 @@ function CardFace({
         <GripVertical size={14} />
       </button>
       <div className="card-labels">
-        {urgentDeadline && <UrgentBadge />}
+        {deadline && <UrgentBadge />}
         {card.label_ids.map((id) => {
           const label = state.labels.find((l) => l.id === id);
-          return label ? (
+          return label && !isUrgentLabel(label) ? (
             <span className={`label ${label.color}`} key={id}>
               <i />
               {label.name}
@@ -171,7 +173,7 @@ function CardFace({
         </button>
       </h3>
       {card.description && <p className="card-excerpt">{card.description}</p>}
-      {urgentDeadline && <UrgentDeadlineLine deadline={urgentDeadline} completed={!!card.completed_at} />}
+      {deadline && <UrgentDeadlineLine deadline={deadline} completed={!!card.completed_at} />}
       <div className="card-footer">
         <Tooltip
           content={
@@ -446,9 +448,7 @@ export function Board({
               {...{ column, state, current, open, mutate, busy, movingCardIds, urgentDeadlines }}
               cards={visible
                 .filter((c) => c.column_id === column.id)
-                .sort(
-                  (a, b) => a.position - b.position || a.id.localeCompare(b.id),
-                )}
+                .sort(compareUrgency)}
               create={() => create(column.id)}
               edit={() => editColumn(column)}
             />

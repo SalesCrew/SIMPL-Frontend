@@ -134,6 +134,7 @@ export const createSeed = (): BoardState => ({
     },
   ],
   labels: [
+    { id: "urgent", name: "Urgent", color: "rose", workspace_id: "salescrew", system_key: "urgent" },
     {
       id: "feature",
       name: "Feature",

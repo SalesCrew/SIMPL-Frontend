@@ -36,7 +36,7 @@ common = {
     "ALWAYS_SEARCH_USER_PATHS": "NO", "COPY_PHASE_STRIP": "NO",
     "CODE_SIGN_STYLE": "Automatic", "ENABLE_APP_SANDBOX": "YES",
     "ENABLE_HARDENED_RUNTIME": "YES", "ENABLE_USER_SCRIPT_SANDBOXING": "YES",
-    "CURRENT_PROJECT_VERSION": "9", "MARKETING_VERSION": "1.4.2",
+    "CURRENT_PROJECT_VERSION": "10", "MARKETING_VERSION": "1.5.0",
     "SIMPL_APP_GROUP": "$(DEVELOPMENT_TEAM).at.salescrew.simpl.shared",
     "SIMPL_KEYCHAIN_GROUP": "$(DEVELOPMENT_TEAM).at.salescrew.simpl.mac.shared",
     "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/../Frameworks",

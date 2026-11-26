@@ -103,7 +103,7 @@ public struct SIMPLWidgetView: View {
                     Text(section == .all ? "Alle" : section == .work ? "In Arbeit" : section.title)
                         .simplFont(.caption).lineLimit(1).minimumScaleFactor(0.8).fontWeight(preferences.widgetSection == section ? .semibold : .regular)
                         .frame(maxWidth: .infinity).padding(.vertical, 5)
-                        .foregroundStyle(preferences.widgetSection == section ? Color.primary : Color.secondary)
+                        .foregroundStyle(section == .urgent ? Color.red : preferences.widgetSection == section ? Color.primary : Color.secondary)
                         .background(preferences.widgetSection == section ? Color.primary.opacity(0.065) : .clear, in: RoundedRectangle(cornerRadius: 7))
                 }.buttonStyle(.plain).accessibilityLabel(section.title)
                     .accessibilityAddTraits(preferences.widgetSection == section ? .isSelected : [])

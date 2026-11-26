@@ -22,9 +22,13 @@ struct MainView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Aufgaben").simplFont(.caption).fontWeight(.semibold).foregroundStyle(.secondary).padding(.leading, 10).padding(.top, 8)
                                 ForEach(TaskSection.allCases, id: \.self) { section in
-                                    Button { model.section = section } label: {
+                                    Button {
+                                        model.section = section
+                                        if section == .urgent { model.search = ""; Task { await model.change { $0.projectId = nil; $0.filterLabelIds = [] } } }
+                                    } label: {
                                         HStack(spacing: 9) {
                                             Label(section.title, systemImage: section.symbol)
+                                                .foregroundStyle(section == .urgent ? Color.red : Color.primary)
                                             Spacer(minLength: 2)
                                             Text("\(model.snapshot.visibleCards(section, preferences: model.preferences).count)")
                                                 .foregroundStyle(.tertiary).monospacedDigit().simplFont(.caption)
