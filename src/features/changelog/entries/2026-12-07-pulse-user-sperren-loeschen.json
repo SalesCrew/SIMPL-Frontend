@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-07T20:54:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "PULSE",
+  "title": "PULSE: User sperren und löschen",
+  "summary": "In der User-Verwaltung kannst du einen User jetzt mit einem Klick sperren, wieder entsperren oder ganz löschen.",
+  "cardId": "d864fde7-c721-4cf5-8a24-516a75a3893c",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Jede Zeile in der User-Liste hat Symbole zum Sperren bzw. Entsperren und zum Löschen.",
+        "Gesperrte User können sich nicht mehr anmelden; ihre Rolle und Freigaben bleiben erhalten, falls du sie wieder entsperrst.",
+        "Löschen fragt vorher nach, meldet den User überall ab und gibt seine E-Mail-Adresse für einen neuen Account frei.",
+        "Den eigenen Account und Admins kannst du so nicht sperren oder löschen. Das versteckte Häkchen „Zugang aktiv“ im Bearbeiten-Dialog gibt es nicht mehr."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Wer PULSE nicht mehr nutzen soll: in der User-Liste sperren, oder löschen, wenn der Account endgültig weg soll."
+    }
+  ]
+}
