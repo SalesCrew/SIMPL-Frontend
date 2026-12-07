@@ -1,0 +1,85 @@
+# Changelog entries („Was ist neu“)
+
+The topbar button left of the profile opens SIMPL's changelog. Every finished SIMPL to-do adds one entry; Claude writes them with the local `simpl-changelog` skill. This repository is **public** and every SIMPL user can open every entry, so entries and screenshots never contain customer names, people's names, internal business details or real workspace data.
+
+## Files
+
+| What | Where |
+| --- | --- |
+| Entry | `src/features/changelog/entries/<YYYY-MM-DD>-<slug>.json` (file name = id; date = `publishedAt` date) |
+| Screenshots | `public/changelog/<id>/step-<n>.jpg` (written by the script) |
+| Screenshot spec | `scripts/changelog-shots/<id>.json` (kept so images can be re-shot after UI tweaks) |
+
+`tests/changelog-entries.test.mjs` checks every entry against this document; `npm test` fails on a malformed entry or a missing/unused image.
+
+## Entry schema
+
+```jsonc
+{
+  "publishedAt": "2026-12-07T13:10:00+01:00", // ISO 8601 with offset, Europe/Vienna
+  "audience": "everyone",                    // or "admin" for admin-only features
+  "kind": "fix",                             // "feature" | "improvement" | "fix"
+  "area": "E-Mail",                          // optional short area: Taskboard, Karten, E-Mail, Mac-App, Widget, Profil, Docs, Team …
+  "title": "…",                              // ≤ 80 chars, what is different for the user
+  "summary": "…",                            // ≤ 280 chars, 1–2 sentences
+  "cardId": "uuid",                          // optional SIMPL card id, traceability only (never shown)
+  "steps": [ /* visual changes */ ],
+  "sections": [ /* text */ ]
+}
+```
+
+An entry needs `steps` (annotated screenshots, shown as a wizard) or `sections` (text), or both (sections then appear under the explanations).
+
+```jsonc
+// step — written by scripts/changelog-shot.mjs
+{
+  "image": "/changelog/<id>/step-1.jpg",
+  "width": 1440, "height": 900,              // CSS px of the capture; only the ratio matters
+  "alt": "…", "title": "…", "text": "…",    // text is shown under the image ("\n\n" = new paragraph)
+  "annotations": [
+    { "shape": "box",                        // "box" for areas, "circle" for small controls
+      "x": 0.31, "y": 0.42, "w": 0.18, "h": 0.06, // fractions of the image, origin top left
+      "label": "Schnellauswahl",             // 1–3 words, next to its number
+      "text": "Heute, Morgen oder Ende der Woche mit einem Klick." }
+  ]
+}
+
+// section
+{ "title": "Was sich ändert", "items": ["…", "…"] }
+{ "title": "Was los war", "text": "…" }
+{ "title": "Für dich", "tone": "tip", "text": "…" }   // tone: "default" | "tip" | "note"
+```
+
+## Screenshot spec
+
+Screenshots only come from the **local demo** (`npm run dev -- --port 5181` without Supabase env). The script refuses other hosts and pages without the „Lokale Demo“ status, captures 1440×900 at 2× as JPEG, measures the marked elements and writes `steps` into the entry:
+
+```bash
+node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write
+```
+
+```jsonc
+{
+  "id": "2026-11-26-urgent",
+  "hide": [".card-undo-stack"],               // optional selectors hidden in every shot
+  "shots": [
+    {
+      "title": "…", "text": "…", "alt": "…",
+      "path": "/",                            // optional; each shot starts from a fresh demo …
+      "continue": true,                       // … unless it continues the previous shot's page
+      "actions": [                            // click | hover | fill:[sel,value] | press | waitFor | wait | scrollIntoView
+        { "click": "role=heading[name=\"Dashboard – Mitbewerb\"] >> role=button" },
+        { "waitFor": ".urgent-popover" }
+      ],
+      "annotations": [
+        { "selector": ".urgent-quick-actions", "label": "…", "text": "…" },
+        { "selector": ".urgent-tag-trigger", "shape": "circle", "pad": 6, "label": "…" },
+        { "selectors": [".a", ".b"], "label": "…" },          // union of several elements
+        { "rect": { "x": 100, "y": 80, "w": 300, "h": 120 }, "label": "…" } // CSS px
+      ]
+    }
+  ]
+}
+```
+
+Selectors are Playwright selectors (CSS, `role=…`, `>> nth=0`). Circles enclose the element's corners plus padding.

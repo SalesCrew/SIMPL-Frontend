@@ -37,6 +37,7 @@ import { BoardViewport } from "./components/BoardViewport";
 import { BrandLogo } from "./components/BrandLogo";
 import { TeamAvatars } from "./components/TeamAvatars";
 import { NotificationBell } from "./components/NotificationBell";
+import { ChangelogButton } from "./features/changelog/ChangelogButton";
 import { InitialPassword } from "./components/InitialPassword";
 import { AccessLoading } from "./components/AccessLoading";
 import { ArchiveHeading, ArchiveList, ArchivedCard } from "./components/Archive";
@@ -617,6 +618,7 @@ export default function App() {
                 open={showNews}
                 onClick={() => setShowNews((v) => !v)}
               />
+              <ChangelogButton userId={current.id} admin={admin} iconPicker={demoMode} />
               <button
                 className="avatar-button"
                 aria-label="Profil öffnen"

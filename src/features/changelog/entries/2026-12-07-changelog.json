@@ -1,0 +1,113 @@
+{
+  "publishedAt": "2026-12-07T17:00:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Taskboard",
+  "title": "Was ist neu: alle Änderungen an SIMPL an einem Ort",
+  "summary": "Oben rechts neben deinem Profil siehst du jetzt, was sich an SIMPL geändert hat. Sichtbare Änderungen zeigen wir Schritt für Schritt mit markierten Bildern.",
+  "steps": [
+    {
+      "image": "/changelog/2026-12-07-changelog/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Kopfzeile von SIMPL mit dem neuen Symbol neben dem Profil",
+      "title": "Das neue Symbol oben rechts",
+      "text": "Neben deinem Profil sitzt jetzt „Was ist neu“. Ein grüner Punkt zeigt, dass es seit deinem letzten Besuch Änderungen gibt.",
+      "annotations": [
+        {
+          "shape": "circle",
+          "x": 0.9092,
+          "y": 0.0119,
+          "w": 0.0386,
+          "h": 0.0618,
+          "label": "Was ist neu",
+          "text": "Ein Klick öffnet alle Änderungen."
+        }
+      ]
+    },
+    {
+      "image": "/changelog/2026-12-07-changelog/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Übersicht „Was ist neu“ mit Einträgen nach Monaten",
+      "title": "Alle Änderungen auf einen Blick",
+      "text": "Jede fertige Aufgabe bekommt einen Eintrag – die neuesten stehen oben, nach Monaten sortiert. Was neu für dich ist, hat einen grünen Punkt.",
+      "annotations": [
+        {
+          "shape": "box",
+          "x": 0.2438,
+          "y": 0.3329,
+          "w": 0.5125,
+          "h": 0.1328,
+          "label": "Ein Eintrag pro Aufgabe",
+          "text": "Art der Änderung, Datum und eine kurze Zusammenfassung."
+        },
+        {
+          "shape": "circle",
+          "x": 0.6807,
+          "y": 0.4995,
+          "w": 0.0729,
+          "h": 0.034,
+          "label": "Bilder oder Text",
+          "text": "Zeigt, ob der Eintrag eine Bildstrecke hat."
+        }
+      ]
+    },
+    {
+      "image": "/changelog/2026-12-07-changelog/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Geöffneter Eintrag mit markiertem Bild, Erklärungen und Schritten",
+      "title": "Schritt für Schritt mit Markierungen",
+      "text": "Ein Eintrag mit Bildern führt dich durch die Änderung. Nummern im Bild gehören zu den Erklärungen rechts; mit den Pfeiltasten oder „Weiter“ geht es zum nächsten Bild.",
+      "annotations": [
+        {
+          "shape": "box",
+          "x": 0.1181,
+          "y": 0.1889,
+          "w": 0.5568,
+          "h": 0.5635,
+          "label": "Markiertes Bild",
+          "text": "Was sich geändert hat, ist eingekreist oder eingerahmt."
+        },
+        {
+          "shape": "box",
+          "x": 0.7007,
+          "y": 0.1733,
+          "w": 0.2083,
+          "h": 0.7111,
+          "label": "Erklärungen",
+          "text": "Fährst du über eine Erklärung, hebt das Bild die passende Stelle hervor."
+        },
+        {
+          "shape": "box",
+          "x": 0.1076,
+          "y": 0.8944,
+          "w": 0.7875,
+          "h": 0.0622,
+          "label": "Alle Schritte",
+          "text": "Springe direkt zu einem Bild oder blättere weiter."
+        }
+      ]
+    },
+    {
+      "image": "/changelog/2026-12-07-changelog/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Eintrag ohne Bilder mit Abschnitten und Tipp",
+      "title": "Kleine Änderungen als Text",
+      "text": "Wenn sich nichts Sichtbares ändert, etwa bei einer Fehlerbehebung im Hintergrund, erklärt ein kurzer Text, was anders ist und ob du etwas tun musst.",
+      "annotations": [
+        {
+          "shape": "box",
+          "x": 0.2535,
+          "y": 0.6386,
+          "w": 0.4931,
+          "h": 0.1093,
+          "label": "Was du tun musst",
+          "text": "Steht immer in einem eigenen Hinweis."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-07T13:10:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "E-Mail",
+  "title": "E-Mails kommen jetzt auch bei Aktionen aus der Mac-App sofort",
+  "summary": "Was du in der Mac-App änderst, löst seine E-Mail-Benachrichtigungen jetzt innerhalb einer Minute aus – auch wenn gerade niemand die Web-App offen hat.",
+  "cardId": "419cca82-c01e-4b6b-af23-10b7525e0bc6",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Am 10. November kamen keine Benachrichtigungen an, am 11. November wurden sie gesammelt nachgeliefert. Den Versand hat bisher nur die Web-App angestoßen. Aktionen aus der Mac-App blieben deshalb liegen, bis jemand im Browser etwas gemacht hat."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Der Server schaut jetzt jede Minute selbst nach, ob E-Mails auf den Versand warten.",
+        "Aktionen aus der Web-App und aus der Mac-App werden gleich schnell zugestellt.",
+        "Schlägt eine Zustellung fehl, versucht SIMPL es wie bisher automatisch erneut."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Deine E-Mail-Einstellungen im Profil gelten unverändert weiter."
+    }
+  ]
+}
