@@ -1,0 +1,24 @@
+{
+  "publishedAt": "2026-12-07T20:50:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Zusätzliche Angaben in Projektvorlagen dürfen leer bleiben",
+  "summary": "In einer Projektvorlage kann eine zusätzliche Kopfangabe wie der Abrechnungszeitraum jetzt nur eine Bezeichnung haben. Den Inhalt trägst du erst auf der Rechnung ein.",
+  "cardId": "0bc06525-5c4d-47c4-bbb9-a70b96dc7fbd",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "In der Projektvorlage darf das Feld „Inhalt“ einer zusätzlichen Angabe leer bleiben. Der Editor erklärt, dass der Inhalt auf der Rechnung ergänzt wird.",
+        "Auf der Rechnung ist das leere Feld markiert, und die Zusammenfassung zeigt „Zusätzliche Angabe fehlt“.",
+        "Abschließen und Übergabe an die Buchhaltung gehen erst, wenn das Feld ausgefüllt ist. So geht keine Rechnung mit leerer Angabe raus."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Leg in der Vorlage nur die Bezeichnung an (z. B. Abrechnungszeitraum) und füll den Wert bei jeder Rechnung aus."
+    }
+  ]
+}
