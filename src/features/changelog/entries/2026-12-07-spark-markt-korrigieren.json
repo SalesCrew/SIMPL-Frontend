@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-07T20:46:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Falsch erfassten Markt bei der Durcharbeit korrigieren",
+  "summary": "Hat ein SM den Besuch beim falschen Markt eingetragen, verschiebt ihn ein Admin jetzt mit „Markt korrigieren“ auf den richtigen Markt. Der falsche Markt ist danach wieder offen.",
+  "cardId": "3c4e85c2-52bd-49b3-8883-86ccb62aa15b",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Wurde ein Besuch beim falschen Markt abgeschlossen, ließ sich das nicht sauber rückgängig machen: Der richtige Markt wurde nach dem Abschließen wieder als offen angezeigt."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Bei erledigten Märkten gibt es in der Admin-Ansicht der SM-Durcharbeit die Aktion „Markt korrigieren“.",
+        "Vor dem Verschieben zeigt eine Vorschau, welcher Markt wieder aufgeht und welcher als erledigt zählt. Eine Begründung ist Pflicht.",
+        "Antworten, Fotos und Besuchszeit wandern mit auf den richtigen Markt; beide Schritte stehen im Verlauf.",
+        "Alle Aktionen einer Zeile („SM wechseln“, „Antworten prüfen“, „Markt korrigieren“, „Entwurf verwerfen“, „Marktstatus“) sitzen jetzt gesammelt im Drei-Punkte-Menü. Suche, SM-Filter und Status-Reiter stehen in einer Leiste über der Liste."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Hat jemand den falschen Markt erwischt: Drei-Punkte-Menü der Zeile öffnen, „Markt korrigieren“ wählen, richtigen Markt und Begründung angeben."
+    }
+  ]
+}
