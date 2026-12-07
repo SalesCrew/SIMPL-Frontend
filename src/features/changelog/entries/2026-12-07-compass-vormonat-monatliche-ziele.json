@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-07T20:49:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Samsung Compass",
+  "title": "Samsung Compass: Vormonat unter „Monatliche Ziele“ ansehen",
+  "summary": "SECs können unter „Monatliche Ziele“ auf den Vormonat umschalten. So sehen sie den finalen Stand des letzten Monats, auch wenn schon die neuen Ziele eingespielt sind.",
+  "cardId": "6545f14a-224b-4b35-a7fa-7dc32664e5ce",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Die SECs bekommen die finalen Zahlen eines Monats und die neuen Ziele oft am selben Tag. Sobald die neuen Ziele drin waren, war der Vormonat unter „Monatliche Ziele“ nicht mehr zu sehen, bis der finale Tracker eingespielt wurde, teils erst zwei Wochen später."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Unter „Monatliche Ziele“ gibt es eine Umschaltung auf den Vormonat.",
+        "Der Vormonat zeigt seinen zuletzt gelieferten Stand, also etwa den finalen Tracker, der mit den neuen Zielen gekommen ist.",
+        "Weiter zurück liegende Monate findest du wie bisher unten bei den Monatsabschlüssen in den Balken."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Für dich als Admin ändert sich beim Import nichts. SECs sehen den Vormonat automatisch."
+    }
+  ]
+}
