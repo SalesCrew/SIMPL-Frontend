@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-07T20:51:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "PULSE",
+  "title": "PULSE: Rechnungsperiode für jede Rechnung und den WinLine-Export",
+  "summary": "Jede Rechnung gehört jetzt zu einer von 12 Rechnungsperioden pro Jahr (z. B. 12/26). Du legst eine Standardperiode fest, kannst sie pro Rechnung ändern und nach Periode exportieren.",
+  "cardId": "8a38efc0-74a8-427c-84e1-581e2c4a280d",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Jede Rechnung zeigt eine Rechnungsperiode, unabhängig von Rechnungsdatum und Rechnungsnummer.",
+        "In den Einstellungen legst du die Standardperiode für neue Rechnungen fest, z. B. im Jänner schon 2/27, wenn die meisten Rechnungen zum Februar gehören.",
+        "Neue Rechnungen und Kopien übernehmen die Standardperiode; bis zur Übergabe an die Buchhaltung kannst du sie pro Rechnung ändern.",
+        "Rechnungsliste und WinLine-Seite filtern nach Periode. Ein Export darf nur eine Periode enthalten, der Dateiname nennt sie, und die Excel-Übersicht hat eine Spalte für die Periode."
+      ]
+    },
+    {
+      "title": "Beispiel",
+      "text": "Standardperiode ist 2/27. Eine Rechnung, die noch zum Jänner gehört, stellst du vor dem Abschließen auf 1/27 um. Beim WinLine-Export wählst du dann 1/27 oder 2/27, nie beide zusammen."
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Stell einmal die Standardperiode in den Einstellungen ein und pass sie an, sobald die Mehrheit der Rechnungen zur nächsten Periode gehört. Ältere Rechnungen ohne Periode zählen zum Monat ihres Rechnungsdatums."
+    }
+  ]
+}
