@@ -1,15 +1,13 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import { Tooltip } from "../../components/ui/Tooltip";
-import { HugeIcon, useChangelogIcon } from "./icons";
+import { ChangelogIcon } from "./icons";
 import { changelogMeta, visibleTo } from "./meta";
 import { isNew, latestPublishedAt, newSince, readSeen, writeSeen } from "./seen";
 import "./changelog-button.css";
 
 const ChangelogDialog = lazy(() => import("./ChangelogDialog"));
-const DevIconPicker = import.meta.env.DEV ? lazy(() => import("./dev/DevIconPicker")) : null;
 
-export function ChangelogButton({ userId, admin, iconPicker = false }: { userId: string; admin: boolean; iconPicker?: boolean }) {
-  const icon = useChangelogIcon();
+export function ChangelogButton({ userId, admin }: { userId: string; admin: boolean }) {
   const [seen, setSeen] = useState(() => readSeen(userId));
   // The "new" cut-off is frozen when the dialog opens, so badges stay visible while reading.
   const [openedSince, setOpenedSince] = useState<number | null>(null);
@@ -37,18 +35,13 @@ export function ChangelogButton({ userId, admin, iconPicker = false }: { userId:
           aria-expanded={openedSince !== null}
           onClick={open}
         >
-          <HugeIcon icon={icon} size={21} />
+          <ChangelogIcon size={21} />
           {unseen > 0 && <i className="changelog-button-dot" aria-hidden="true" />}
         </button>
       </Tooltip>
       {openedSince !== null && (
         <Suspense fallback={null}>
           <ChangelogDialog admin={admin} newSince={openedSince} onClose={() => setOpenedSince(null)} />
-        </Suspense>
-      )}
-      {DevIconPicker && iconPicker && (
-        <Suspense fallback={null}>
-          <DevIconPicker />
         </Suspense>
       )}
     </>

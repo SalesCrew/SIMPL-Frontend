@@ -618,7 +618,7 @@ export default function App() {
                 open={showNews}
                 onClick={() => setShowNews((v) => !v)}
               />
-              <ChangelogButton userId={current.id} admin={admin} iconPicker={demoMode} />
+              <ChangelogButton userId={current.id} admin={admin} />
               <button
                 className="avatar-button"
                 aria-label="Profil öffnen"
