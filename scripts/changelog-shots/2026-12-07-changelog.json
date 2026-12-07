@@ -48,8 +48,8 @@
         },
         {
           "selector": ".cl-row-aside >> nth=1",
-          "shape": "circle",
-          "pad": 4,
+          "shape": "box",
+          "pad": 6,
           "label": "Bilder oder Text",
           "text": "Zeigt, ob der Eintrag eine Bildstrecke hat."
         }

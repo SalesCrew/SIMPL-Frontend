@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Captures annotated changelog screenshots from the LOCAL DEMO and writes the entry's `steps`.
+// Captures changelog screenshots from the LOCAL DEMO with the markings drawn INTO the image
+// (green circle/box, numbered marker, light spotlight) and writes the entry's `steps`.
+// The JSON keeps only the explanations (label/text); the app shows them beside and below the image.
 //
 //   npm run dev -- --port 5181                     (no Supabase env → demo data)
 //   node scripts/changelog-shot.mjs shots.json --write
@@ -27,6 +29,7 @@ if (!["localhost", "127.0.0.1", "[::1]"].includes(baseUrl.hostname))
 const viewport = spec.viewport ?? { width: 1440, height: 900 };
 const scale = spec.scale ?? 2;
 const quality = spec.quality ?? 84;
+const MARKER = 13; // number badge radius in CSS px
 
 const outDir = join(root, "public", "changelog", id);
 const browser = await chromium.launch({ channel: process.env.CHANGELOG_CHROME_CHANNEL ?? "chrome", headless: true });
@@ -53,10 +56,13 @@ try {
     const hidden = hide.length ? await page.addStyleTag({ content: `${hide.join(",")}{visibility:hidden!important}` }) : null;
     await page.waitForTimeout(shot.settle ?? 400);
 
-    const annotations = [];
-    for (const annotation of shot.annotations ?? []) annotations.push(await measure(page, annotation));
+    const marks = [];
+    for (const annotation of shot.annotations ?? []) marks.push(await measure(page, annotation));
+    placeMarkers(marks);
+    const overlay = marks.length ? await drawMarks(page, marks) : null;
     const file = `step-${index + 1}.jpg`;
     await page.screenshot({ path: join(outDir, file), type: "jpeg", quality, animations: "disabled", caret: "hide" });
+    await overlay?.evaluate((node) => node.remove());
     await hidden?.evaluate((node) => node.remove());
     steps.push({
       image: `/changelog/${id}/${file}`,
@@ -65,9 +71,14 @@ try {
       alt: shot.alt,
       title: shot.title,
       text: shot.text,
-      ...(annotations.length ? { annotations } : {}),
+      ...(marks.length
+        ? {
+            annotations: marks.map(({ label, text }) => ({ label, ...(text ? { text } : {}) })),
+            focus: focusArea(marks),
+          }
+        : {}),
     });
-    console.error(`✓ ${file}  ${annotations.length} markings`);
+    console.error(`✓ ${file}  ${marks.length} markings drawn into the image`);
   }
 
   if (flags.includes("--write")) {
@@ -94,7 +105,7 @@ async function run(page, action) {
   throw new Error(`Unknown action ${JSON.stringify(action)}`);
 }
 
-/** Union of the selected elements (or a CSS-pixel rect), padded, as fractions of the viewport. */
+/** Union of the selected elements (or a CSS-pixel rect), padded, in CSS pixels. */
 async function measure(page, annotation) {
   const selectors = annotation.selectors ?? (annotation.selector ? [annotation.selector] : []);
   let box = annotation.rect ?? null;
@@ -104,6 +115,7 @@ async function measure(page, annotation) {
     box = box ? union(box, { x: found.x, y: found.y, w: found.width, h: found.height }) : { x: found.x, y: found.y, w: found.width, h: found.height };
   }
   if (!box) throw new Error(`Annotation "${annotation.label}" needs selector(s) or rect`);
+  if (!annotation.label) throw new Error("Every annotation needs a label (1–3 words)");
   const shape = annotation.shape ?? "box";
   const pad = annotation.pad ?? (shape === "circle" ? 6 : 8);
   let { x, y, w, h } = box;
@@ -120,19 +132,95 @@ async function measure(page, annotation) {
   y -= pad;
   w += pad * 2;
   h += pad * 2;
-  const left = Math.max(0, x);
-  const top = Math.max(0, y);
-  const right = Math.min(viewport.width, x + w);
-  const bottom = Math.min(viewport.height, y + h);
+  // Keep the stroke fully inside the screenshot.
+  const inset = 4;
+  const left = Math.max(inset, x);
+  const top = Math.max(inset, y);
+  const right = Math.min(viewport.width - inset, x + w);
+  const bottom = Math.min(viewport.height - inset, y + h);
+  return { shape, x: left, y: top, w: right - left, h: bottom - top, label: annotation.label, text: annotation.text };
+}
+
+/** Puts each number on its marking (box: a corner, circle: a point on the ellipse) without overlapping. */
+function placeMarkers(marks) {
+  const placed = [];
+  const clampX = (v) => Math.min(viewport.width - MARKER - 4, Math.max(MARKER + 4, v));
+  const clampY = (v) => Math.min(viewport.height - MARKER - 4, Math.max(MARKER + 4, v));
+  for (const mark of marks) {
+    const { x, y, w, h } = mark;
+    const candidates =
+      mark.shape === "circle"
+        ? [225, 315, 135, 45, 270, 180].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            return { x: x + w / 2 + (w / 2) * Math.cos(rad), y: y + h / 2 + (h / 2) * Math.sin(rad) };
+          })
+        : [
+            { x, y },
+            { x: x + w, y },
+            { x, y: y + h },
+            { x: x + w, y: y + h },
+          ];
+    const options = candidates.map((point) => ({ x: clampX(point.x), y: clampY(point.y) }));
+    const free = options.find((point) => placed.every((other) => Math.hypot(point.x - other.x, point.y - other.y) >= MARKER * 2 + 6));
+    mark.marker = free ?? options[0];
+    placed.push(mark.marker);
+  }
+}
+
+/** Draws circles/boxes, numbers and a soft spotlight into the page so they are part of the screenshot. */
+async function drawMarks(page, marks) {
+  return page.evaluateHandle(
+    ({ marks, width, height, marker }) => {
+      const ns = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => {
+        const node = document.createElementNS(ns, tag);
+        for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+        parent?.appendChild(node);
+        return node;
+      };
+      const shape = (mark, attrs, parent) =>
+        mark.shape === "circle"
+          ? el("ellipse", { cx: mark.x + mark.w / 2, cy: mark.y + mark.h / 2, rx: mark.w / 2, ry: mark.h / 2, ...attrs }, parent)
+          : el("rect", { x: mark.x, y: mark.y, width: mark.w, height: mark.h, rx: Math.min(10, mark.w / 4, mark.h / 4), ...attrs }, parent);
+      const svg = el("svg", { width, height, viewBox: `0 0 ${width} ${height}` });
+      svg.style.cssText = "position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:visible";
+      const defs = el("defs", {}, svg);
+      const soft = el("filter", { id: "cl-soft", x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
+      el("feGaussianBlur", { stdDeviation: 6 }, soft);
+      const shadow = el("filter", { id: "cl-shadow", x: "-50%", y: "-50%", width: "200%", height: "200%" }, defs);
+      el("feDropShadow", { dx: 0, dy: 2, stdDeviation: 2.5, "flood-color": "#0d2a1c", "flood-opacity": 0.35 }, shadow);
+      const mask = el("mask", { id: "cl-mask" }, defs);
+      el("rect", { width, height, fill: "white" }, mask);
+      const holes = el("g", { filter: "url(#cl-soft)" }, mask);
+      for (const mark of marks) shape(mark, { fill: "black" }, holes);
+      el("rect", { width, height, fill: "#13261c", opacity: 0.2, mask: "url(#cl-mask)" }, svg);
+      for (const mark of marks) {
+        shape(mark, { fill: "none", stroke: "#fff", "stroke-width": 6.5, opacity: 0.95 }, svg);
+        shape(mark, { fill: "none", stroke: "#2f8a5f", "stroke-width": 2.75 }, svg);
+      }
+      const font = getComputedStyle(document.body).fontFamily;
+      marks.forEach((mark, i) => {
+        const g = el("g", { filter: "url(#cl-shadow)" }, svg);
+        el("circle", { cx: mark.marker.x, cy: mark.marker.y, r: marker, fill: "#2f8a5f", stroke: "#fff", "stroke-width": 2.5 }, g);
+        const label = el("text", { x: mark.marker.x, y: mark.marker.y, fill: "#fff", "text-anchor": "middle", "dominant-baseline": "central", "font-size": 13, "font-weight": 700, "font-family": font }, g);
+        label.textContent = String(i + 1);
+      });
+      document.body.appendChild(svg);
+      return svg;
+    },
+    { marks, width: viewport.width, height: viewport.height, marker: MARKER },
+  );
+}
+
+/** Union of all markings as fractions of the screenshot (crops the list thumbnail). */
+function focusArea(marks) {
+  const area = marks.slice(1).reduce((acc, mark) => union(acc, mark), { x: marks[0].x, y: marks[0].y, w: marks[0].w, h: marks[0].h });
   const round = (value) => Math.round(value * 10000) / 10000;
   return {
-    shape,
-    x: round(left / viewport.width),
-    y: round(top / viewport.height),
-    w: round((right - left) / viewport.width),
-    h: round((bottom - top) / viewport.height),
-    label: annotation.label,
-    ...(annotation.text ? { text: annotation.text } : {}),
+    x: round(area.x / viewport.width),
+    y: round(area.y / viewport.height),
+    w: round(area.w / viewport.width),
+    h: round(area.h / viewport.height),
   };
 }
 

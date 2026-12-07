@@ -28,20 +28,22 @@ Every finished SIMPL to-do adds one entry to SIMPL's changelog. The finished car
 }
 ```
 
-An entry needs `steps` (annotated screenshots, shown as a wizard) or `sections` (text), or both (sections then appear under the explanations).
+An entry needs `steps` (screenshots with an instruction, shown as a wizard) or `sections` (text), or both (sections then appear under the explanations).
+
+- **Visible change** (UI, a flow, anything the user clicks or sees differently): `steps` with screenshots are required.
+- **Invisible change** (logic, a formula, backend, e-mails): `sections` only.
 
 ```jsonc
 // step — written by scripts/changelog-shot.mjs
 {
-  "image": "/changelog/<id>/step-1.jpg",
+  "image": "/changelog/<id>/step-1.jpg",     // markings (circle/box + number) are drawn INTO the image
   "width": 1440, "height": 900,              // CSS px of the capture; only the ratio matters
-  "alt": "…", "title": "…", "text": "…",    // text is shown under the image ("\n\n" = new paragraph)
-  "annotations": [
-    { "shape": "box",                        // "box" for areas, "circle" for small controls
-      "x": 0.31, "y": 0.42, "w": 0.18, "h": 0.06, // fractions of the image, origin top left
-      "label": "Schnellauswahl",             // 1–3 words, next to its number
+  "alt": "…", "title": "…", "text": "…",    // title + text are shown under the image ("\n\n" = new paragraph)
+  "annotations": [                           // shown beside the image, in the order of the drawn numbers
+    { "label": "Schnellauswahl",             // 1–3 words
       "text": "Heute, Morgen oder Ende der Woche mit einem Klick." }
-  ]
+  ],
+  "focus": { "x": 0.31, "y": 0.42, "w": 0.18, "h": 0.06 } // area of all markings (fractions); crops the list thumbnail
 }
 
 // section
@@ -52,7 +54,7 @@ An entry needs `steps` (annotated screenshots, shown as a wizard) or `sections` 
 
 ## Screenshot spec
 
-Screenshots only come from the **local demo** (`npm run dev -- --port 5181` without Supabase env). The script refuses other hosts and pages without the „Lokale Demo“ status, captures 1440×900 at 2× as JPEG, measures the marked elements and writes `steps` into the entry:
+Screenshots only come from the **local demo** (`npm run dev -- --port 5181` without Supabase env). The script refuses other hosts and pages without the „Lokale Demo“ status, captures 1440×900 at 2× as JPEG, **draws the markings into the image** (green circle or box, numbered badge, light spotlight) and writes `steps` into the entry. The app never draws markings itself, so always look at every generated image before committing:
 
 ```bash
 node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write
@@ -82,6 +84,6 @@ node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write
 }
 ```
 
-Selectors are Playwright selectors (CSS, `role=…`, `>> nth=0`). Circles enclose the element's corners plus padding.
+Selectors are Playwright selectors (CSS, `role=…`, `>> nth=0`). Circles enclose the element's corners plus padding; use them only for small, roughly square controls (icons, buttons, badges) — a circle around a wide element becomes a flat ellipse that spills over its neighbours, so use a box there.
 
 The demo's cards are fictional (ids `c1` … `c13`), so real `cardId`s never match there. To show a card megaphone in demo screenshots, link a demo card to the entry in `src/features/changelog/demo-links.ts` (demo only; the live app uses `cardId`).

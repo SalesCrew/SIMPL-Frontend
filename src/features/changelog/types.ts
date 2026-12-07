@@ -3,17 +3,21 @@
 export type ChangelogKind = "feature" | "improvement" | "fix";
 export type ChangelogAudience = "everyone" | "admin";
 
+/** Explanation of one marking. The marking itself (circle/box and its number) is drawn into
+ * the screenshot by scripts/changelog-shot.mjs; the app only shows this text next to the image. */
 export interface ChangelogAnnotation {
-  shape: "box" | "circle";
-  /** Fractions of the screenshot (0–1, origin top left). A circle is the ellipse inside this box. */
-  x: number;
-  y: number;
-  w: number;
-  h: number;
   /** Short name of what is marked, shown next to its number. */
   label: string;
   /** One or two sentences on how it works. */
   text?: string;
+}
+
+/** Area of all markings in a screenshot, as fractions (0–1, origin top left); crops list thumbnails. */
+export interface ChangelogFocus {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 export interface ChangelogStep {
@@ -25,7 +29,9 @@ export interface ChangelogStep {
   alt: string;
   title: string;
   text: string;
+  /** In the order of the numbers drawn into the image. */
   annotations?: ChangelogAnnotation[];
+  focus?: ChangelogFocus;
 }
 
 export interface ChangelogSection {

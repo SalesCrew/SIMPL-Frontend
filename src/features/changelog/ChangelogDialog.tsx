@@ -15,12 +15,12 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { changelogEntries } from "./entries";
-import { focusPoint, formatDay, formatShortDay, groupByMonth, kindLabel, markerPosition, paragraphs } from "./format";
+import { focusPoint, formatDay, formatShortDay, groupByMonth, kindLabel, paragraphs } from "./format";
 import { visibleTo } from "./meta";
 import { isNew } from "./seen";
-import type { ChangelogAnnotation, ChangelogEntry, ChangelogKind, ChangelogSection, ChangelogStep } from "./types";
+import type { ChangelogEntry, ChangelogKind, ChangelogSection, ChangelogStep } from "./types";
 import "./changelog.css";
 
 const kindIcon = { feature: Rocket, improvement: TrendingUp, fix: Wrench } satisfies Record<ChangelogKind, unknown>;
@@ -225,10 +225,7 @@ function Story({
   arrowRef: RefObject<((direction: 1 | -1) => void) | null>;
 }) {
   const [index, setIndex] = useState(0);
-  const [focus, setFocus] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState(false);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const [frameWidth, setFrameWidth] = useState(0);
   const step = steps[index];
   const last = index === steps.length - 1;
   const annotations = step.annotations ?? [];
@@ -236,7 +233,6 @@ function Story({
   const go = (next: number) => {
     if (next < 0 || next >= steps.length) return;
     setIndex(next);
-    setFocus(null);
   };
   arrowRef.current = (direction) => go(index + direction);
   escapeRef.current = () => {
@@ -251,30 +247,15 @@ function Story({
     },
     [arrowRef, escapeRef],
   );
-  useLayoutEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const observer = new ResizeObserver(([item]) => setFrameWidth(item.contentRect.width));
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <>
       <div className="cl-story">
         <div className="cl-story-main">
           <div className="cl-stage" style={{ "--ratio": `${step.width} / ${step.height}` } as CSSProperties}>
-            <div className="cl-frame" ref={frameRef}>
+            <div className="cl-frame">
               {steps.map((item, i) => (
-                <StepLayer
-                  key={item.image}
-                  step={item}
-                  state={i < index ? "past" : i > index ? "future" : "active"}
-                  unit={frameWidth ? item.width / frameWidth : 1}
-                  weight={frameWidth ? Math.min(1, Math.max(0.55, frameWidth / 760)) : 1}
-                  focus={i === index ? focus : null}
-                  setFocus={setFocus}
-                />
+                <StepLayer key={item.image} step={item} state={i < index ? "past" : i > index ? "future" : "active"} />
               ))}
               <button type="button" className="cl-zoom" aria-label="Bild vergrößern" onClick={() => setZoomed(true)}>
                 <Maximize2 size={15} />
@@ -300,13 +281,7 @@ function Story({
               <h4>Im Bild</h4>
               <ol className="cl-callouts">
                 {annotations.map((annotation, i) => (
-                  <li
-                    key={i}
-                    className={focus === i ? "is-focused" : undefined}
-                    style={{ "--i": i } as CSSProperties}
-                    onMouseEnter={() => setFocus(i)}
-                    onMouseLeave={() => setFocus(null)}
-                  >
+                  <li key={i} style={{ "--i": i } as CSSProperties}>
                     <span className="cl-num" aria-hidden="true">
                       {i + 1}
                     </span>
@@ -358,7 +333,7 @@ function Story({
       {zoomed && (
         <div className="cl-zoom-view" role="presentation" onClick={() => setZoomed(false)}>
           <div className="cl-zoom-frame" style={{ "--ratio": `${step.width} / ${step.height}` } as CSSProperties}>
-            <StepLayer step={step} state="active" unit={step.width / Math.min(window.innerWidth - 80, step.width)} focus={null} setFocus={() => {}} />
+            <StepLayer step={step} state="active" />
           </div>
           <button type="button" className="cl-zoom-close" aria-label="Vergrößerung schließen" onClick={() => setZoomed(false)}>
             <X size={18} />
@@ -369,97 +344,13 @@ function Story({
   );
 }
 
-function StepLayer({
-  step,
-  state,
-  unit,
-  weight = 1,
-  focus,
-  setFocus,
-}: {
-  step: ChangelogStep;
-  state: "past" | "active" | "future";
-  /** Image pixels per screen pixel, so strokes keep their on-screen width. */
-  unit: number;
-  /** Thinner strokes on small images. */
-  weight?: number;
-  focus: number | null;
-  setFocus: (index: number | null) => void;
-}) {
-  const id = useId();
-  const annotations = step.annotations ?? [];
-  const active = state === "active";
+/** One screenshot of the wizard. Its markings and numbers are part of the image itself. */
+function StepLayer({ step, state }: { step: ChangelogStep; state: "past" | "active" | "future" }) {
   return (
-    <figure className={`cl-layer is-${state}${focus !== null ? " has-focus" : ""}`} aria-hidden={!active || undefined}>
+    <figure className={`cl-layer is-${state}`} aria-hidden={state !== "active" || undefined}>
       <img src={step.image} alt={step.alt} width={step.width} height={step.height} decoding="async" draggable={false} />
-      {annotations.length > 0 && (
-        <svg className="cl-overlay" viewBox={`0 0 ${step.width} ${step.height}`} preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <filter id={`${id}-soft`} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation={5 * unit} />
-            </filter>
-            <mask id={`${id}-mask`}>
-              <rect width={step.width} height={step.height} fill="white" />
-              <g filter={`url(#${id}-soft)`}>
-                {annotations.map((annotation, i) => (
-                  <Shape key={i} annotation={annotation} step={step} unit={unit} fill="black" />
-                ))}
-              </g>
-            </mask>
-          </defs>
-          <rect className="cl-dim" width={step.width} height={step.height} mask={`url(#${id}-mask)`} />
-          {annotations.map((annotation, i) => (
-            <g key={i} className={`cl-mark${focus === i ? " is-focused" : ""}`} style={{ "--delay": `${i * 140}ms` } as CSSProperties}>
-              <Shape annotation={annotation} step={step} unit={unit} className="cl-shape-halo" strokeWidth={7 * weight * unit} />
-              <Shape annotation={annotation} step={step} unit={unit} className="cl-shape" strokeWidth={2.5 * weight * unit} />
-            </g>
-          ))}
-        </svg>
-      )}
-      {annotations.map((annotation, i) => {
-        const position = markerPosition(annotation);
-        return (
-          <button
-            key={i}
-            type="button"
-            className={`cl-marker${focus === i ? " is-focused" : ""}`}
-            style={{ left: `${position.x * 100}%`, top: `${position.y * 100}%`, "--delay": `${i * 140}ms` } as CSSProperties}
-            tabIndex={active ? 0 : -1}
-            aria-label={`${i + 1}: ${annotation.label}`}
-            onMouseEnter={() => setFocus(i)}
-            onMouseLeave={() => setFocus(null)}
-            onFocus={() => setFocus(i)}
-            onBlur={() => setFocus(null)}
-          >
-            {i + 1}
-          </button>
-        );
-      })}
     </figure>
   );
-}
-
-function Shape({
-  annotation,
-  step,
-  unit,
-  ...props
-}: {
-  annotation: ChangelogAnnotation;
-  step: ChangelogStep;
-  unit: number;
-  className?: string;
-  fill?: string;
-  strokeWidth?: number;
-}) {
-  const x = annotation.x * step.width;
-  const y = annotation.y * step.height;
-  const w = annotation.w * step.width;
-  const h = annotation.h * step.height;
-  if (annotation.shape === "circle")
-    return <ellipse cx={x + w / 2} cy={y + h / 2} rx={w / 2} ry={h / 2} pathLength={1} {...props} />;
-  const radius = Math.min(12 * unit, w / 2, h / 2);
-  return <rect x={x} y={y} width={w} height={h} rx={radius} pathLength={1} {...props} />;
 }
 
 function Section({ section, compact = false }: { section: ChangelogSection; compact?: boolean }) {

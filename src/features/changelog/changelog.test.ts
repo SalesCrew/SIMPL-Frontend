@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { changelogEntries } from "./entries";
-import { focusPoint, groupByMonth, markerPosition } from "./format";
+import { focusPoint, groupByMonth } from "./format";
 import { demoCardEntries } from "./demo-links";
 import { changelogMeta, entryForCard, visibleTo } from "./meta";
 import { FIRST_VISIT_WINDOW_MS, isNew, latestPublishedAt, newSince, readSeen, writeSeen } from "./seen";
@@ -58,18 +58,11 @@ describe("changelog seen state", () => {
 });
 
 describe("changelog layout helpers", () => {
-  it("places markers on the box corner or the ellipse's upper-left point, inside the image", () => {
-    expect(markerPosition({ shape: "box", x: 0.2, y: 0.3, w: 0.1, h: 0.1 })).toEqual({ x: 0.2, y: 0.3 });
-    const circle = markerPosition({ shape: "circle", x: 0.4, y: 0.4, w: 0.2, h: 0.2 });
-    expect(circle.x).toBeCloseTo(0.5 - 0.1 * Math.SQRT1_2);
-    expect(markerPosition({ shape: "box", x: 0, y: 0, w: 0.1, h: 0.1 })).toEqual({ x: 0.02, y: 0.02 });
-  });
-
   it("groups by Vienna month and focuses thumbnails on the first marking", () => {
     const entry = (publishedAt: string) => ({ publishedAt }) as ChangelogEntry;
     const groups = groupByMonth([entry("2026-12-01T00:30:00+01:00"), entry("2026-11-30T23:30:00+01:00")]);
     expect(groups.map((group) => group.month)).toEqual(["Dezember 2026", "November 2026"]);
-    const marked = { steps: [{ annotations: [{ shape: "box", x: 0.1, y: 0.2, w: 0.2, h: 0.1, label: "a" }] }] } as ChangelogEntry;
+    const marked = { steps: [{ focus: { x: 0.1, y: 0.2, w: 0.2, h: 0.1 } }] } as ChangelogEntry;
     expect(focusPoint(marked)).toEqual({ x: 0.2, y: 0.25, zoom: 2.5 });
     expect(focusPoint({} as ChangelogEntry)).toEqual({ x: 0.5, y: 0.5, zoom: 1 });
   });

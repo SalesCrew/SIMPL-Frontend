@@ -43,12 +43,16 @@ describe("changelog entry files", () => {
       expect(step.width).toBeGreaterThan(0);
       expect(step.height).toBeGreaterThan(0);
       for (const key of ["alt", "title", "text"]) expect(step[key]?.length, key).toBeGreaterThan(0);
+      // Markings are drawn into the image; the JSON only carries their explanations.
       for (const annotation of step.annotations ?? []) {
-        expect(["box", "circle"]).toContain(annotation.shape);
-        expect([annotation.x, annotation.y, annotation.w, annotation.h].every(fraction)).toBe(true);
-        expect(annotation.x + annotation.w).toBeLessThanOrEqual(1.0001);
-        expect(annotation.y + annotation.h).toBeLessThanOrEqual(1.0001);
+        expect(Object.keys(annotation).filter((key) => !["label", "text"].includes(key))).toEqual([]);
         expect(annotation.label.length).toBeGreaterThan(0);
+      }
+      if (step.focus) {
+        const { x, y, w, h } = step.focus;
+        expect([x, y, w, h].every(fraction)).toBe(true);
+        expect(x + w).toBeLessThanOrEqual(1.0001);
+        expect(y + h).toBeLessThanOrEqual(1.0001);
       }
     }
   });

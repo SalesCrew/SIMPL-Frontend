@@ -29,24 +29,12 @@ export function groupByMonth(entries: ChangelogEntry[]) {
 
 /** Centre and zoom of the first marked area, used to crop list thumbnails onto the change. */
 export function focusPoint(entry: ChangelogEntry) {
-  const annotation = entry.steps?.[0]?.annotations?.[0];
-  if (!annotation) return { x: 0.5, y: 0.5, zoom: 1 };
+  const area = entry.steps?.[0]?.focus;
+  if (!area) return { x: 0.5, y: 0.5, zoom: 1 };
   return {
-    x: annotation.x + annotation.w / 2,
-    y: annotation.y + annotation.h / 2,
-    zoom: Math.min(2.6, Math.max(1.2, 0.5 / Math.max(annotation.w, annotation.h))),
-  };
-}
-
-/** Where a numbered marker sits: the top-left corner of a box, or the 10:30 point of an ellipse. */
-export function markerPosition(annotation: { shape: "box" | "circle"; x: number; y: number; w: number; h: number }) {
-  const clamp = (value: number) => Math.min(0.98, Math.max(0.02, value));
-  if (annotation.shape === "box") return { x: clamp(annotation.x), y: clamp(annotation.y) };
-  const rx = annotation.w / 2;
-  const ry = annotation.h / 2;
-  return {
-    x: clamp(annotation.x + rx - rx * Math.SQRT1_2),
-    y: clamp(annotation.y + ry - ry * Math.SQRT1_2),
+    x: area.x + area.w / 2,
+    y: area.y + area.h / 2,
+    zoom: Math.min(2.6, Math.max(1.2, 0.5 / Math.max(area.w, area.h))),
   };
 }
 

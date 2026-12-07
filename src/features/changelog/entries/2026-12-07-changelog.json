@@ -16,24 +16,20 @@
       "text": "Ist eine Aufgabe fertig, sitzt auf ihrer Karte links neben den Initialen ein Megafon. Ein Klick zeigt genau diese Änderung. Alle Änderungen auf einmal findest du oben rechts neben deinem Profil.",
       "annotations": [
         {
-          "shape": "circle",
-          "x": 0.3006,
-          "y": 0.5388,
-          "w": 0.0329,
-          "h": 0.0526,
           "label": "Auf der Karte",
           "text": "Öffnet den Eintrag zu dieser Aufgabe."
         },
         {
-          "shape": "circle",
-          "x": 0.9092,
-          "y": 0.0119,
-          "w": 0.0386,
-          "h": 0.0618,
           "label": "Alle Änderungen",
           "text": "Ein grüner Punkt zeigt Neues seit deinem letzten Besuch."
         }
-      ]
+      ],
+      "focus": {
+        "x": 0.3006,
+        "y": 0.0119,
+        "w": 0.6472,
+        "h": 0.5796
+      }
     },
     {
       "image": "/changelog/2026-12-07-changelog/step-2.jpg",
@@ -44,24 +40,20 @@
       "text": "Jede fertige Aufgabe bekommt einen Eintrag – die neuesten stehen oben, nach Monaten sortiert. Was neu für dich ist, hat einen grünen Punkt.",
       "annotations": [
         {
-          "shape": "box",
-          "x": 0.2438,
-          "y": 0.3329,
-          "w": 0.5125,
-          "h": 0.1328,
           "label": "Ein Eintrag pro Aufgabe",
           "text": "Art der Änderung, Datum und eine kurze Zusammenfassung."
         },
         {
-          "shape": "circle",
-          "x": 0.6807,
-          "y": 0.4995,
-          "w": 0.0729,
-          "h": 0.034,
           "label": "Bilder oder Text",
           "text": "Zeigt, ob der Eintrag eine Bildstrecke hat."
         }
-      ]
+      ],
+      "focus": {
+        "x": 0.2438,
+        "y": 0.3329,
+        "w": 0.5125,
+        "h": 0.1992
+      }
     },
     {
       "image": "/changelog/2026-12-07-changelog/step-3.jpg",
@@ -72,33 +64,24 @@
       "text": "Ein Eintrag mit Bildern führt dich durch die Änderung. Nummern im Bild gehören zu den Erklärungen rechts; mit den Pfeiltasten oder „Weiter“ geht es zum nächsten Bild.",
       "annotations": [
         {
-          "shape": "box",
-          "x": 0.1181,
-          "y": 0.1889,
-          "w": 0.5568,
-          "h": 0.5635,
           "label": "Markiertes Bild",
           "text": "Was sich geändert hat, ist eingekreist oder eingerahmt."
         },
         {
-          "shape": "box",
-          "x": 0.7007,
-          "y": 0.1733,
-          "w": 0.2083,
-          "h": 0.7111,
           "label": "Erklärungen",
           "text": "Fährst du über eine Erklärung, hebt das Bild die passende Stelle hervor."
         },
         {
-          "shape": "box",
-          "x": 0.1076,
-          "y": 0.8944,
-          "w": 0.7875,
-          "h": 0.0622,
           "label": "Alle Schritte",
           "text": "Springe direkt zu einem Bild oder blättere weiter."
         }
-      ]
+      ],
+      "focus": {
+        "x": 0.1076,
+        "y": 0.1733,
+        "w": 0.8014,
+        "h": 0.7833
+      }
     },
     {
       "image": "/changelog/2026-12-07-changelog/step-4.jpg",
@@ -109,15 +92,16 @@
       "text": "Wenn sich nichts Sichtbares ändert, etwa bei einer Fehlerbehebung im Hintergrund, erklärt ein kurzer Text, was anders ist und ob du etwas tun musst.",
       "annotations": [
         {
-          "shape": "box",
-          "x": 0.2535,
-          "y": 0.6386,
-          "w": 0.4931,
-          "h": 0.1093,
           "label": "Was du tun musst",
           "text": "Steht immer in einem eigenen Hinweis."
         }
-      ]
+      ],
+      "focus": {
+        "x": 0.2535,
+        "y": 0.6386,
+        "w": 0.4931,
+        "h": 0.1093
+      }
     }
   ]
 }
