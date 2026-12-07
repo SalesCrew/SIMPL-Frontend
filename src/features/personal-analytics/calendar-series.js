@@ -38,6 +38,22 @@ export function flowSeries(tasks,from,through,historyStart,snapshotDay){
  return rows;
 }
 
+// A bug report is a card that carries the label "Bug" (the label names come with each task).
+export const isBugTask=task=>(task.labels||[]).some(name=>/^bugs?$/i.test(String(name).trim()));
+// New bug reports per calendar day, the rolling 28-day count (÷ 4 = per week) and the 28 days before it.
+export function bugSeries(tasks,from,through,historyStart,snapshotDay){
+ const created=new Map();for(const task of tasks)if(isBugTask(task))created.set(task.created_date,(created.get(task.created_date)||0)+1);
+ const sum=(a,b)=>{let n=0;for(let d=a;d<=b;d=shift(d,1))n+=created.get(d)||0;return n};
+ const rows=[];
+ for(let day=from;day<=through;day=shift(day,1)){
+  const start=shift(day,-27),start56=shift(day,-55),observed=day<=snapshotDay;
+  const bugs28=observed&&start>=historyStart?sum(start,day):null,bugsPrevious28=observed&&start56>=historyStart?sum(start56,shift(day,-28)):null;
+  const bugChange=bugs28!==null&&bugsPrevious28>0?(bugs28-bugsPrevious28)/bugsPrevious28*100:null;
+  rows.push({day,bugsDaily:created.get(day)||0,bugs28,bugPace28:bugs28===null?null:bugs28/4,bugsPrevious28,bugChange,bugReason:!observed?'partial':start<historyStart?'warmup':'valid'});
+ }
+ return rows;
+}
+
 export const DAY_MS=86400000;
 const dayDistance=(a,b)=>Math.round((utc(b)-utc(a))/DAY_MS);
 export function viennaStartMs(day){const guess=Date.parse(day+'T00:00:00Z'),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vienna',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date(guess)),p=Object.fromEntries(parts.map(v=>[v.type,v.value]));return guess-(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day),Number(p.hour),Number(p.minute),Number(p.second))-guess)}

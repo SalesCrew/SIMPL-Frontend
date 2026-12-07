@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { progressSeries, flowSeries, deepAnalysis, shift, viennaStartMs } from './calendar-series.js';
+import { progressSeries, flowSeries, bugSeries, isBugTask, deepAnalysis, shift, viennaStartMs } from './calendar-series.js';
 
 const today = '2026-11-17', yesterday = shift(today, -1), historyStart = '2026-08-01';
 const completed = [
@@ -52,5 +52,25 @@ describe('live current-day analytics', () => {
     const after=progressSeries(completed,today,shift(today,1),historyStart,shift(today,1));
     expect(after[0]).toEqual({...before,partial:false});
     expect(after[1]).toMatchObject({count:0,partial:true});
+  });
+});
+
+describe('new bug reports', () => {
+  const bug = (created_date, extra = {}) => ({ created_date, labels: ['SPARK', 'Bug'], ...extra });
+  it('recognises the Bug label only', () => {
+    expect(isBugTask({ labels: ['Bug'] })).toBe(true);
+    expect(isBugTask({ labels: [' bugs '] })).toBe(true);
+    expect(isBugTask({ labels: ['Debugging', 'Feature'] })).toBe(false);
+    expect(isBugTask({})).toBe(false);
+  });
+  it('counts bugs by creation date in rolling 28 days, per week and against the 28 days before', () => {
+    const tasks = [bug(today), bug(today, { done_date: today }), bug(shift(today, -27)), bug(shift(today, -28)), bug(shift(today, -40)), { created_date: today, labels: ['Feature'] }];
+    const [row] = bugSeries(tasks, today, today, historyStart, today);
+    expect(row).toMatchObject({ bugsDaily: 2, bugs28: 3, bugPace28: .75, bugsPrevious28: 2, bugChange: 50, bugReason: 'valid' });
+  });
+  it('leaves windows without enough history empty and gives no percentage on a zero baseline', () => {
+    expect(bugSeries([bug(today)], today, today, yesterday, today)[0]).toMatchObject({ bugs28: null, bugPace28: null, bugChange: null, bugReason: 'warmup' });
+    expect(bugSeries([bug(today)], today, today, historyStart, today)[0]).toMatchObject({ bugs28: 1, bugsPrevious28: 0, bugChange: null });
+    expect(bugSeries([], shift(today, 1), shift(today, 1), historyStart, today)[0]).toMatchObject({ bugs28: null, bugReason: 'partial' });
   });
 });

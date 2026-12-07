@@ -7,7 +7,7 @@ export function restoreAnalyticsView({state,overlayState,data,weeks,projects,doc
  state.to=preset?weeks.at(-1):weeks.includes(saved.to)?saved.to:state.to;
  if(state.from>state.to)state.from=state.to;
  state.project=projects.includes(saved.project)?saved.project:'';
- if(['pace','cumulative','phases','flow'].includes(saved.progressMode))state.progressMode=saved.progressMode;
+ if(['pace','cumulative','phases','flow','bugs'].includes(saved.progressMode))state.progressMode=saved.progressMode;
  if(typeof saved.showRaw==='boolean')state.showRaw=saved.showRaw;
  for(const key of ['search','detailDay'])if(typeof saved[key]==='string')state[key]=saved[key];
  if(Number.isInteger(saved.page)&&saved.page>=0)state.page=saved.page;
