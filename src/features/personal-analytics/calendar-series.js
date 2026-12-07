@@ -41,6 +41,14 @@ export function flowSeries(tasks,from,through,historyStart,snapshotDay){
 // A bug report is a card that carries the label "Bug" (the label names come with each task).
 export const isBugTask=task=>(task.labels||[]).some(name=>/^bugs?$/i.test(String(name).trim()));
 // New bug reports per calendar day, the rolling 28-day count (÷ 4 = per week) and the 28 days before it.
+// New bugs of the last 28 days per 100 tasks finished in the same 28 days; empty without finished tasks.
+export const bugRate=(bugs28,done28)=>bugs28===null||done28===null||!(done28>0)?null:bugs28/done28*100;
+// Expected new bugs per week: tasks finished in the last 28 days at the bug quote of the 28 days before.
+export function bugBaseline({bugs28,count28,bugsPrevious28,previous28,bugPace28}){
+ const bugRate28=bugRate(bugs28,count28),bugRatePrevious28=bugRate(bugsPrevious28,previous28);
+ const expectedBugPace28=count28===null||bugRatePrevious28===null?null:count28/4*bugRatePrevious28/100;
+ return {bugRate28,bugRatePrevious28,expectedBugPace28,bugVsExpected:expectedBugPace28>0&&bugPace28!==null?bugPace28/expectedBugPace28*100:null};
+}
 export function bugSeries(tasks,from,through,historyStart,snapshotDay){
  const created=new Map();for(const task of tasks)if(isBugTask(task))created.set(task.created_date,(created.get(task.created_date)||0)+1);
  const sum=(a,b)=>{let n=0;for(let d=a;d<=b;d=shift(d,1))n+=created.get(d)||0;return n};

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { progressSeries, flowSeries, bugSeries, isBugTask, deepAnalysis, shift, viennaStartMs } from './calendar-series.js';
+import { progressSeries, flowSeries, bugSeries, bugRate, bugBaseline, isBugTask, deepAnalysis, shift, viennaStartMs } from './calendar-series.js';
 
 const today = '2026-11-17', yesterday = shift(today, -1), historyStart = '2026-08-01';
 const completed = [
@@ -56,7 +56,24 @@ describe('live current-day analytics', () => {
 });
 
 describe('new bug reports', () => {
+  it('relates new bugs to tasks finished in the same 28 days', () => {
+    expect(bugRate(2, 20)).toBe(10);
+    expect(bugRate(2, 4)).toBe(50);
+    expect(bugRate(0, 12)).toBe(0);
+    expect(bugRate(3, 0)).toBeNull();
+    expect(bugRate(null, 10)).toBeNull();
+    expect(bugRate(3, null)).toBeNull();
+  });
   const bug = (created_date, extra = {}) => ({ created_date, labels: ['SPARK', 'Bug'], ...extra });
+  it('expects bugs from this window\'s finished tasks at the bug quote of the 28 days before', () => {
+    // Before: 6 bugs on 30 finished tasks = 20 %. Now 50 finished tasks = 12,5 per week → 2,5 bugs per week expected.
+    const better = bugBaseline({ bugs28: 8, count28: 50, bugsPrevious28: 6, previous28: 30, bugPace28: 2 });
+    expect(better.bugRate28).toBeCloseTo(16); expect(better.bugRatePrevious28).toBeCloseTo(20); expect(better.expectedBugPace28).toBeCloseTo(2.5); expect(better.bugVsExpected).toBeCloseTo(80);
+    // Same 2 bugs per week, but only 4 tasks finished (0,2 bugs per week expected): far worse.
+    expect(bugBaseline({ bugs28: 8, count28: 4, bugsPrevious28: 6, previous28: 30, bugPace28: 2 }).bugVsExpected).toBeCloseTo(1000);
+    expect(bugBaseline({ bugs28: 3, count28: 10, bugsPrevious28: 0, previous28: 12, bugPace28: .75 })).toMatchObject({ expectedBugPace28: 0, bugVsExpected: null });
+    expect(bugBaseline({ bugs28: 3, count28: 10, bugsPrevious28: null, previous28: null, bugPace28: .75 })).toMatchObject({ expectedBugPace28: null, bugVsExpected: null });
+  });
   it('recognises the Bug label only', () => {
     expect(isBugTask({ labels: ['Bug'] })).toBe(true);
     expect(isBugTask({ labels: [' bugs '] })).toBe(true);
