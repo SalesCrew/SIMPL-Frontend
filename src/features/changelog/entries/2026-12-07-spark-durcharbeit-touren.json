@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-07T20:45:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Jede laufende Durcharbeit-Tour zeigt ihren eigenen Fortschritt",
+  "summary": "In der SM-App wird eine neue Durcharbeit-Tour nicht mehr mit einer bereits beendeten Tour zusammengezählt. Jede laufende Tour hat ihre eigene Zeile und ihren eigenen Fortschritt.",
+  "cardId": "ca18dd30-d8b3-4881-9d11-277b0ca8c700",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Die SM-App hat alle Ziele eines Kalendermonats zusammengerechnet. Ging eine Tour aus dem Vormonat noch in den Dezember, kamen ihre erledigten Märkte zur neuen Tour dazu. So stand am ersten Tag einer neuen Tour schon „35 von 70 erledigt“, obwohl noch nichts gemacht war."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die SM-App zeigt nur Touren, die heute laufen. Eine beendete Tour verschwindet aus der Liste.",
+        "Auf der Startkarte hat jede laufende Tour ihre eigene Zeile mit eigenem Fortschritt, wie bei den GM-Kampagnen.",
+        "Die Marktliste zeigt immer genau eine Tour. Eine Auswahl gibt es nur, wenn mehrere Touren gleichzeitig laufen; „Alle Kampagnen“ und der Monatsfilter fallen weg.",
+        "Um Mitternacht lädt die Liste neu, damit eine neu startende Tour sofort erscheint."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Die Auswertung pro Kampagne in der Admin-Ansicht bleibt unverändert."
+    }
+  ]
+}
