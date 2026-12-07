@@ -44,8 +44,8 @@ export interface ChangelogEntry {
   title: string;
   summary: string;
   area?: string;
-  /** UUID of the SIMPL card this change completed (traceability only, never shown). */
-  cardId?: string;
+  /** UUID of the SIMPL card this change completed; that card shows the megaphone. null = no card. */
+  cardId: string | null;
   steps?: ChangelogStep[];
   sections?: ChangelogSection[];
 }
@@ -54,4 +54,5 @@ export interface ChangelogMeta {
   id: string;
   publishedAt: string;
   audience: ChangelogAudience;
+  cardId: string | null;
 }

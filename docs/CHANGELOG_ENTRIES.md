@@ -1,6 +1,6 @@
 # Changelog entries („Was ist neu“)
 
-The topbar button left of the profile opens SIMPL's changelog. Every finished SIMPL to-do adds one entry; Claude writes them with the local `simpl-changelog` skill. This repository is **public** and every SIMPL user can open every entry, so entries and screenshots never contain customer names, people's names, internal business details or real workspace data.
+Every finished SIMPL to-do adds one entry to SIMPL's changelog. The finished card then shows a megaphone left of its avatar that opens exactly that entry; the megaphone in the topbar (left of the profile) opens all entries. Claude writes them with the local `simpl-changelog` skill. This repository is **public** and every SIMPL user can open every entry, so entries and screenshots never contain customer names, people's names, internal business details or real workspace data.
 
 ## Files
 
@@ -22,7 +22,7 @@ The topbar button left of the profile opens SIMPL's changelog. Every finished SI
   "area": "E-Mail",                          // optional short area: Taskboard, Karten, E-Mail, Mac-App, Widget, Profil, Docs, Team …
   "title": "…",                              // ≤ 80 chars, what is different for the user
   "summary": "…",                            // ≤ 280 chars, 1–2 sentences
-  "cardId": "uuid",                          // optional SIMPL card id, traceability only (never shown)
+  "cardId": "uuid",                          // required: the finished SIMPL card (puts the megaphone on it); null if no card
   "steps": [ /* visual changes */ ],
   "sections": [ /* text */ ]
 }
@@ -83,3 +83,5 @@ node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write
 ```
 
 Selectors are Playwright selectors (CSS, `role=…`, `>> nth=0`). Circles enclose the element's corners plus padding.
+
+The demo's cards are fictional (ids `c1` … `c13`), so real `cardId`s never match there. To show a card megaphone in demo screenshots, link a demo card to the entry in `src/features/changelog/demo-links.ts` (demo only; the live app uses `cardId`).

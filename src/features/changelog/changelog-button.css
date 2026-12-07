@@ -64,3 +64,54 @@
     animation: none;
   }
 }
+
+/* Card megaphone: sits left of the card's avatar when the card has a changelog entry. */
+.card-changelog {
+  margin-left: auto;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: #e6f2ea;
+  color: #2f8a5f;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+.card-changelog:hover {
+  background: #d4eadc;
+  color: #1f6b47;
+}
+.card-changelog:hover svg {
+  transform: rotate(-8deg);
+}
+.card-changelog svg {
+  transition: transform 0.2s ease;
+}
+.card-changelog:active {
+  transform: scale(0.94);
+}
+.card-changelog:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px #2f8a5f;
+}
+.card-footer .card-changelog ~ .avatar {
+  margin-left: -3px;
+}
+.card-changelog-portal {
+  display: contents;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-changelog,
+  .card-changelog svg {
+    transition: none;
+  }
+}

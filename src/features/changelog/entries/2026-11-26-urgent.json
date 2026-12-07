@@ -5,6 +5,7 @@
   "area": "Taskboard",
   "title": "Urgent: Deadlines für dringende Karten",
   "summary": "Markiere eine Karte als Urgent und gib ihr eine Deadline. Das Board zeigt dann, wann sie fällig ist – und eine eigene Ansicht sammelt alle dringenden Karten.",
+  "cardId": null,
   "sections": [
     {
       "title": "Überall gleich",

@@ -22,7 +22,9 @@ describe("changelog entry files", () => {
     expect(entry.title.length).toBeLessThanOrEqual(80);
     expect(entry.summary.length).toBeGreaterThan(0);
     expect(entry.summary.length).toBeLessThanOrEqual(280);
-    if (entry.cardId) expect(entry.cardId).toMatch(/^[0-9a-f-]{36}$/);
+    // Required (the app bundles it to put the megaphone on the card); null when no card belongs to the change.
+    expect(Object.hasOwn(entry, "cardId"), "cardId is required (UUID or null)").toBe(true);
+    if (entry.cardId !== null) expect(entry.cardId).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
     expect(entry.steps?.length || entry.sections?.length, "needs steps or sections").toBeTruthy();
     for (const section of entry.sections ?? []) {
       expect(section.title.length).toBeGreaterThan(0);

@@ -27,14 +27,25 @@ const kindIcon = { feature: Rocket, improvement: TrendingUp, fix: Wrench } satis
 
 type Escape = () => boolean;
 
-export default function ChangelogDialog({ admin, newSince, onClose }: { admin: boolean; newSince: number; onClose: () => void }) {
+export default function ChangelogDialog({
+  admin,
+  newSince,
+  initialEntryId,
+  onClose,
+}: {
+  admin: boolean;
+  newSince: number;
+  /** Opens straight into this entry (from a card's megaphone); "Alle Änderungen" still leads to the list. */
+  initialEntryId?: string;
+  onClose: () => void;
+}) {
   const entries = useMemo(() => changelogEntries.filter(visibleTo(admin)), [admin]);
   const groups = useMemo(() => groupByMonth(entries), [entries]);
   const freshCount = entries.filter((entry) => isNew(entry, newSince)).length;
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(initialEntryId ?? null);
   const selected = entries.find((entry) => entry.id === selectedId) ?? null;
   const visual = !!selected?.steps?.length;
-  const lastOpened = useRef<string | null>(null);
+  const lastOpened = useRef<string | null>(initialEntryId ?? null);
   const listRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
   // Children register handlers so Escape and arrow keys work wherever focus is inside the dialog.

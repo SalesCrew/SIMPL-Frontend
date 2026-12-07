@@ -3,25 +3,35 @@
   "audience": "everyone",
   "kind": "feature",
   "area": "Taskboard",
-  "title": "Was ist neu: alle Änderungen an SIMPL an einem Ort",
-  "summary": "Oben rechts neben deinem Profil siehst du jetzt, was sich an SIMPL geändert hat. Sichtbare Änderungen zeigen wir Schritt für Schritt mit markierten Bildern.",
+  "title": "Das Megafon zeigt, was eine Aufgabe geändert hat",
+  "summary": "Ist eine Aufgabe fertig, sitzt auf ihrer Karte ein Megafon neben den Initialen – ein Klick zeigt, was sich geändert hat. Alle Änderungen findest du oben rechts neben deinem Profil.",
+  "cardId": null,
   "steps": [
     {
       "image": "/changelog/2026-12-07-changelog/step-1.jpg",
       "width": 1440,
       "height": 900,
-      "alt": "Kopfzeile von SIMPL mit dem neuen Symbol neben dem Profil",
-      "title": "Das neue Symbol oben rechts",
-      "text": "Neben deinem Profil sitzt jetzt „Was ist neu“. Ein grüner Punkt zeigt, dass es seit deinem letzten Besuch Änderungen gibt.",
+      "alt": "Taskboard mit Megafon auf einer Karte und in der Kopfzeile",
+      "title": "Das Megafon auf der Karte",
+      "text": "Ist eine Aufgabe fertig, sitzt auf ihrer Karte links neben den Initialen ein Megafon. Ein Klick zeigt genau diese Änderung. Alle Änderungen auf einmal findest du oben rechts neben deinem Profil.",
       "annotations": [
+        {
+          "shape": "circle",
+          "x": 0.3006,
+          "y": 0.5388,
+          "w": 0.0329,
+          "h": 0.0526,
+          "label": "Auf der Karte",
+          "text": "Öffnet den Eintrag zu dieser Aufgabe."
+        },
         {
           "shape": "circle",
           "x": 0.9092,
           "y": 0.0119,
           "w": 0.0386,
           "h": 0.0618,
-          "label": "Was ist neu",
-          "text": "Ein Klick öffnet alle Änderungen."
+          "label": "Alle Änderungen",
+          "text": "Ein grüner Punkt zeigt Neues seit deinem letzten Besuch."
         }
       ]
     },

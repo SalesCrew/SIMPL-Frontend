@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { changelogEntries } from "./entries";
 import { focusPoint, groupByMonth, markerPosition } from "./format";
-import { changelogMeta, visibleTo } from "./meta";
+import { demoCardEntries } from "./demo-links";
+import { changelogMeta, entryForCard, visibleTo } from "./meta";
 import { FIRST_VISIT_WINDOW_MS, isNew, latestPublishedAt, newSince, readSeen, writeSeen } from "./seen";
 import type { ChangelogEntry } from "./types";
 
@@ -14,7 +15,7 @@ describe("changelog bundle", () => {
     expect(changelogMeta).toHaveLength(changelogEntries.length);
     for (const meta of changelogMeta) {
       const entry = changelogEntries.find((item) => item.id === meta.id)!;
-      expect(meta).toEqual({ id: entry.id, publishedAt: entry.publishedAt, audience: entry.audience });
+      expect(meta).toEqual({ id: entry.id, publishedAt: entry.publishedAt, audience: entry.audience, cardId: entry.cardId });
     }
   });
 });
@@ -71,5 +72,26 @@ describe("changelog layout helpers", () => {
     const marked = { steps: [{ annotations: [{ shape: "box", x: 0.1, y: 0.2, w: 0.2, h: 0.1, label: "a" }] }] } as ChangelogEntry;
     expect(focusPoint(marked)).toEqual({ x: 0.2, y: 0.25, zoom: 2.5 });
     expect(focusPoint({} as ChangelogEntry)).toEqual({ x: 0.5, y: 0.5, zoom: 1 });
+  });
+});
+
+describe("card megaphone", () => {
+  const meta = [
+    { id: "2026-12-01-a", publishedAt: "2026-12-01T10:00:00+01:00", audience: "everyone" as const, cardId: "card-1" },
+    { id: "2026-12-05-b", publishedAt: "2026-12-05T10:00:00+01:00", audience: "everyone" as const, cardId: "card-1" },
+    { id: "2026-12-06-c", publishedAt: "2026-12-06T10:00:00+01:00", audience: "admin" as const, cardId: "card-2" },
+    { id: "2026-12-07-d", publishedAt: "2026-12-07T10:00:00+01:00", audience: "everyone" as const, cardId: null },
+  ];
+
+  it("finds the newest entry of a card and hides admin entries from members", () => {
+    expect(entryForCard("card-1", false, {}, meta)?.id).toBe("2026-12-05-b");
+    expect(entryForCard("card-2", false, {}, meta)).toBeUndefined();
+    expect(entryForCard("card-2", true, {}, meta)?.id).toBe("2026-12-06-c");
+    expect(entryForCard("card-3", true, {}, meta)).toBeUndefined();
+    expect(entryForCard("demo-card", false, { "demo-card": "2026-12-07-d" }, meta)?.id).toBe("2026-12-07-d");
+  });
+
+  it("links demo cards only to entries that exist", () => {
+    for (const id of Object.values(demoCardEntries)) expect(changelogMeta.map((entry) => entry.id)).toContain(id);
   });
 });
