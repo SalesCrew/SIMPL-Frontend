@@ -83,7 +83,7 @@
           "selector": ".cl-rail",
           "pad": 0,
           "label": "Erklärungen",
-          "text": "Fährst du über eine Erklärung, hebt das Bild die passende Stelle hervor."
+          "text": "Jede Nummer hier gehört zur gleichen Nummer im Bild."
         },
         {
           "selectors": [
