@@ -1,0 +1,26 @@
+{
+  "publishedAt": "2026-12-07T20:52:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "PULSE",
+  "title": "PULSE: User-Verwaltung mit Rollen, Mandanten und Funktionen",
+  "summary": "In PULSE legst du jetzt selbst User an, schaltest sie für einzelne Mandanten frei und bestimmst, welche Funktionen sie nutzen dürfen. Angemeldet wird mit E-Mail und Passwort.",
+  "cardId": "c498bee0-aab1-4873-822d-c6634c07e636",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Es gibt zwei Rollen: „Admin“ und „User“. Die Ansicht dafür heißt „User“ („Neuer User“, „User anlegen“, „User verwalten“).",
+        "Jeder User wird für einen oder mehrere der vier Mandanten freigeschaltet; wer mehrere hat, wechselt oben zwischen ihnen.",
+        "Funktionen wie Rechnungen abschließen, Buchhaltung und WinLine, Kunden und Vorlagen oder Firmeneinstellungen werden pro User freigegeben. Menü und Aktionen zeigen nur, was freigegeben ist.",
+        "Neue User bekommen einen einmaligen Einladungslink, mit dem sie ihr Passwort setzen. Den Link leitest du selbst weiter; auch ein Link zum Zurücksetzen lässt sich so erstellen.",
+        "Die Anmeldung läuft mit E-Mail und Passwort; der bisherige Zugangscode bleibt als eigener Reiter verfügbar."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Leg die User unter „User“ an, gib Mandanten und Funktionen frei und schick ihnen den Einladungslink."
+    }
+  ]
+}
