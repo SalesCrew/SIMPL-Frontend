@@ -1,0 +1,24 @@
+{
+  "publishedAt": "2026-12-07T20:47:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Samsung Compass",
+  "title": "Samsung Compass: Admins können die SV-Ansicht lesend prüfen",
+  "summary": "Bestehende Admins öffnen die Ansicht der SECs jetzt direkt in ihrem Admin-Bereich, mit Personen- und Gruppenauswahl. Ihre Adminrechte bleiben unverändert.",
+  "cardId": "dc482737-32ed-4727-9604-b64fc4259702",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Im Admin-Bereich von Samsung Compass ist die SV-Ansicht eingebettet.",
+        "Du wählst eine Person oder Gruppe und siehst, was die SECs sehen.",
+        "Die Ansicht ist nur zum Ansehen: Du kannst dort nichts ändern, und deine bisherigen Adminrechte bleiben gleich."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du brauchst keinen zweiten Zugang. Mit deinem bestehenden Admin-Account öffnest du die SV-Ansicht direkt."
+    }
+  ]
+}
