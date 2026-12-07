@@ -1,0 +1,24 @@
+{
+  "publishedAt": "2026-12-07T20:55:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Nespresso",
+  "title": "Nespresso: Einsätze alle annehmen oder einzeln mit Begründung ablehnen",
+  "summary": "Promotoren können ihre Einsatz-Anfragen jetzt mit „Alle annehmen“ auf einmal bestätigen oder einzelne Einsätze abwählen. Für jeden abgewählten Einsatz ist eine Begründung Pflicht, und du siehst sie im Einsatzplan.",
+  "cardId": "c20be06f-df78-4353-8c6a-51aa88ca1020",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "In den Einsatz-Anfragen der Promotor-App gibt es „Alle annehmen“: alle offenen Einsätze werden mit einem Klick bestätigt.",
+        "Über „Auswählen“ kann der Promotor einzelne Einsätze abwählen. Danach öffnet sich ein Fenster, in dem er pro Markt eine Begründung angeben muss; erst dann wird etwas gesendet.",
+        "Im Admin-Einsatzplan zeigt das Popup „Abgelehnt“ unter jedem Namen die Begründung. Ablehnungen ohne Begründung sehen aus wie bisher."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Fahr im Einsatzplan mit der Maus über „Abgelehnt“, um zu sehen, wer welchen Einsatz warum abgelehnt hat."
+    }
+  ]
+}
