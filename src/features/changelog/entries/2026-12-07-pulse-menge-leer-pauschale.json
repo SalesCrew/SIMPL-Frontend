@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-07T20:53:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Leere Menge rechnet als Pauschale",
+  "summary": "Bei „Menge/Einheit“ musst du keine Zahl größer als 0 mehr eintragen. Bleibt die Menge leer, zählt die Position als Pauschale.",
+  "cardId": "253f0e11-6564-4436-9ed5-41ccf0636a79",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Das Mengenfeld einer Position darf leer bleiben.",
+        "Eine Position ohne Menge zählt als Pauschale: Der Preis wird genau einmal gerechnet, und die Zeile „Gesamt“ entfällt.",
+        "Im PDF steht bei dieser Position nur die Einheit, ohne Menge."
+      ]
+    },
+    {
+      "title": "Beispiel",
+      "text": "Position „Projektbetreuung“, Einheit „pauschal“, Preis 500 €, Menge leer: Auf der Rechnung stehen 500 € und im PDF nur „pauschal“."
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Lass die Menge einfach leer, wenn eine Position pauschal abgerechnet wird."
+    }
+  ]
+}
