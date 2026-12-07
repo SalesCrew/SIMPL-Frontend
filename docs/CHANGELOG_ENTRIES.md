@@ -1,6 +1,6 @@
 # Changelog entries („Was ist neu“)
 
-Every finished SIMPL to-do adds one entry to SIMPL's changelog. The finished card then shows a megaphone left of its avatar that opens exactly that entry; the megaphone in the topbar (left of the profile) opens all entries. Claude writes them with the local `simpl-changelog` skill. This repository is **public** and every SIMPL user can open every entry, so entries and screenshots never contain customer names, people's names, internal business details or real workspace data.
+Every finished SIMPL to-do adds one entry to SIMPL's changelog. The finished card then shows a megaphone left of its avatar that opens exactly that entry; the megaphone in the topbar (left of the profile) opens all entries. Claude writes them with the local `simpl-changelog` skill. Every finished card gets an entry, whatever product or customer it belongs to, and every SIMPL user sees every entry. This repository is **public**, so entries may name products and customers but never contain passwords, keys, tokens, access links, e-mail addresses, phone numbers or production screenshots.
 
 ## Files
 
@@ -54,7 +54,7 @@ An entry needs `steps` (screenshots with an instruction, shown as a wizard) or `
 
 ## Screenshot spec
 
-Screenshots only come from the **local demo** (`npm run dev -- --port 5181` without Supabase env). The script refuses other hosts and pages without the „Lokale Demo“ status, captures 1440×900 at 2× as JPEG, **draws the markings into the image** (green circle or box, numbered badge, light spotlight) and writes `steps` into the entry. The app never draws markings itself, so always look at every generated image before committing:
+Screenshots only come from a **local app with test data**, never production. For SIMPL that is the local demo (`npm run dev -- --port 5181` without Supabase env); the script refuses SIMPL pages without the „Lokale Demo“ status. For a card about another product, run that product's dev server locally with its seed or demo data and add `"app": "<product>"`, `"baseUrl": "http://127.0.0.1:<port>"` and `"expect": "<text on its start page>"` to the spec; storage is then kept between shots unless `"resetStorage": true`. The script refuses every host that isn't localhost, captures 1440×900 at 2× as JPEG, **draws the markings into the image** (green circle or box, numbered badge, light spotlight) and writes `steps` into the entry. The app never draws markings itself, so always look at every generated image before committing:
 
 ```bash
 node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write

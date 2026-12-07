@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Captures changelog screenshots from the LOCAL DEMO with the markings drawn INTO the image
+// Captures changelog screenshots from a LOCAL app with the markings drawn INTO the image
 // (green circle/box, numbered marker, light spotlight) and writes the entry's `steps`.
 // The JSON keeps only the explanations (label/text); the app shows them beside and below the image.
 //
 //   npm run dev -- --port 5181                     (no Supabase env → demo data)
 //   node scripts/changelog-shot.mjs shots.json --write
 //
-// The repository is public: screenshots must never show real workspaces, so the script only
-// talks to localhost and refuses to run unless the app reports the local demo.
+// Screenshots never show production data, so the script only talks to localhost. For SIMPL
+// (the default) it also refuses to run unless the app reports the local demo; for another
+// product ("app" in the spec) the start page must show the spec's "expect" text.
 // Spec format: docs/CHANGELOG_ENTRIES.md → "Screenshot spec".
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -25,7 +26,12 @@ const id = spec.id;
 if (!/^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(id ?? "")) throw new Error(`Invalid entry id "${id}" (YYYY-MM-DD-slug)`);
 const baseUrl = new URL(spec.baseUrl ?? "http://127.0.0.1:5181");
 if (!["localhost", "127.0.0.1", "[::1]"].includes(baseUrl.hostname))
-  throw new Error(`Screenshots only come from the local demo, not ${baseUrl.host}.`);
+  throw new Error(`Screenshots only come from a local app, not ${baseUrl.host}.`);
+// SIMPL by default; another product names itself and a text its start page shows.
+const isSimpl = !spec.app || spec.app === "SIMPL";
+if (!isSimpl && !spec.expect) throw new Error(`"expect" is required for app "${spec.app}" (a text its start page shows).`);
+// The SIMPL demo starts each shot from clean storage; another product keeps its local login unless told otherwise.
+const resetStorage = spec.resetStorage ?? isSimpl;
 const viewport = spec.viewport ?? { width: 1440, height: 900 };
 const scale = spec.scale ?? 2;
 const quality = spec.quality ?? 84;
@@ -37,8 +43,10 @@ try {
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale, locale: "de-AT", timezoneId: "Europe/Vienna", reducedMotion: "reduce" });
   const page = await context.newPage();
   await page.goto(new URL("/", baseUrl).href, { waitUntil: "networkidle" });
-  if (!(await page.getByText("Lokale Demo", { exact: false }).count()))
+  if (isSimpl && !(await page.getByText("Lokale Demo", { exact: false }).count()))
     throw new Error("The page is not the local demo (expected the 'Lokale Demo' status). Start the dev server without Supabase env.");
+  if (!isSimpl && !(await page.getByText(spec.expect, { exact: false }).count()))
+    throw new Error(`The page at ${baseUrl.host} does not show "${spec.expect}" — is ${spec.app} running there?`);
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
@@ -47,8 +55,10 @@ try {
     // "continue": true keeps the page as the previous shot left it (e.g. after setting a value).
     if (!shot.continue) {
       await page.goto(new URL(shot.path ?? "/", baseUrl).href, { waitUntil: "networkidle" });
-      await page.evaluate(() => localStorage.clear());
-      await page.reload({ waitUntil: "networkidle" });
+      if (resetStorage) {
+        await page.evaluate(() => localStorage.clear());
+        await page.reload({ waitUntil: "networkidle" });
+      }
       await page.evaluate(() => document.fonts.ready);
     }
     for (const action of shot.actions ?? []) await run(page, action);
