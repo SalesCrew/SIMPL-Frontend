@@ -35,6 +35,7 @@ import { Tooltip, type TooltipContentProps } from "./ui/Tooltip";
 import { compareUrgency, isUrgentLabel } from "../features/urgent/model";
 import { cardReadLabel } from "../card-review";
 import { UrgentBadge, UrgentDeadlineLine } from "../features/urgent/UrgentTagPicker";
+import { CardChangelogButton } from "../features/changelog/CardChangelogButton";
 import {
   initials,
   type BoardState,
@@ -77,6 +78,7 @@ export function Avatar({
 function CardFace({
   card,
   state,
+  current,
   open,
   mutate,
   busy,
@@ -231,6 +233,7 @@ function CardFace({
             </span>
           )}
         </span>
+        <CardChangelogButton cardId={card.id} cardTitle={card.title} userId={current.id} admin={current.role === "admin"} />
         <Avatar
           profile={creator}
           tooltipLabel={`Erstellt von ${creator?.name || "unbekanntem Mitglied"}`}

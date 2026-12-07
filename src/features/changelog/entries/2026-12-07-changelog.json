@@ -1,0 +1,107 @@
+{
+  "publishedAt": "2026-12-07T17:00:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Taskboard",
+  "title": "Das Megafon zeigt, was eine Aufgabe geändert hat",
+  "summary": "Ist eine Aufgabe fertig, sitzt auf ihrer Karte ein Megafon neben den Initialen – ein Klick zeigt, was sich geändert hat. Alle Änderungen findest du oben rechts neben deinem Profil.",
+  "cardId": null,
+  "steps": [
+    {
+      "image": "/changelog/2026-12-07-changelog/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Taskboard mit Megafon auf einer Karte und in der Kopfzeile",
+      "title": "Das Megafon auf der Karte",
+      "text": "Ist eine Aufgabe fertig, sitzt auf ihrer Karte links neben den Initialen ein Megafon. Ein Klick zeigt genau diese Änderung. Alle Änderungen auf einmal findest du oben rechts neben deinem Profil.",
+      "annotations": [
+        {
+          "label": "Auf der Karte",
+          "text": "Öffnet den Eintrag zu dieser Aufgabe."
+        },
+        {
+          "label": "Alle Änderungen",
+          "text": "Ein grüner Punkt zeigt Neues seit deinem letzten Besuch."
+        }
+      ],
+      "focus": {
+        "x": 0.3006,
+        "y": 0.0119,
+        "w": 0.6472,
+        "h": 0.5796
+      }
+    },
+    {
+      "image": "/changelog/2026-12-07-changelog/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Übersicht „Was ist neu“ mit Einträgen nach Monaten",
+      "title": "Alle Änderungen auf einen Blick",
+      "text": "Jede fertige Aufgabe bekommt einen Eintrag – die neuesten stehen oben, nach Monaten sortiert. Was neu für dich ist, hat einen grünen Punkt.",
+      "annotations": [
+        {
+          "label": "Ein Eintrag pro Aufgabe",
+          "text": "Art der Änderung, Datum und eine kurze Zusammenfassung."
+        },
+        {
+          "label": "Bilder oder Text",
+          "text": "Zeigt, ob der Eintrag eine Bildstrecke hat."
+        }
+      ],
+      "focus": {
+        "x": 0.2438,
+        "y": 0.3329,
+        "w": 0.5125,
+        "h": 0.1992
+      }
+    },
+    {
+      "image": "/changelog/2026-12-07-changelog/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Geöffneter Eintrag mit markiertem Bild, Erklärungen und Schritten",
+      "title": "Schritt für Schritt mit Markierungen",
+      "text": "Ein Eintrag mit Bildern führt dich durch die Änderung. Nummern im Bild gehören zu den Erklärungen rechts; mit den Pfeiltasten oder „Weiter“ geht es zum nächsten Bild.",
+      "annotations": [
+        {
+          "label": "Markiertes Bild",
+          "text": "Was sich geändert hat, ist eingekreist oder eingerahmt."
+        },
+        {
+          "label": "Erklärungen",
+          "text": "Fährst du über eine Erklärung, hebt das Bild die passende Stelle hervor."
+        },
+        {
+          "label": "Alle Schritte",
+          "text": "Springe direkt zu einem Bild oder blättere weiter."
+        }
+      ],
+      "focus": {
+        "x": 0.1076,
+        "y": 0.1733,
+        "w": 0.8014,
+        "h": 0.7833
+      }
+    },
+    {
+      "image": "/changelog/2026-12-07-changelog/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Eintrag ohne Bilder mit Abschnitten und Tipp",
+      "title": "Kleine Änderungen als Text",
+      "text": "Wenn sich nichts Sichtbares ändert, etwa bei einer Fehlerbehebung im Hintergrund, erklärt ein kurzer Text, was anders ist und ob du etwas tun musst.",
+      "annotations": [
+        {
+          "label": "Was du tun musst",
+          "text": "Steht immer in einem eigenen Hinweis."
+        }
+      ],
+      "focus": {
+        "x": 0.2535,
+        "y": 0.6386,
+        "w": 0.4931,
+        "h": 0.1093
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "2026-12-07-changelog",
+  "hide": [
+    ".card-undo-stack"
+  ],
+  "shots": [
+    {
+      "title": "Das Megafon auf der Karte",
+      "text": "Ist eine Aufgabe fertig, sitzt auf ihrer Karte links neben den Initialen ein Megafon. Ein Klick zeigt genau diese Änderung. Alle Änderungen auf einmal findest du oben rechts neben deinem Profil.",
+      "alt": "Taskboard mit Megafon auf einer Karte und in der Kopfzeile",
+      "annotations": [
+        {
+          "selector": ".card-changelog >> nth=0",
+          "shape": "circle",
+          "pad": 6,
+          "label": "Auf der Karte",
+          "text": "Öffnet den Eintrag zu dieser Aufgabe."
+        },
+        {
+          "selector": "button.changelog-button",
+          "shape": "circle",
+          "pad": 8,
+          "label": "Alle Änderungen",
+          "text": "Ein grüner Punkt zeigt Neues seit deinem letzten Besuch."
+        }
+      ]
+    },
+    {
+      "title": "Alle Änderungen auf einen Blick",
+      "text": "Jede fertige Aufgabe bekommt einen Eintrag – die neuesten stehen oben, nach Monaten sortiert. Was neu für dich ist, hat einen grünen Punkt.",
+      "alt": "Übersicht „Was ist neu“ mit Einträgen nach Monaten",
+      "actions": [
+        {
+          "click": "button.changelog-button"
+        },
+        {
+          "waitFor": ".changelog-dialog .cl-row"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".cl-row >> nth=0",
+          "label": "Ein Eintrag pro Aufgabe",
+          "text": "Art der Änderung, Datum und eine kurze Zusammenfassung."
+        },
+        {
+          "selector": ".cl-row-aside >> nth=1",
+          "shape": "box",
+          "pad": 6,
+          "label": "Bilder oder Text",
+          "text": "Zeigt, ob der Eintrag eine Bildstrecke hat."
+        }
+      ]
+    },
+    {
+      "title": "Schritt für Schritt mit Markierungen",
+      "text": "Ein Eintrag mit Bildern führt dich durch die Änderung. Nummern im Bild gehören zu den Erklärungen rechts; mit den Pfeiltasten oder „Weiter“ geht es zum nächsten Bild.",
+      "alt": "Geöffneter Eintrag mit markiertem Bild, Erklärungen und Schritten",
+      "actions": [
+        {
+          "click": "button.changelog-button"
+        },
+        {
+          "click": ".cl-row[data-entry=\"2026-11-26-urgent\"]"
+        },
+        {
+          "waitFor": ".cl-frame"
+        },
+        {
+          "wait": 900
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".cl-frame",
+          "label": "Markiertes Bild",
+          "text": "Was sich geändert hat, ist eingekreist oder eingerahmt."
+        },
+        {
+          "selector": ".cl-rail",
+          "pad": 0,
+          "label": "Erklärungen",
+          "text": "Fährst du über eine Erklärung, hebt das Bild die passende Stelle hervor."
+        },
+        {
+          "selectors": [
+            ".cl-steps",
+            ".cl-nav"
+          ],
+          "pad": 4,
+          "label": "Alle Schritte",
+          "text": "Springe direkt zu einem Bild oder blättere weiter."
+        }
+      ]
+    },
+    {
+      "title": "Kleine Änderungen als Text",
+      "text": "Wenn sich nichts Sichtbares ändert, etwa bei einer Fehlerbehebung im Hintergrund, erklärt ein kurzer Text, was anders ist und ob du etwas tun musst.",
+      "alt": "Eintrag ohne Bilder mit Abschnitten und Tipp",
+      "actions": [
+        {
+          "click": "button.changelog-button"
+        },
+        {
+          "click": ".cl-row[data-entry=\"2026-12-07-email-sofort\"]"
+        },
+        {
+          "waitFor": ".cl-article"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".cl-tone-tip",
+          "label": "Was du tun musst",
+          "text": "Steht immer in einem eigenen Hinweis."
+        }
+      ]
+    }
+  ]
+}

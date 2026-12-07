@@ -1,0 +1,105 @@
+{
+  "id": "2026-11-26-urgent",
+  "shots": [
+    {
+      "title": "In der Karte: Urgent wählen und Deadline festlegen",
+      "text": "Öffne eine Karte und klicke bei den Labels auf Urgent. Wähle eine Schnellauswahl oder tippe ein eigenes Datum ein, dann auf „Urgent setzen“.",
+      "alt": "Geöffnete Karte mit der Deadline-Auswahl für Urgent",
+      "actions": [
+        {
+          "click": "role=heading[name=\"Dashboard – Mitbewerb\"] >> role=button"
+        },
+        {
+          "click": "button[aria-label=\"Urgent auswählen und Deadline festlegen\"]"
+        },
+        {
+          "waitFor": ".urgent-popover"
+        },
+        {
+          "click": ".urgent-quick-actions button >> nth=2"
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".urgent-tag-trigger",
+          "shape": "circle",
+          "label": "Urgent-Label",
+          "text": "Sitzt bei den anderen Labels der Karte."
+        },
+        {
+          "selector": ".urgent-quick-actions",
+          "label": "Schnellauswahl",
+          "text": "Heute, Morgen oder Ende der Woche mit einem Klick."
+        },
+        {
+          "selector": ".urgent-date-input",
+          "label": "Eigenes Datum",
+          "text": "Als TT.MM.JJJJ eintippen oder im Kalender wählen."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Auf dem Board: Fälligkeit auf einen Blick",
+      "text": "Urgent-Karten tragen den roten Urgent-Tag und zeigen, wann sie fällig sind. Ist die Deadline vorbei, steht dort „Überfällig“.",
+      "alt": "Board mit einer Urgent-Karte und ihrer Fälligkeit",
+      "actions": [
+        {
+          "click": ".urgent-apply"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "role=dialog >> button[aria-label=\"Schließen\"]"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "article:has(.urgent-tag-static)",
+          "label": "Urgent-Karte",
+          "text": "Der Tag steht vor allen anderen Labels."
+        },
+        {
+          "selector": "article .urgent-deadline-line",
+          "shape": "box",
+          "label": "Fälligkeit",
+          "text": "Relativ zu heute, z. B. „Fällig · Freitag“.",
+          "pad": 6
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Alle dringenden Karten in einer Ansicht",
+      "text": "In der Seitenleiste findest du „Urgent“. Die Zahl zeigt, wie viele offene Urgent-Karten es gerade gibt; die Ansicht listet nur diese.",
+      "alt": "Urgent-Ansicht mit der Zahl offener Urgent-Karten in der Seitenleiste",
+      "actions": [
+        {
+          "click": "button[aria-label=\"Urgent\"]"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button[aria-label=\"Urgent\"]",
+          "label": "Urgent-Ansicht",
+          "text": "Mit Zähler für offene Urgent-Karten."
+        },
+        {
+          "selector": "article:has(.urgent-tag-static)",
+          "label": "Nur dringende Karten",
+          "text": "Erledigte Karten fallen automatisch heraus."
+        }
+      ]
+    }
+  ],
+  "hide": [
+    ".card-undo-stack"
+  ]
+}

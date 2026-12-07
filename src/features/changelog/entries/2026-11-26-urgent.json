@@ -1,0 +1,94 @@
+{
+  "publishedAt": "2026-11-26T16:15:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Taskboard",
+  "title": "Urgent: Deadlines für dringende Karten",
+  "summary": "Markiere eine Karte als Urgent und gib ihr eine Deadline. Das Board zeigt dann, wann sie fällig ist – und eine eigene Ansicht sammelt alle dringenden Karten.",
+  "cardId": null,
+  "sections": [
+    {
+      "title": "Überall gleich",
+      "tone": "note",
+      "text": "Urgent und die Deadline siehst du auch in der Mac-App und im Widget."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-11-26-urgent/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Geöffnete Karte mit der Deadline-Auswahl für Urgent",
+      "title": "In der Karte: Urgent wählen und Deadline festlegen",
+      "text": "Öffne eine Karte und klicke bei den Labels auf Urgent. Wähle eine Schnellauswahl oder tippe ein eigenes Datum ein, dann auf „Urgent setzen“.",
+      "annotations": [
+        {
+          "label": "Urgent-Label",
+          "text": "Sitzt bei den anderen Labels der Karte."
+        },
+        {
+          "label": "Schnellauswahl",
+          "text": "Heute, Morgen oder Ende der Woche mit einem Klick."
+        },
+        {
+          "label": "Eigenes Datum",
+          "text": "Als TT.MM.JJJJ eintippen oder im Kalender wählen."
+        }
+      ],
+      "focus": {
+        "x": 0.1603,
+        "y": 0.4603,
+        "w": 0.2473,
+        "h": 0.2819
+      }
+    },
+    {
+      "image": "/changelog/2026-11-26-urgent/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Board mit einer Urgent-Karte und ihrer Fälligkeit",
+      "title": "Auf dem Board: Fälligkeit auf einen Blick",
+      "text": "Urgent-Karten tragen den roten Urgent-Tag und zeigen, wann sie fällig sind. Ist die Deadline vorbei, steht dort „Überfällig“.",
+      "annotations": [
+        {
+          "label": "Urgent-Karte",
+          "text": "Der Tag steht vor allen anderen Labels."
+        },
+        {
+          "label": "Fälligkeit",
+          "text": "Relativ zu heute, z. B. „Fällig · Freitag“."
+        }
+      ],
+      "focus": {
+        "x": 0.1778,
+        "y": 0.4022,
+        "w": 0.1875,
+        "h": 0.2213
+      }
+    },
+    {
+      "image": "/changelog/2026-11-26-urgent/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Urgent-Ansicht mit der Zahl offener Urgent-Karten in der Seitenleiste",
+      "title": "Alle dringenden Karten in einer Ansicht",
+      "text": "In der Seitenleiste findest du „Urgent“. Die Zahl zeigt, wie viele offene Urgent-Karten es gerade gibt; die Ansicht listet nur diese.",
+      "annotations": [
+        {
+          "label": "Urgent-Ansicht",
+          "text": "Mit Zähler für offene Urgent-Karten."
+        },
+        {
+          "label": "Nur dringende Karten",
+          "text": "Erledigte Karten fallen automatisch heraus."
+        }
+      ],
+      "focus": {
+        "x": 0.0063,
+        "y": 0.2711,
+        "w": 0.359,
+        "h": 0.3524
+      }
+    }
+  ]
+}
