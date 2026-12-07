@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-07T20:48:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Samsung Compass",
+  "title": "Samsung Compass: Neue Monate starten direkt mit Weekly Progress",
+  "summary": "Beim Import der neuen Monatsziele gibt es die Phase „Monatsstart“ nicht mehr. Ein neuer Monat startet als Weekly Progress und übernimmt die neuen Ziele samt bereits verkaufter Mengen.",
+  "cardId": "a61df9af-617c-42a5-bde0-7dbc0ca96e79",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Zum Monatsanfang ließ sich der Import der neuen Ziele als „Monatsstart“ nicht durchführen: Der Tracker enthält zu diesem Zeitpunkt immer schon verkaufte Mengen, und der Import hat das als Fehler gemeldet."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Phase „Monatsstart“ wird beim Import nicht mehr angeboten.",
+        "Der erste Tracker eines neuen Monats wird als Weekly Progress importiert: neue Ziele und bereits verkaufte Mengen kommen gemeinsam rein.",
+        "Ältere Importe behalten ihre bisherige Bezeichnung."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Importier den Tracker zum Monatsanfang einfach als Weekly Progress. Eine Fehlermeldung wegen verkaufter Mengen gibt es dabei nicht mehr."
+    }
+  ]
+}
