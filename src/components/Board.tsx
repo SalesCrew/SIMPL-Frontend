@@ -23,7 +23,6 @@ import {
   Circle,
   FolderKanban,
   GripVertical,
-  MessageSquare,
   Paperclip,
   MoreHorizontal,
   LockKeyhole,
@@ -36,6 +35,7 @@ import { compareUrgency, isUrgentLabel } from "../features/urgent/model";
 import { cardReadLabel } from "../card-review";
 import { UrgentBadge, UrgentDeadlineLine } from "../features/urgent/UrgentTagPicker";
 import { CardChangelogButton } from "../features/changelog/CardChangelogButton";
+import { CardCommentCount } from "../features/comment-reads/CardCommentCount";
 import {
   initials,
   type BoardState,
@@ -85,6 +85,7 @@ function CardFace({
   moving = false,
   overlay = false,
   urgentDeadline,
+  unreadComments = false,
 }: {
   card: Card;
   state: BoardState;
@@ -95,6 +96,7 @@ function CardFace({
   moving?: boolean;
   overlay?: boolean;
   urgentDeadline?: string;
+  unreadComments?: boolean;
 }) {
   const {
     attributes,
@@ -221,8 +223,7 @@ function CardFace({
         </Tooltip>
         <span className="card-meta">
           {card.description && <AlignLeft size={14} />}
-          <MessageSquare size={13} />
-          {count || null}
+          <CardCommentCount count={count} unread={unreadComments} />
           {attachments > 0 && (
             <span
               className="card-attachment-count"
@@ -255,6 +256,7 @@ function BoardColumn({
   busy,
   movingCardIds,
   urgentDeadlines,
+  unreadComments,
 }: {
   column: Column;
   cards: Card[];
@@ -267,6 +269,7 @@ function BoardColumn({
   busy: boolean;
   movingCardIds?: ReadonlySet<string>;
   urgentDeadlines?: Readonly<Record<string, string>>;
+  unreadComments?: ReadonlySet<string>;
 }) {
   const { setNodeRef, isOver, over } = useDroppable({
     id: column.id,
@@ -324,6 +327,7 @@ function BoardColumn({
               {...{ card, state, current, open, mutate, busy }}
               moving={movingCardIds?.has(card.id)}
               urgentDeadline={urgentDeadlines?.[card.id]}
+              unreadComments={unreadComments?.has(card.id)}
             />
           ))}
         </div>
@@ -379,6 +383,7 @@ export function Board({
   busy,
   movingCardIds,
   urgentDeadlines,
+  unreadComments,
 }: {
   state: BoardState;
   current: Profile;
@@ -390,6 +395,7 @@ export function Board({
   busy: boolean;
   movingCardIds?: ReadonlySet<string>;
   urgentDeadlines?: Readonly<Record<string, string>>;
+  unreadComments?: ReadonlySet<string>;
 }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const sensors = useSensors(
@@ -448,7 +454,7 @@ export function Board({
           {orderedColumns(state.columns).map((column) => (
             <BoardColumn
               key={column.id}
-              {...{ column, state, current, open, mutate, busy, movingCardIds, urgentDeadlines }}
+              {...{ column, state, current, open, mutate, busy, movingCardIds, urgentDeadlines, unreadComments }}
               cards={visible
                 .filter((c) => c.column_id === column.id)
                 .sort(compareUrgency)}
@@ -473,6 +479,7 @@ export function Board({
               {...{ state, current, open, mutate, busy }}
               overlay
               urgentDeadline={urgentDeadlines?.[active.id]}
+              unreadComments={unreadComments?.has(active.id)}
             />
           </div>
         ) : null}

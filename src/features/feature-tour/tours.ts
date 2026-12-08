@@ -1,5 +1,6 @@
 // Images: cropped from the LOCAL SIMPL demo (demo data only, never production).
 import bilder from "./images/bilder.jpg";
+import kommentarPunkt from "./images/kommentar-punkt.jpg";
 import liste from "./images/liste.jpg";
 import megafonKarte from "./images/megafon-karte.jpg";
 import megafonOben from "./images/megafon-oben.jpg";
@@ -40,6 +41,12 @@ export const changelogTour: FeatureTour = {
       alt: "Ein Eintrag als kurzer Text, ohne Bilder",
       title: "Kurz erklärt, wenn man nichts sieht",
       text: "Ändert sich eine Formel oder etwas im Hintergrund, steht dort in ein paar Sätzen, was neu ist und wie es jetzt rechnet. Schau kurz rein, wenn der grüne Punkt da ist.",
+    },
+    {
+      image: kommentarPunkt,
+      alt: "Eine Karte mit blauem Punkt an der Sprechblase für einen neuen Kommentar",
+      title: "Aber warte – da ist noch mehr",
+      text: "Ein blauer Punkt an der Sprechblase heißt: Jemand hat kommentiert, seit du die Karte zuletzt geöffnet hast. Öffnest du sie, ist er weg – nur bei dir. Alle anderen haben ihren eigenen Punkt.",
     },
   ],
 };

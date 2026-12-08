@@ -1,0 +1,24 @@
+/* Comment count on a card. Blue dot = a comment by someone else since you last opened the card. */
+.card-comments {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-comments-icon {
+  position: relative;
+  display: inline-flex;
+}
+.card-comments.has-unread {
+  color: #2f6fd0;
+  font-weight: var(--font-weight-semibold);
+}
+.card-comments-dot {
+  position: absolute;
+  top: -3px;
+  right: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f6fd0;
+  box-shadow: 0 0 0 1.5px #fff;
+}

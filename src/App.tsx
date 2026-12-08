@@ -40,6 +40,7 @@ import { NotificationBell } from "./components/NotificationBell";
 import { ChangelogButton } from "./features/changelog/ChangelogButton";
 import { CHANGELOG_TOUR } from "./features/feature-tour/acknowledgement";
 import { useFeatureTour } from "./features/feature-tour/useFeatureTour";
+import { useCommentReads } from "./features/comment-reads/useCommentReads";
 import { InitialPassword } from "./components/InitialPassword";
 import { AccessLoading } from "./components/AccessLoading";
 import { ArchiveHeading, ArchiveList, ArchivedCard } from "./components/Archive";
@@ -160,8 +161,8 @@ const ChangelogTour = lazy(() => import("./features/feature-tour/ChangelogTour")
 export default function App() {
   const w = useWorkspace();
   // The tour check starts as soon as the account is known, in parallel with loading the board.
-  const tourActor = demoMode ? w.current?.id ?? null : w.passwordGate === "ready" ? w.user?.id ?? null : null;
-  const changelogTour = useFeatureTour(CHANGELOG_TOUR, tourActor);
+  const accountId = demoMode ? w.current?.id ?? null : w.passwordGate === "ready" ? w.user?.id ?? null : null;
+  const changelogTour = useFeatureTour(CHANGELOG_TOUR, accountId);
   const [deepLinkCardId, setDeepLinkCardId] = useState(initialCardDeepLink);
   const requestedView = useRef(initialAppView());
   const hasOpenedAccount = useRef(false);
@@ -287,6 +288,8 @@ export default function App() {
       withoutCardDeepLink(window.location.href),
     );
   }, [deepLinkCardId, w]);
+  // Opening a card (also an archived one) reads its comments for the signed-in person.
+  const unreadComments = useCommentReads(accountId, w.state?.comments, cardEditor?.id ?? null);
   if (!demoMode && !supabase)
     return (
       <main className="setup">
@@ -1011,6 +1014,7 @@ export default function App() {
               {view === "archive" ? <ArchiveList cards={cards} state={state} open={openCard} filtered={filtersActive} reset={resetFilters} /> : <Board
                 {...{ state, current, mutate, busy }}
                 movingCardIds={w.movingCardIds}
+                unreadComments={unreadComments}
                 visible={cards}
                 open={openCard}
                 create={(column) => setCardEditor({ column })}
