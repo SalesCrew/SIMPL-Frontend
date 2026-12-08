@@ -1,0 +1,212 @@
+/* One-time feature tour: picture on top, short copy, progress and one way forward. */
+.feature-tour-overlay {
+  z-index: 120;
+}
+.feature-tour {
+  --ft-ink: #263a2f;
+  --ft-text: #56655a;
+  --ft-muted: #97a196;
+  --ft-accent: #2f8a5f;
+  --ft-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 121;
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #ffffffb0;
+  border-radius: 22px;
+  box-shadow: 0 28px 100px #102c2730;
+  color: var(--ft-ink);
+  outline: none;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  animation: ft-in 0.5s var(--ft-ease) both;
+}
+@keyframes ft-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 14px)) scale(0.98);
+  }
+}
+
+/* ── Picture ─────────────────────────────────────────── */
+.ft-stage {
+  position: relative;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 10;
+  margin: 8px 8px 0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #f4f8f1, #e7efe2);
+  isolation: isolate;
+}
+.ft-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #17331f12;
+  pointer-events: none;
+}
+.ft-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: translateX(18px) scale(1.015);
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ft-ease);
+  user-select: none;
+}
+.ft-stage img.is-before {
+  transform: translateX(-18px) scale(1.015);
+}
+.ft-stage img.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Copy ────────────────────────────────────────────── */
+.ft-body {
+  padding: 20px 28px 4px;
+}
+.ft-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ft-eyebrow-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #33765b;
+}
+.ft-count {
+  color: var(--ft-muted);
+}
+.ft-copy {
+  min-height: 92px;
+  animation: ft-copy-next 0.45s var(--ft-ease) both;
+}
+.ft-copy.is-back {
+  animation-name: ft-copy-back;
+}
+@keyframes ft-copy-next {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@keyframes ft-copy-back {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+.ft-title {
+  margin: 10px 0 0;
+  font-family: var(--font-ui);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: normal;
+}
+.ft-text {
+  margin: 7px 0 0;
+  max-width: 60ch;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ft-text);
+}
+
+/* ── Progress and navigation ─────────────────────────── */
+.ft-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px 24px;
+}
+.ft-progress {
+  display: flex;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ft-progress li {
+  width: 14px;
+  height: 4px;
+  border-radius: 99px;
+  background: #e5ebe1;
+  transition:
+    width 0.45s var(--ft-ease),
+    background-color 0.3s ease;
+}
+.ft-progress li.is-done {
+  background: #b8d2ae;
+}
+.ft-progress li.is-active {
+  width: 28px;
+  background: var(--ft-accent);
+}
+.ft-nav {
+  display: flex;
+  gap: 8px;
+}
+.ft-next {
+  min-width: 104px;
+}
+.ft-next.is-done {
+  background: #2f7a57;
+  border-color: #2f7a57;
+}
+.ft-next.is-done:hover {
+  background: #3a8a64;
+}
+.feature-tour :is(.primary, .secondary):focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3.5px #9bb692;
+}
+
+@media (max-width: 480px) {
+  .ft-body {
+    padding: 18px 20px 4px;
+  }
+  .ft-footer {
+    padding: 14px 20px 20px;
+  }
+  .ft-copy {
+    min-height: 112px;
+  }
+  .ft-back span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-tour,
+  .ft-copy {
+    animation: none;
+  }
+  .ft-stage img,
+  .ft-stage img.is-before {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+}

@@ -1,6 +1,6 @@
 import { projectFilters, matchesProject } from "./project-filters";
 import { isUrgentLabel, orderedLabels } from "./features/urgent/model";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import * as PopoverPrimitive from "@radix-ui/react-popover";
 import {
   LayoutGrid,
@@ -38,6 +38,8 @@ import { BrandLogo } from "./components/BrandLogo";
 import { TeamAvatars } from "./components/TeamAvatars";
 import { NotificationBell } from "./components/NotificationBell";
 import { ChangelogButton } from "./features/changelog/ChangelogButton";
+import { CHANGELOG_TOUR } from "./features/feature-tour/acknowledgement";
+import { useFeatureTour } from "./features/feature-tour/useFeatureTour";
 import { InitialPassword } from "./components/InitialPassword";
 import { AccessLoading } from "./components/AccessLoading";
 import { ArchiveHeading, ArchiveList, ArchivedCard } from "./components/Archive";
@@ -154,8 +156,12 @@ function Login() {
     </main>
   );
 }
+const ChangelogTour = lazy(() => import("./features/feature-tour/ChangelogTour"));
 export default function App() {
   const w = useWorkspace();
+  // The tour check starts as soon as the account is known, in parallel with loading the board.
+  const tourActor = demoMode ? w.current?.id ?? null : w.passwordGate === "ready" ? w.user?.id ?? null : null;
+  const changelogTour = useFeatureTour(CHANGELOG_TOUR, tourActor);
   const [deepLinkCardId, setDeepLinkCardId] = useState(initialCardDeepLink);
   const requestedView = useRef(initialAppView());
   const hasOpenedAccount = useRef(false);
@@ -1224,6 +1230,11 @@ export default function App() {
             close={() => setWorkspaceEditor(null)}
             created={w.selectWorkspace}
           />
+        )}
+        {changelogTour.show && (
+          <Suspense fallback={null}>
+            <ChangelogTour onDone={changelogTour.acknowledge} />
+          </Suspense>
         )}
       </div>
     </TooltipProvider>
