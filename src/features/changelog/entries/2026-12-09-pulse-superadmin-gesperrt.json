@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-09T14:47:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Alter Admin-Zugangscode gilt nicht mehr",
+  "summary": "Der zum Testen weitergegebene Admin-Zugangscode funktioniert nicht mehr. Ein Admin-Zugang bleibt mit neuem Code, der zweite ist gesperrt.",
+  "cardId": "12a10296-7da4-4ac4-9a69-fd12d4d41526",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Der Admin-Zugang „Kilian Sternath“ hat einen neuen Zugangscode. Der alte Code, der in der Testphase weitergegeben wurde, ist ungültig.",
+        "Der zweite Admin-Zugang „Lokaler Superadmin“ ist gesperrt.",
+        "Wer noch mit dem alten Code angemeldet war, wurde abgemeldet.",
+        "User, die sich mit E-Mail und Passwort anmelden, sind nicht betroffen."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Hast du bisher mit dem Admin-Code getestet, lass dir unter „User“ einen eigenen Zugang mit E-Mail und Passwort anlegen."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-09T14:46:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Testdaten gelöscht, Start mit echten Rechnungen",
+  "summary": "PULSE ist leer und bereit für die echten Daten 2027. Alle Testrechnungen, Kunden und Vorlagen sind weg, die User bleiben, und App und PDF tragen keinen Demo-Hinweis mehr.",
+  "cardId": "8f1ced18-82c5-4d87-b3ca-9b2168c8c55b",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Alle Testrechnungen, Testkunden und Projektvorlagen der vier Firmen sind gelöscht. Die User und ihre Anmeldungen bleiben unverändert.",
+        "Die Rechnungsnummern beginnen neu: Die erste Rechnung im Jänner 2027 bekommt zum Beispiel die Nummer 2027-01-001.",
+        "In der App gibt es kein „DEMO“-Abzeichen, keinen „Demodaten“-Hinweis und keine „Demorechnung“ mehr. Der Button im Editor heißt jetzt „Rechnung fertigstellen“ bzw. „Gutschrift fertigstellen“.",
+        "Im PDF stehen „DEMO · NICHT ZUM VERSAND“ und „Keine gültige Rechnung“ nicht mehr."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Trag vor der ersten echten Rechnung unter „Einstellungen“ die Ausstellerdaten deiner Firma ein (Name, Adresse, UID, Bankverbindung); dort stehen noch Platzhalter. Danach Kunden und Projektvorlagen neu anlegen."
+    }
+  ]
+}
