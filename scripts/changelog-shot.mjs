@@ -215,7 +215,9 @@ async function drawMarks(page, marks) {
         const label = el("text", { x: mark.marker.x, y: mark.marker.y, fill: "#fff", "text-anchor": "middle", "dominant-baseline": "central", "font-size": 13, "font-weight": 700, "font-family": font }, g);
         label.textContent = String(i + 1);
       });
-      document.body.appendChild(svg);
+      // An open modal <dialog> sits in the top layer above <body>; draw inside it so the markings stay visible.
+      const modal = [...document.querySelectorAll("dialog[open]")].filter((node) => node.matches(":modal")).pop();
+      (modal ?? document.body).appendChild(svg);
       return svg;
     },
     { marks, width: viewport.width, height: viewport.height, marker: MARKER },

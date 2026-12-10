@@ -1,0 +1,127 @@
+{
+  "id": "2026-12-10-spot-agent-begruendung-vorschlag-und-so-lassen",
+  "app": "Spot Agent",
+  "baseUrl": "http://127.0.0.1:4210",
+  "expect": "Korrekturen",
+  "viewport": {
+    "width": 820,
+    "height": 900
+  },
+  "shots": [
+    {
+      "title": "Übernimm den Vorschlag",
+      "text": "Fehlt die Begründung zu einer gewählten Antwort, steht im Feld blass ein Vorschlag der KI. Er stützt sich nur auf das, was im Bogen steht, und folgt dem Ton deiner übrigen Antworten.\n\n„Übernehmen“ trägt ihn in Spot ein. Ist ein leeres Feld in Ordnung, schließt „So lassen“ den Hinweis.",
+      "alt": "Spot-Frage mit leerer Begründung: im Hinweis der KI ein blasser Textvorschlag und darunter die Knöpfe So lassen und Übernehmen",
+      "path": "/studio/ask-suggestion.html?shot=1",
+      "actions": [
+        {
+          "waitFor": ".sa-fx-text[data-ghost=true]"
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".sa-fx-text[data-ghost=true]",
+          "pad": 4,
+          "label": "Vorschlag",
+          "text": "Blass angezeigt, noch nicht eingetragen."
+        },
+        {
+          "selector": ".sa-fx-ask [data-act=suggest]",
+          "pad": 5,
+          "label": "Übernehmen",
+          "text": "Trägt den Vorschlag in Spot ein."
+        }
+      ]
+    },
+    {
+      "title": "Oder schreib selbst",
+      "text": "Ein Klick in den Vorschlag öffnet das leere Spot-Feld. Gespeichert wird nur, was du tippst; der Vorschlag nicht.",
+      "alt": "Das Spot-Feld der Begründung ist geöffnet, leer und bereit zum Tippen",
+      "path": "/studio/ask-suggestion.html?shot=1",
+      "actions": [
+        {
+          "waitFor": ".sa-fx-text[data-ghost=true]"
+        },
+        {
+          "click": ".sa-fx-text[data-ghost=true]"
+        },
+        {
+          "fill": [
+            "section[data-case=suggest] textarea",
+            "Sie war sehr nett und hat mich beim Bezahlen angelächelt."
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "section[data-case=suggest] textarea",
+          "pad": 4,
+          "label": "Dein Text",
+          "text": "Nur das Getippte wird gespeichert."
+        }
+      ]
+    },
+    {
+      "title": "Widerspruch zum Kassenbon klären",
+      "text": "Passen Angaben im Bogen nicht zum Kassenbon oder Foto, wählst du die Seite, die stimmt. „Angaben im Bogen stimmen“ schließt die Rückfrage ohne Änderung, „Der Beleg stimmt“ lässt die KI die Angaben anpassen.",
+      "alt": "Fenster Widerspruch mit den Varianten Angaben im Bogen stimmen und Der Beleg stimmt, ausgewählt ist A, unten der Knopf Bogen stimmt so",
+      "path": "/studio/conflict-followup.html?round=1",
+      "actions": [
+        {
+          "waitFor": "text=Angaben im Bogen stimmen"
+        },
+        {
+          "click": "text=Angaben im Bogen stimmen"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".sa-option-text >> nth=0",
+          "pad": 6,
+          "label": "Bogen stimmt",
+          "text": "Nichts wird geändert."
+        },
+        {
+          "selector": ".sa-option-text >> nth=1",
+          "pad": 6,
+          "label": "Beleg stimmt",
+          "text": "Die KI passt die Angaben an."
+        }
+      ]
+    },
+    {
+      "title": "Fragt die KI nach, „So lassen“",
+      "text": "Stellt die KI nach deiner Wahl doch noch eine Frage, kannst du antworten oder mit „So lassen“ bestätigen, dass alles stimmt. Die Rückfrage ist dann ohne Änderung erledigt.",
+      "alt": "Fenster mit der Nachfrage der KI, darunter das Antwortfeld und unten rechts der Knopf So lassen",
+      "path": "/studio/conflict-followup.html",
+      "actions": [
+        {
+          "waitFor": ".sa-keep"
+        },
+        {
+          "click": ".sa-dialog-title"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".sa-compose",
+          "pad": 4,
+          "label": "Antworten",
+          "text": "Die KI arbeitet deine Antwort ein."
+        },
+        {
+          "selector": ".sa-keep",
+          "pad": 6,
+          "label": "So lassen",
+          "text": "Schließt die Rückfrage ohne Änderung."
+        }
+      ]
+    }
+  ]
+}

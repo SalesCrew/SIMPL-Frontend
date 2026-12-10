@@ -1,0 +1,123 @@
+{
+  "publishedAt": "2026-12-10T11:43:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Spot Agent",
+  "title": "Spot Agent: Vorschlag für leere Begründungen, „So lassen“ bei Widersprüchen",
+  "summary": "Fehlt eine Begründung, schlägt die KI blass einen Text vor, den du mit „Übernehmen“ einträgst. Bei einem Widerspruch zum Kassenbon kannst du jetzt sagen, dass der Bogen stimmt, und die KI fragt nicht mehr nach.",
+  "cardId": "6b892e98-154e-4ab6-9fd5-666b8537d716",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei einem Spar-Testkauf fragte die KI nach dem Toilettenpapier, weil es auf dem Kassenbon fehlte. Nach „Variante A“ wollte sie wissen, warum der Bon es nicht zeigt. Das konnte niemand beantworten, und das Fenster bot nur noch ein Antwortfeld an, keine Möglichkeit, einfach zu sagen: Der Bogen stimmt."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Leere Begründung: Im Feld steht blass ein Vorschlag der KI, im Ton deiner übrigen Antworten. „Übernehmen“ trägt ihn in Spot ein. Klickst du in den Text, schreibst du selbst; gespeichert wird nur, was du tippst.",
+        "Widerspruch mit Kassenbon oder Foto: Die Varianten heißen jetzt „Angaben im Bogen stimmen“ (nichts wird geändert) und „Der Beleg stimmt“ (die KI passt die Angaben an).",
+        "Bestätigst du eine Seite, gilt das. Die KI fragt nicht mehr nach Gründen, die du nicht wissen kannst.",
+        "Fragt die KI trotzdem nach, steht neben dem Antwortfeld „So lassen“. Das schließt die Rückfrage ohne Änderung."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Die Vorschläge und die neuen Varianten kommen mit der Erweiterung 0.4.12. Wer noch 0.4.11 hat, installiert das Update. Neue Prüfungen enthalten die Vorschläge; bei schon geprüften Bögen startest du eine neue Prüfung."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-10-spot-agent-begruendung-vorschlag-und-so-lassen/step-1.jpg",
+      "width": 820,
+      "height": 900,
+      "alt": "Spot-Frage mit leerer Begründung: im Hinweis der KI ein blasser Textvorschlag und darunter die Knöpfe So lassen und Übernehmen",
+      "title": "Übernimm den Vorschlag",
+      "text": "Fehlt die Begründung zu einer gewählten Antwort, steht im Feld blass ein Vorschlag der KI. Er stützt sich nur auf das, was im Bogen steht, und folgt dem Ton deiner übrigen Antworten.\n\n„Übernehmen“ trägt ihn in Spot ein. Ist ein leeres Feld in Ordnung, schließt „So lassen“ den Hinweis.",
+      "annotations": [
+        {
+          "label": "Vorschlag",
+          "text": "Blass angezeigt, noch nicht eingetragen."
+        },
+        {
+          "label": "Übernehmen",
+          "text": "Trägt den Vorschlag in Spot ein."
+        }
+      ],
+      "focus": {
+        "x": 0.2415,
+        "y": 0.3378,
+        "w": 0.5171,
+        "h": 0.1169
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-spot-agent-begruendung-vorschlag-und-so-lassen/step-2.jpg",
+      "width": 820,
+      "height": 900,
+      "alt": "Das Spot-Feld der Begründung ist geöffnet, leer und bereit zum Tippen",
+      "title": "Oder schreib selbst",
+      "text": "Ein Klick in den Vorschlag öffnet das leere Spot-Feld. Gespeichert wird nur, was du tippst; der Vorschlag nicht.",
+      "annotations": [
+        {
+          "label": "Dein Text",
+          "text": "Nur das Getippte wird gespeichert."
+        }
+      ],
+      "focus": {
+        "x": 0.239,
+        "y": 0.2767,
+        "w": 0.522,
+        "h": 0.0605
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-spot-agent-begruendung-vorschlag-und-so-lassen/step-3.jpg",
+      "width": 820,
+      "height": 900,
+      "alt": "Fenster Widerspruch mit den Varianten Angaben im Bogen stimmen und Der Beleg stimmt, ausgewählt ist A, unten der Knopf Bogen stimmt so",
+      "title": "Widerspruch zum Kassenbon klären",
+      "text": "Passen Angaben im Bogen nicht zum Kassenbon oder Foto, wählst du die Seite, die stimmt. „Angaben im Bogen stimmen“ schließt die Rückfrage ohne Änderung, „Der Beleg stimmt“ lässt die KI die Angaben anpassen.",
+      "annotations": [
+        {
+          "label": "Bogen stimmt",
+          "text": "Nichts wird geändert."
+        },
+        {
+          "label": "Beleg stimmt",
+          "text": "Die KI passt die Angaben an."
+        }
+      ],
+      "focus": {
+        "x": 0.2159,
+        "y": 0.4856,
+        "w": 0.6073,
+        "h": 0.13
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-spot-agent-begruendung-vorschlag-und-so-lassen/step-4.jpg",
+      "width": 820,
+      "height": 900,
+      "alt": "Fenster mit der Nachfrage der KI, darunter das Antwortfeld und unten rechts der Knopf So lassen",
+      "title": "Fragt die KI nach, „So lassen“",
+      "text": "Stellt die KI nach deiner Wahl doch noch eine Frage, kannst du antworten oder mit „So lassen“ bestätigen, dass alles stimmt. Die Rückfrage ist dann ohne Änderung erledigt.",
+      "annotations": [
+        {
+          "label": "Antworten",
+          "text": "Die KI arbeitet deine Antwort ein."
+        },
+        {
+          "label": "So lassen",
+          "text": "Schließt die Rückfrage ohne Änderung."
+        }
+      ],
+      "focus": {
+        "x": 0.1585,
+        "y": 0.5556,
+        "w": 0.6854,
+        "h": 0.3589
+      }
+    }
+  ]
+}
