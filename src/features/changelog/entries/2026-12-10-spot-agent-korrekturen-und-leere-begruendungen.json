@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-10T11:19:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Spot Agent",
+  "title": "Spot Agent: Keine verlorenen Korrekturen, Hinweis auf leere Begründungen",
+  "summary": "Ein einzelner fehlerhafter Vorschlag hat die ganze KI-Prüfung eines Bogens angehalten, und alle Fragen waren grün. Jetzt kommen die übrigen Korrekturen trotzdem an, derbe Formulierungen werden kundentauglich, und leere Begründungen werden gemeldet.",
+  "cardId": "9bd82894-e8c9-4fb3-81e7-128272cd76e1",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei einem ÖBB-Fragebogen hatte die KI „nciht“ richtig zu „nicht“ korrigiert. Die technische Prüfung hielt das für eine neu eingefügte Verneinung und hielt die ganze Prüfung an. Kein Vorschlag kam an, und alle Fragen zeigten ein grünes Häkchen, auch 4.2.12 mit ihrem fehlerhaften Satz. Außerdem blieb „sehr arg nach Käsefuß gestunken“ stehen. Bei einem anderen Bogen bekam eine Note ein grünes Häkchen, obwohl das Feld „Bitte begründen!“ leer war."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Ein korrigierter Tippfehler in „nicht“, „kein“, „immer“ und ähnlichen Wörtern gilt nicht mehr als neue Verneinung.",
+        "Scheitert ein einzelner Vorschlag an der technischen Prüfung, läuft die Prüfung trotzdem zu Ende. Die übrigen Korrekturen kommen an, und die betroffene Antwort wird als offene Rückfrage markiert statt grün.",
+        "Derbe oder vulgäre Ausdrücke formuliert die KI sachlich und kundentauglich, etwa „In einem Teil lag ein unangenehmer Geruch in der Luft.“",
+        "Ist die Begründung unter einer gewählten Antwort leer, zeigt die KI dort einen Hinweis. Ist ein leeres Feld in Ordnung, zum Beispiel bei Spar, schließt „So lassen“ den Hinweis, und der Bogen lässt sich freigeben."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Nichts zu installieren: Die Änderung gilt für alle neuen KI-Prüfungen, die Erweiterung bleibt bei Version 0.4.11. Bereits geprüfte Bögen bleiben, wie sie sind; eine neue Prüfung nutzt die Verbesserungen."
+    }
+  ]
+}
