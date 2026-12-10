@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-10T16:05:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Nespresso",
+  "title": "Nespresso: Jänner 2027 steht im Einsatzplan zum Verplanen",
+  "summary": "Alle 592 Media-Markt-Einsätze für Jänner 2027 aus der Einsatzplanung des Kunden sind im Einsatzplan angelegt, noch ohne Promotor. Du kannst sie jetzt verplanen.",
+  "cardId": "a1b9a66f-47b6-4645-b7d1-6497846d0128",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Jeder Jänner-Tag aus der „Einsatzplanung_2027“ ist ein Einsatz: 592 Einsätze in 56 Media Märkten, vom 2. bis 30. Jänner. Die Zahl pro Markt und Tag stimmt 1:1 mit der Excel überein.",
+        "Jeder Einsatz ist ein ganzer Tag (eine „1“ in der Excel) und noch offen, also ohne Promotor. Sonntage, Neujahr und der 6. Jänner sind frei, so wie in der Excel.",
+        "Die Uhrzeiten sind die bisherigen Zeiten des jeweiligen Markts: meist 09:00–18:00, unter der Woche 10:00–19:00 in Mariahilfer Straße, Gerasdorf und Pasching, 09:30–18:30 in der Linz Passage und samstags bis 17:00 in einigen kleineren Märkten.",
+        "Die zwei Salzburger Märkte (Europark, Alpenstraße) stehen mit der richtigen PLZ 5020 im Plan; in der Excel waren 6020 und 4053 eingetragen. „Standort 2“ ist in 1220 Stadlau und in 2334 SCS Water Plaza."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Öffne den „Einsatzplan“ und verplane die Jänner-Einsätze wie gewohnt. Februar bis Dezember sind noch nicht eingespielt, die kommen, sobald du sie brauchst."
+    }
+  ]
+}
