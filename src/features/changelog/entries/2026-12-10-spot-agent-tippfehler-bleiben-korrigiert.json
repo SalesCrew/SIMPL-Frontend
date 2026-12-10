@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-10T10:11:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Spot Agent",
+  "title": "Spot Agent: Korrigierte Tippfehler bleiben korrigiert",
+  "summary": "Die KI-Prüfung hat erkannte Tippfehler in Freitexten manchmal wieder zurückgesetzt. Jetzt bleibt die Korrektur im Vorschlag erhalten, samt Umstellung ins Präteritum.",
+  "cardId": "efaf19ec-7753-4915-8482-f0c89ad5175e",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei einem ÖBB-Fragebogen hatte die KI das vertippte „dns“ richtig zu „denen“ korrigiert und den Satz ins Präteritum gesetzt. Die abschließende Sprachkontrolle hielt „dns“ aber für eine unklare Stelle und stellte den ursprünglichen Satz wieder her. Im Vorschlag blieb nur der fehlende Punkt am Satzende übrig."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Ein Wort, das die KI als Tippfehler erkannt hat, kommt nicht mehr in der falschen Schreibweise zurück. Versucht die Kontrolle das, gilt der korrigierte Text.",
+        "Offensichtliche Tippfehler (vertauschte, fehlende oder überzählige Buchstaben) gelten nicht mehr als unklare Stelle.",
+        "Die abschließende Kontrolle kann weiterhin eine andere passende Korrektur wählen oder einen Fehler der ersten Korrektur beheben."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Nichts zu tun: Die Verbesserung gilt für alle neuen KI-Prüfungen, die Erweiterung bleibt bei Version 0.4.11. Bereits abgeschlossene Prüfungen bleiben, wie sie sind; eine neue Prüfung des Bogens nutzt die Korrektur."
+    }
+  ]
+}
