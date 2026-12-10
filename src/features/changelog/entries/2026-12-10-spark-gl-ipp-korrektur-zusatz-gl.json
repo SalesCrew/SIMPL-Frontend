@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-10T11:52:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: GL IPP lässt sich auch bei Märkten mit Zusatz-GL korrigieren",
+  "summary": "Im Dialog „GL IPP korrigieren“ kam bei manchen GLs immer „Die berechnete IPP-Basis hat sich geaendert“. Betroffen waren RED-Monate, in denen auch ein Zusatz-GL dieselben Märkte besucht hat. Jetzt lässt sich die Korrektur speichern.",
+  "cardId": "16e3b8ec-7e06-4d27-ad55-08f6d3f49915",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Der Dialog zeigt den GL IPP ohne die Besuche von Zusatz-GLs, so wie alle regulären Statistiken. Beim Speichern wurde der Wert aber mit diesen Besuchen nachgerechnet. Die beiden Werte passten nie zusammen, deshalb wurde jede Korrektur abgelehnt, auch nach dem Neuladen.\n\nBeispiel: In RED 11 hatten zwei GLs je 8 Märkte, die im selben Monat auch ein Zusatz-GL besucht hat. Bei beiden ließ sich die IPP nicht anpassen."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Beim Speichern wird derselbe Wert geprüft, den der Dialog unter „Berechnet“ anzeigt: ohne die Besuche von Zusatz-GLs.",
+        "Eine gespeicherte Korrektur zählt in den regulären Statistiken, auch in Monaten mit Zusatz-GL-Besuchen.",
+        "Ältere Korrekturen und bisherige Werte bleiben, wie sie sind.",
+        "Nach „Zurücksetzen“ lässt sich im selben RED-Monat wieder eine neue Korrektur speichern."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Lade die Seite einmal neu und trag die Korrektur erneut ein. Die Meldung zur geänderten IPP-Basis kommt nur noch, wenn sich die Werte inzwischen wirklich geändert haben, zum Beispiel durch einen neu abgeschlossenen Besuch."
+    }
+  ]
+}
