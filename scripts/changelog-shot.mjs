@@ -8,7 +8,7 @@
 //
 // Screenshots never show production data, so the script only talks to localhost. For SIMPL
 // (the default) it also refuses to run unless the app reports the local demo; for another
-// product ("app" in the spec) the start page must show the spec's "expect" text.
+// product ("app" in the spec) the start page ("/" or the spec's "startPath") must show the spec's "expect" text.
 // Spec format: docs/CHANGELOG_ENTRIES.md → "Screenshot spec".
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -42,7 +42,7 @@ const browser = await chromium.launch({ channel: process.env.CHANGELOG_CHROME_CH
 try {
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale, locale: "de-AT", timezoneId: "Europe/Vienna", reducedMotion: "reduce" });
   const page = await context.newPage();
-  await page.goto(new URL("/", baseUrl).href, { waitUntil: "networkidle" });
+  await page.goto(new URL(isSimpl ? "/" : spec.startPath ?? "/", baseUrl).href, { waitUntil: "networkidle" });
   if (isSimpl && !(await page.getByText("Lokale Demo", { exact: false }).count()))
     throw new Error("The page is not the local demo (expected the 'Lokale Demo' status). Start the dev server without Supabase env.");
   if (!isSimpl && !(await page.getByText(spec.expect, { exact: false }).count()))

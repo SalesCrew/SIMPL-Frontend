@@ -1,0 +1,83 @@
+{
+  "publishedAt": "2026-12-10T19:15:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Samsung Compass",
+  "title": "Samsung Compass: Sales Race als eigene Karte unter „Monatliche Ziele“",
+  "summary": "HE- und IM-SECs sehen laufende Sales Races jetzt direkt in Compass: Zeitraum, Tage bis zum Ende, Gesamtstand und Ist/Ziel je Kategorie für den eigenen Markt. Admins spielen die Race-Datei wie einen Tracker im Import ein.",
+  "cardId": "1182bd94-865a-48d5-a48f-f536f1736a8e",
+  "sections": [
+    {
+      "title": "Gut zu wissen",
+      "items": [
+        "Die Karte erscheint erst, wenn eine Race-Datei veröffentlicht ist. Ohne Race bleibt das Dashboard wie bisher.",
+        "Jeder SEC sieht nur die Zeile seines eigenen Markts. Lighthouse sieht das HE- und das IM-Race.",
+        "Nach Race-Ende bleibt die Karte noch 14 Tage mit „Beendet“ sichtbar.",
+        "Im Import unter „Veröffentlicht“ kannst du ein Race mit „Ausblenden“ wieder für alle SECs ausblenden."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Lade jede neue Sales-Race-Datei von Samsung im Import hoch. Prüf, welche SEC-Märkte keine Zeile haben, und klick auf „Veröffentlichen“. Ein neuerer Stand ersetzt den alten automatisch."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-10-compass-sales-race/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Import-Vorschau einer HE Sales Race Demo-Datei mit Zeitraum, Datenstand, Kategorien, Zuordnung von 9 von 10 SEC-Märkten, Markttabelle und dem Knopf Veröffentlichen",
+      "title": "Lade die Race-Datei im Import hoch",
+      "text": "Zieh die Sales-Race-Datei wie einen Tracker in den Import. Compass erkennt sie als Sales Race und zeigt Zeitraum, Datenstand und Kategorien mit Gewichtung, darunter alle Märkte aus der Datei.",
+      "annotations": [
+        {
+          "label": "Zuordnung",
+          "text": "Wie viele SEC-Märkte eine Zeile haben; fehlende stehen daneben."
+        },
+        {
+          "label": "Alle Märkte",
+          "text": "Ist / Ziel und Prozent je Kategorie, rechts der Gesamtstand."
+        },
+        {
+          "label": "Veröffentlichen",
+          "text": "Erst danach sehen die SECs das Race."
+        }
+      ],
+      "focus": {
+        "x": 0.1646,
+        "y": 0.24,
+        "w": 0.6625,
+        "h": 0.604
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-compass-sales-race/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Zwei SEC-Handyansichten nebeneinander, links HE mit dem TV-AV Demo-Race, rechts IM mit dem Demo-Promo-Race unter Monatliche Ziele",
+      "title": "So sehen es die SECs",
+      "text": "Direkt unter „Monatliche Ziele“ erscheint die Karte „Sales Race“, gleich aufgebaut wie die Zielkarte. HE und IM haben je ein eigenes Race, Lighthouse sieht beide.",
+      "annotations": [
+        {
+          "label": "Laufzeit",
+          "text": "Zeitraum, Race-Name und wie viele Tage noch bleiben."
+        },
+        {
+          "label": "Gesamt",
+          "text": "Gewichteter Gesamtstand; der Balken wird ab 100 % grün."
+        },
+        {
+          "label": "Kategorien",
+          "text": "Ist, Ziel und Prozent je Kategorie für den eigenen Markt."
+        }
+      ],
+      "focus": {
+        "x": 0.5472,
+        "y": 0.2111,
+        "w": 0.2264,
+        "h": 0.4489
+      }
+    }
+  ]
+}

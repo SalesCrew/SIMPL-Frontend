@@ -1,0 +1,106 @@
+{
+  "id": "2026-12-10-compass-sales-race",
+  "app": "Samsung Compass",
+  "baseUrl": "http://127.0.0.1:4321",
+  "startPath": "/race-local?view=admin-he&demo=1",
+  "expect": "HE Sales Race Demo",
+  "hide": [
+    "nextjs-portal"
+  ],
+  "shots": [
+    {
+      "title": "Lade die Race-Datei im Import hoch",
+      "text": "Zieh die Sales-Race-Datei wie einen Tracker in den Import. Compass erkennt sie als Sales Race und zeigt Zeitraum, Datenstand und Kategorien mit Gewichtung, darunter alle Märkte aus der Datei.",
+      "alt": "Import-Vorschau einer HE Sales Race Demo-Datei mit Zeitraum, Datenstand, Kategorien, Zuordnung von 9 von 10 SEC-Märkten, Markttabelle und dem Knopf Veröffentlichen",
+      "path": "/race-local?view=admin-he&demo=1",
+      "actions": [
+        {
+          "waitFor": ".sales-race-import"
+        },
+        {
+          "click": ".sales-race-table summary"
+        },
+        {
+          "waitFor": ".sales-race-table-scroll"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 240,
+            "y": 219,
+            "w": 341,
+            "h": 32
+          },
+          "pad": 3,
+          "label": "Zuordnung",
+          "text": "Wie viele SEC-Märkte eine Zeile haben; fehlende stehen daneben."
+        },
+        {
+          "selector": ".sales-race-table-scroll",
+          "pad": 4,
+          "label": "Alle Märkte",
+          "text": "Ist / Ziel und Prozent je Kategorie, rechts der Gesamtstand."
+        },
+        {
+          "selector": ".sales-race-actions button",
+          "pad": 5,
+          "label": "Veröffentlichen",
+          "text": "Erst danach sehen die SECs das Race."
+        }
+      ]
+    },
+    {
+      "title": "So sehen es die SECs",
+      "text": "Direkt unter „Monatliche Ziele“ erscheint die Karte „Sales Race“, gleich aufgebaut wie die Zielkarte. HE und IM haben je ein eigenes Race, Lighthouse sieht beide.",
+      "alt": "Zwei SEC-Handyansichten nebeneinander, links HE mit dem TV-AV Demo-Race, rechts IM mit dem Demo-Promo-Race unter Monatliche Ziele",
+      "path": "/race-local?view=sec-he,sec-im&demo=1&frame=1",
+      "actions": [
+        {
+          "waitFor": "iframe[data-phone=\"sec-im\"]"
+        },
+        {
+          "wait": 5000
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 791,
+            "y": 193,
+            "w": 320,
+            "h": 72
+          },
+          "pad": 3,
+          "label": "Laufzeit",
+          "text": "Zeitraum, Race-Name und wie viele Tage noch bleiben."
+        },
+        {
+          "rect": {
+            "x": 791,
+            "y": 328,
+            "w": 320,
+            "h": 46
+          },
+          "pad": 3,
+          "label": "Gesamt",
+          "text": "Gewichteter Gesamtstand; der Balken wird ab 100 % grün."
+        },
+        {
+          "rect": {
+            "x": 791,
+            "y": 384,
+            "w": 320,
+            "h": 207
+          },
+          "pad": 3,
+          "label": "Kategorien",
+          "text": "Ist, Ziel und Prozent je Kategorie für den eigenen Markt."
+        }
+      ]
+    }
+  ]
+}
