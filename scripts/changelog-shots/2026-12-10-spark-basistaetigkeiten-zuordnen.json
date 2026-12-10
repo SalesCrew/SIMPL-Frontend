@@ -1,0 +1,201 @@
+{
+  "id": "2026-12-10-spark-basistaetigkeiten-zuordnen",
+  "app": "Coke Spark",
+  "baseUrl": "http://127.0.0.1:3037",
+  "expect": "Welcome back",
+  "shots": [
+    {
+      "title": "Öffne das Modul",
+      "text": "Geh im SM-Bereich auf „Standartfragebogen“, wechsle zum Reiter „Module“ und öffne das Modul mit den Basistätigkeits-Fragen über das Stift-Symbol.",
+      "alt": "Seite Standartfragebogen in Coke Spark, Reiter Module mit dem Modul Basistätigkeiten und seinem Bearbeiten-Stift",
+      "path": "/dev/synthetic-login?next=/admin/sm/fragebogen",
+      "actions": [
+        {
+          "waitFor": ".sm-tabs"
+        },
+        {
+          "click": ".sm-tabs button >> nth=1"
+        },
+        {
+          "waitFor": "role=button[name=\"Basistätigkeiten bearbeiten\"]"
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".sm-tabs button >> nth=1",
+          "label": "Module",
+          "text": "Hier liegen die Fragen, gruppiert nach Modul."
+        },
+        {
+          "selector": "role=button[name=\"Basistätigkeiten bearbeiten\"]",
+          "shape": "circle",
+          "pad": 6,
+          "label": "Bearbeiten",
+          "text": "Öffnet das Modul im Editor."
+        }
+      ]
+    },
+    {
+      "title": "Schalte die Zuordnung ein und ordne die Antworten zu",
+      "text": "Klapp die Frage auf, schalte „Basistätigkeiten-Zuordnung“ ein und wähle für jede Antwort, wie sie zählt. Wiederhole das für jede Frage, die eine Basistätigkeit abfragt, und klick dann auf „Speichern“.",
+      "alt": "Modul-Editor mit aufgeklappter Frage „Regal gereinigt?“, eingeschalteter Basistätigkeiten-Zuordnung und zugeordneten Antworten Ja und Nein",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Basistätigkeiten bearbeiten\"]"
+        },
+        {
+          "waitFor": "[data-sm-question-card=\"true\"] >> nth=0"
+        },
+        {
+          "click": "[data-sm-question-card=\"true\"] >> nth=0 >> xpath=./div[1]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "[data-sm-question-card=\"true\"] >> nth=0 >> role=button[name=\"Basistätigkeiten-Zuordnung aktivieren\"]"
+        },
+        {
+          "waitFor": "section[aria-label=\"Basistätigkeiten-Zuordnung\"] button[aria-haspopup=\"listbox\"]"
+        },
+        {
+          "click": "section[aria-label=\"Basistätigkeiten-Zuordnung\"] button[aria-haspopup=\"listbox\"] >> nth=0"
+        },
+        {
+          "click": "role=option[name=\"Ja · durchgeführt (1)\"]"
+        },
+        {
+          "click": "section[aria-label=\"Basistätigkeiten-Zuordnung\"] button[aria-haspopup=\"listbox\"] >> nth=1"
+        },
+        {
+          "click": "role=option[name=\"Nein · nicht durchgeführt (0)\"]"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "section[aria-label=\"Basistätigkeiten-Zuordnung\"] >> role=button[name=\"Basistätigkeiten-Zuordnung aktivieren\"]",
+          "shape": "circle",
+          "pad": 3,
+          "label": "Zuordnung an",
+          "text": "Schaltet die Wertung für diese Frage ein."
+        },
+        {
+          "selectors": [
+            "section[aria-label=\"Basistätigkeiten-Zuordnung\"] button[aria-haspopup=\"listbox\"] >> nth=0",
+            "section[aria-label=\"Basistätigkeiten-Zuordnung\"] button[aria-haspopup=\"listbox\"] >> nth=1"
+          ],
+          "pad": 3,
+          "label": "Antworten zuordnen",
+          "text": "„Ja“ wird „Ja · durchgeführt (1)“, „Nein“ wird „Nein · nicht durchgeführt (0)“."
+        },
+        {
+          "selector": "role=button[name=\"Speichern\"]",
+          "pad": 6,
+          "label": "Modul speichern",
+          "text": "Speichert die Zuordnung im Modul."
+        }
+      ]
+    },
+    {
+      "title": "Speichere den Fragebogen noch einmal",
+      "text": "Wechsle zum Reiter „Fragebogen“, öffne jeden Fragebogen, der das Modul enthält, und klick ohne weitere Änderung auf „Speichern“. Erst dann nutzen neue Besuche die neue Zuordnung.",
+      "alt": "Fragebogen-Editor von „SM Marktbesuch“ mit dem Modul Basistätigkeiten und dem Speichern-Knopf",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Speichern\"]"
+        },
+        {
+          "waitFor": "role=button[name=\"Basistätigkeiten bearbeiten\"]"
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": ".sm-tabs button >> nth=2"
+        },
+        {
+          "waitFor": "role=button[name=\"SM Marktbesuch bearbeiten\"]"
+        },
+        {
+          "click": "role=button[name=\"SM Marktbesuch bearbeiten\"]"
+        },
+        {
+          "waitFor": "text=Fragebogen bearbeiten"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 294,
+            "y": 412,
+            "w": 1092,
+            "h": 38
+          },
+          "pad": 4,
+          "label": "Enthaltenes Modul",
+          "text": "Dieser Fragebogen nutzt das geänderte Modul."
+        },
+        {
+          "selector": "role=button[name=\"Speichern\"]",
+          "pad": 6,
+          "label": "Fragebogen speichern",
+          "text": "Übernimmt die neue Modulversion für alle neuen Besuche."
+        }
+      ]
+    },
+    {
+      "title": "Prüf das SM Dashboard",
+      "text": "Ab den nächsten Besuchen erscheint „Durchgeführte Basistätigkeiten“ im SM Dashboard. Besuche von vor dem Speichern werden nicht nachträglich gewertet: Hier gibt es 5 Besuche, gewertet werden nur die 3 neuen.",
+      "alt": "SM Dashboard mit 5 Marktbesuchen und dem Wert Durchgeführte Basistätigkeiten aus 3 gewerteten Antworten",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Speichern\"]"
+        },
+        {
+          "waitFor": "role=button[name=\"SM Marktbesuch bearbeiten\"]"
+        },
+        {
+          "wait": 4000
+        },
+        {
+          "click": "a[href=\"/admin/sm/dashboard\"]"
+        },
+        {
+          "waitFor": "section[aria-label=\"Durchgeführte Basistätigkeiten\"]"
+        },
+        {
+          "hover": "text=\"Besuche & Marktleistung\""
+        },
+        {
+          "wait": 800
+        },
+        {
+          "wait": 2500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "section[aria-label=\"Marktbesuche\"]",
+          "pad": 4,
+          "label": "Alle Besuche",
+          "text": "5 Besuche im Zeitraum, davon 2 von vor der Zuordnung."
+        },
+        {
+          "selector": "section[aria-label=\"Durchgeführte Basistätigkeiten\"]",
+          "pad": 4,
+          "label": "Basistätigkeiten",
+          "text": "Wertet nur die 3 Besuche nach dem Speichern."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "publishedAt": "2026-12-10T11:10:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: „Durchgeführte Basistätigkeiten“ im SM Dashboard befüllen",
+  "summary": "Der Wert bleibt leer, solange im Fragebogen nicht hinterlegt ist, welche Antworten als Basistätigkeit zählen. So trägst du die Zuordnung nach – danach zählen alle neuen Besuche.",
+  "cardId": "c5a63e87-f8a6-4e6b-831a-f148488d9877",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Das SM Dashboard wertet bei „Durchgeführte Basistätigkeiten“ nur Antworten aus, die im Fragebogen einer Basistätigkeit zugeordnet sind. In den Modulen war diese Zuordnung noch nicht gesetzt, deshalb stand dort „Noch keine zugeordneten Antworten“. Ein Fehler in der App war es nicht."
+    },
+    {
+      "title": "Gut zu wissen",
+      "items": [
+        "Ja zählt 1, teilweise 0,5 und Nein 0. Antworten ohne Zuordnung zählen nicht.",
+        "Nur das Modul zu speichern reicht nicht: Erst wenn du danach auch den Fragebogen speicherst, nutzen neue Besuche die Zuordnung.",
+        "Gezählt werden Besuche, die nach dem Speichern des Fragebogens gemacht werden. Bereits erfasste Besuche werden nicht nachträglich gewertet."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Trag die Zuordnung in allen Modulen nach, deren Fragen Basistätigkeiten abfragen, und speichere danach jeden Fragebogen, der diese Module enthält. Der Wert füllt sich mit den nächsten Besuchen."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-10-spark-basistaetigkeiten-zuordnen/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Seite Standartfragebogen in Coke Spark, Reiter Module mit dem Modul Basistätigkeiten und seinem Bearbeiten-Stift",
+      "title": "Öffne das Modul",
+      "text": "Geh im SM-Bereich auf „Standartfragebogen“, wechsle zum Reiter „Module“ und öffne das Modul mit den Basistätigkeits-Fragen über das Stift-Symbol.",
+      "annotations": [
+        {
+          "label": "Module",
+          "text": "Hier liegen die Fragen, gruppiert nach Modul."
+        },
+        {
+          "label": "Bearbeiten",
+          "text": "Öffnet das Modul im Editor."
+        }
+      ],
+      "focus": {
+        "x": 0.1119,
+        "y": 0.1111,
+        "w": 0.8463,
+        "h": 0.1301
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-spark-basistaetigkeiten-zuordnen/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Modul-Editor mit aufgeklappter Frage „Regal gereinigt?“, eingeschalteter Basistätigkeiten-Zuordnung und zugeordneten Antworten Ja und Nein",
+      "title": "Schalte die Zuordnung ein und ordne die Antworten zu",
+      "text": "Klapp die Frage auf, schalte „Basistätigkeiten-Zuordnung“ ein und wähle für jede Antwort, wie sie zählt. Wiederhole das für jede Frage, die eine Basistätigkeit abfragt, und klick dann auf „Speichern“.",
+      "annotations": [
+        {
+          "label": "Zuordnung an",
+          "text": "Schaltet die Wertung für diese Frage ein."
+        },
+        {
+          "label": "Antworten zuordnen",
+          "text": "„Ja“ wird „Ja · durchgeführt (1)“, „Nein“ wird „Nein · nicht durchgeführt (0)“."
+        },
+        {
+          "label": "Modul speichern",
+          "text": "Speichert die Zuordnung im Modul."
+        }
+      ],
+      "focus": {
+        "x": 0.3556,
+        "y": 0.0069,
+        "w": 0.6319,
+        "h": 0.7678
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-spark-basistaetigkeiten-zuordnen/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Fragebogen-Editor von „SM Marktbesuch“ mit dem Modul Basistätigkeiten und dem Speichern-Knopf",
+      "title": "Speichere den Fragebogen noch einmal",
+      "text": "Wechsle zum Reiter „Fragebogen“, öffne jeden Fragebogen, der das Modul enthält, und klick ohne weitere Änderung auf „Speichern“. Erst dann nutzen neue Besuche die neue Zuordnung.",
+      "annotations": [
+        {
+          "label": "Enthaltenes Modul",
+          "text": "Dieser Fragebogen nutzt das geänderte Modul."
+        },
+        {
+          "label": "Fragebogen speichern",
+          "text": "Übernimmt die neue Modulversion für alle neuen Besuche."
+        }
+      ],
+      "focus": {
+        "x": 0.2014,
+        "y": 0.0069,
+        "w": 0.7889,
+        "h": 0.4975
+      }
+    },
+    {
+      "image": "/changelog/2026-12-10-spark-basistaetigkeiten-zuordnen/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "SM Dashboard mit 5 Marktbesuchen und dem Wert Durchgeführte Basistätigkeiten aus 3 gewerteten Antworten",
+      "title": "Prüf das SM Dashboard",
+      "text": "Ab den nächsten Besuchen erscheint „Durchgeführte Basistätigkeiten“ im SM Dashboard. Besuche von vor dem Speichern werden nicht nachträglich gewertet: Hier gibt es 5 Besuche, gewertet werden nur die 3 neuen.",
+      "annotations": [
+        {
+          "label": "Alle Besuche",
+          "text": "5 Besuche im Zeitraum, davon 2 von vor der Zuordnung."
+        },
+        {
+          "label": "Basistätigkeiten",
+          "text": "Wertet nur die 3 Besuche nach dem Speichern."
+        }
+      ],
+      "focus": {
+        "x": 0.0646,
+        "y": 0.1977,
+        "w": 0.2316,
+        "h": 0.4565
+      }
+    }
+  ]
+}
