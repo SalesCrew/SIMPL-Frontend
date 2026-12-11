@@ -1,0 +1,200 @@
+{
+  "id": "2026-12-11-rover-jahresabschluss",
+  "app": "Mars Rover",
+  "baseUrl": "http://127.0.0.1:5252",
+  "expect": "Dashboard",
+  "shots": [
+    {
+      "title": "Öffne „Archiv“ und wähle den Zeitraum",
+      "text": "Als Admin findest du „Archiv“ unter „Produkte“. Wähle das Jahr und den letzten Tag bei „Bis einschließlich“; der Abschluss beginnt immer am 01.01. Der späteste mögliche Tag ist gestern.",
+      "alt": "Rover-Seite Archiv mit Jahr 2026, Von 01.01.2026 und Bis einschließlich 30.11.2026, daneben der Knopf Vorschau laden",
+      "path": "/",
+      "actions": [
+        {
+          "click": "aside button[title=\"Archiv\"]"
+        },
+        {
+          "waitFor": "role=heading[name=\"Jahr abschließen\"]"
+        },
+        {
+          "click": "role=textbox[name=\"Bis einschließlich\"]"
+        },
+        {
+          "click": "role=button[name=\"Vorheriger Monat\"]"
+        },
+        {
+          "click": "[data-date=\"2026-11-30\"]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "aside button[title=\"Archiv\"]",
+          "shape": "circle",
+          "pad": 0,
+          "label": "Archiv",
+          "text": "Neuer Menüpunkt, nur für Admins."
+        },
+        {
+          "rect": {
+            "x": 157,
+            "y": 362,
+            "w": 452,
+            "h": 68
+          },
+          "pad": 8,
+          "label": "Zeitraum",
+          "text": "Jahr und letzter Tag; Beginn ist immer der 01.01."
+        },
+        {
+          "selector": "role=button[name=\"Vorschau laden\"]",
+          "pad": 5,
+          "label": "Vorschau laden",
+          "text": "Zählt, was in den Zeitraum fällt."
+        }
+      ]
+    },
+    {
+      "title": "Prüf die Vorschau und tipp das Jahr ein",
+      "text": "Die Vorschau zeigt je Bereich, wie viele Einträge ins Archiv wandern. Erst wenn du die Jahreszahl eintippst, wird „Jahr 2026 abschließen“ klickbar. Hat sich seit der Vorschau etwas geändert, lehnt der Rover ab und du lädst die Vorschau neu.",
+      "alt": "Vorschau 01.01.2026 bis 30.11.2026 mit Anzahlen je Bereich, darunter das Feld für die Jahreszahl und der Knopf Jahr 2026 abschließen",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Vorschau laden\"]"
+        },
+        {
+          "waitFor": "text=Vorschau 01.01.2026 – 30.11.2026"
+        },
+        {
+          "fill": [
+            "[placeholder=\"2026\"]",
+            "2026"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 146,
+            "y": 508,
+            "w": 861,
+            "h": 126
+          },
+          "pad": 3,
+          "label": "Vorschau",
+          "text": "So viele Einträge je Bereich gehören zum Zeitraum."
+        },
+        {
+          "rect": {
+            "x": 146,
+            "y": 657,
+            "w": 416,
+            "h": 66
+          },
+          "pad": 3,
+          "label": "Bestätigen",
+          "text": "Jahreszahl eintippen, dann abschließen."
+        }
+      ]
+    },
+    {
+      "title": "Das Jahr liegt jetzt als Zeile im Zeitverlauf",
+      "text": "Auf jeder betroffenen Seite steht das abgeschlossene Jahr als eingeklappte Zeile „Archiv 2026“ genau dort, wo es zeitlich hingehört: Neueres darüber, Älteres darunter. Die Seite lädt dadurch nur noch die aktuellen Daten.",
+      "alt": "Zeiterfassung: oben der 1. Dezember 2026, darunter die eingeklappte Zeile Archiv 2026, darunter der 31. Dezember 2025",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Jahr 2026 abschließen\"]"
+        },
+        {
+          "waitFor": "text=2026 ist abgeschlossen"
+        },
+        {
+          "click": "aside button[title=\"Zeiterfassung\"]"
+        },
+        {
+          "hover": "h1"
+        },
+        {
+          "waitFor": "section[data-archive-year=\"2026\"]"
+        },
+        {
+          "scrollIntoView": "section[data-archive-year=\"2026\"]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 154,
+            "y": 298,
+            "w": 1199,
+            "h": 113
+          },
+          "pad": 6,
+          "label": "Neuer",
+          "text": "Tage nach dem Abschluss bleiben oben."
+        },
+        {
+          "selector": "section[data-archive-year=\"2026\"] button[aria-expanded]",
+          "pad": 6,
+          "label": "Archiv 2026",
+          "text": "Das abgeschlossene Jahr, eingeklappt."
+        },
+        {
+          "rect": {
+            "x": 154,
+            "y": 565,
+            "w": 1199,
+            "h": 113
+          },
+          "pad": 6,
+          "label": "Älter",
+          "text": "2025 ist nicht abgeschlossen und zählt weiter mit."
+        }
+      ]
+    },
+    {
+      "title": "Klapp das Jahr auf",
+      "text": "Ein Klick auf die Zeile lädt das Jahr und zeigt es in der gewohnten Ansicht der Seite, hier die Zeiterfassung mit Export für genau dieses Jahr. Ein zweiter Klick klappt es wieder zu.",
+      "alt": "Aufgeklappte Zeile Archiv 2026 in der Zeiterfassung mit den Tagen des Jahres in der gewohnten Ansicht und dem Knopf Export 2026",
+      "continue": true,
+      "actions": [
+        {
+          "click": "section[data-archive-year=\"2026\"] button[aria-expanded]"
+        },
+        {
+          "waitFor": "section[data-archive-year=\"2026\"] >> role=button[name=\"Export 2026\"]"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "scrollIntoView": "section[data-archive-year=\"2026\"] button[aria-expanded]"
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "section[data-archive-year=\"2026\"] button[aria-expanded]",
+          "pad": 6,
+          "label": "Aufgeklappt",
+          "text": "Ein Klick öffnet oder schließt das Jahr."
+        },
+        {
+          "selector": "section[data-archive-year=\"2026\"] >> role=button[name=\"Export 2026\"]",
+          "pad": 5,
+          "label": "Export 2026",
+          "text": "Exportiert nur dieses Jahr."
+        }
+      ]
+    }
+  ]
+}

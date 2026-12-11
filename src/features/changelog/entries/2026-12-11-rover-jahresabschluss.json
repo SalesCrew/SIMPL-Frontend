@@ -1,0 +1,132 @@
+{
+  "publishedAt": "2026-12-11T11:06:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Mars Rover",
+  "title": "Mars Rover: Jahresabschluss mit aufklappbarem Archiv je Jahr",
+  "summary": "Admins können im Rover ein Jahr abschließen. Seine Einträge verlassen Listen, Dashboard und Standard-Exporte und liegen als eingeklappte Zeile „Archiv 2026“ an ihrer Stelle im Zeitverlauf. Gelöscht wird nichts.",
+  "cardId": "25be60ad-00ed-4073-8253-a2c52b61a7dd",
+  "sections": [
+    {
+      "title": "Gut zu wissen",
+      "items": [
+        "Gelöscht oder verändert wird nichts. Produkte, Märkte, Benutzer und Gebietsleiter bleiben, wie sie sind.",
+        "Die Jahreszeile gibt es in Dashboard, Vorbesteller, Vorverkauf, Produktersatz, NaRa Incentive und Zeiterfassung. Sie lädt erst beim Aufklappen und zeigt das Jahr in der gewohnten Ansicht der Seite.",
+        "Neuere Einträge stehen über der Jahreszeile, ältere (zum Beispiel aus 2025) darunter. Was nicht abgeschlossen ist, zählt weiter in allen Zahlen.",
+        "Beim Export wählst du unter „Datenbestand“ die aktuellen Daten oder ein abgeschlossenes Jahr. Ein Export mit eigenem Zeitraum enthält immer alle Tage dieses Zeitraums.",
+        "„Rückgängig“ unter „Abgeschlossene Jahre“ holt ein Jahr vollständig in die normalen Listen zurück. Die Gebietsleiter-App bleibt unverändert."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Noch ist kein Jahr abgeschlossen; bis dahin sieht der Rover aus wie bisher. Abschließen kann nur ein Admin unter „Archiv“, frühestens für den Tag vor heute."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-11-rover-jahresabschluss/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Rover-Seite Archiv mit Jahr 2026, Von 01.01.2026 und Bis einschließlich 30.11.2026, daneben der Knopf Vorschau laden",
+      "title": "Öffne „Archiv“ und wähle den Zeitraum",
+      "text": "Als Admin findest du „Archiv“ unter „Produkte“. Wähle das Jahr und den letzten Tag bei „Bis einschließlich“; der Abschluss beginnt immer am 01.01. Der späteste mögliche Tag ist gestern.",
+      "annotations": [
+        {
+          "label": "Archiv",
+          "text": "Neuer Menüpunkt, nur für Admins."
+        },
+        {
+          "label": "Zeitraum",
+          "text": "Jahr und letzter Tag; Beginn ist immer der 01.01."
+        },
+        {
+          "label": "Vorschau laden",
+          "text": "Zählt, was in den Zeitraum fällt."
+        }
+      ],
+      "focus": {
+        "x": 0.0028,
+        "y": 0.3933,
+        "w": 0.5316,
+        "h": 0.3888
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-rover-jahresabschluss/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Vorschau 01.01.2026 bis 30.11.2026 mit Anzahlen je Bereich, darunter das Feld für die Jahreszahl und der Knopf Jahr 2026 abschließen",
+      "title": "Prüf die Vorschau und tipp das Jahr ein",
+      "text": "Die Vorschau zeigt je Bereich, wie viele Einträge ins Archiv wandern. Erst wenn du die Jahreszahl eintippst, wird „Jahr 2026 abschließen“ klickbar. Hat sich seit der Vorschau etwas geändert, lehnt der Rover ab und du lädst die Vorschau neu.",
+      "annotations": [
+        {
+          "label": "Vorschau",
+          "text": "So viele Einträge je Bereich gehören zum Zeitraum."
+        },
+        {
+          "label": "Bestätigen",
+          "text": "Jahreszahl eintippen, dann abschließen."
+        }
+      ],
+      "focus": {
+        "x": 0.0993,
+        "y": 0.5611,
+        "w": 0.6021,
+        "h": 0.2456
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-rover-jahresabschluss/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Zeiterfassung: oben der 1. Dezember 2026, darunter die eingeklappte Zeile Archiv 2026, darunter der 31. Dezember 2025",
+      "title": "Das Jahr liegt jetzt als Zeile im Zeitverlauf",
+      "text": "Auf jeder betroffenen Seite steht das abgeschlossene Jahr als eingeklappte Zeile „Archiv 2026“ genau dort, wo es zeitlich hingehört: Neueres darüber, Älteres darunter. Die Seite lädt dadurch nur noch die aktuellen Daten.",
+      "annotations": [
+        {
+          "label": "Neuer",
+          "text": "Tage nach dem Abschluss bleiben oben."
+        },
+        {
+          "label": "Archiv 2026",
+          "text": "Das abgeschlossene Jahr, eingeklappt."
+        },
+        {
+          "label": "Älter",
+          "text": "2025 ist nicht abgeschlossen und zählt weiter mit."
+        }
+      ],
+      "focus": {
+        "x": 0.1028,
+        "y": 0.3244,
+        "w": 0.841,
+        "h": 0.4356
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-rover-jahresabschluss/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Aufgeklappte Zeile Archiv 2026 in der Zeiterfassung mit den Tagen des Jahres in der gewohnten Ansicht und dem Knopf Export 2026",
+      "title": "Klapp das Jahr auf",
+      "text": "Ein Klick auf die Zeile lädt das Jahr und zeigt es in der gewohnten Ansicht der Seite, hier die Zeiterfassung mit Export für genau dieses Jahr. Ein zweiter Klick klappt es wieder zu.",
+      "annotations": [
+        {
+          "label": "Aufgeklappt",
+          "text": "Ein Klick öffnet oder schließt das Jahr."
+        },
+        {
+          "label": "Export 2026",
+          "text": "Exportiert nur dieses Jahr."
+        }
+      ],
+      "focus": {
+        "x": 0.1035,
+        "y": 0.4878,
+        "w": 0.8403,
+        "h": 0.1633
+      }
+    }
+  ]
+}
