@@ -1,0 +1,198 @@
+{
+  "id": "2026-12-11-pulse-neues-design",
+  "app": "PULSE",
+  "baseUrl": "http://127.0.0.1:5192",
+  "startPath": "/?company=merch",
+  "expect": "Stammdaten",
+  "shots": [
+    {
+      "title": "Rechnungen: ruhiger und aufgeräumter",
+      "text": "Oben steht nur noch eine Kennzahl-Zeile. In der Seitenleiste wechselst du Mandant und Modul, und „Suchen“ (⌘K) öffnet die Schnellsuche.",
+      "alt": "PULSE-Testumgebung, Seite Rechnungen mit Kennzahl-Zeile unter dem Titel, links Seitenleiste mit Firmenwechsel und Suche",
+      "path": "/?view=invoices&company=merch",
+      "actions": [
+        {
+          "waitFor": ".page-summary"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 266,
+            "y": 66,
+            "w": 434,
+            "h": 28
+          },
+          "pad": 0,
+          "label": "Kennzahl-Zeile",
+          "text": "Eine Zeile statt drei Kennzahl-Blöcken."
+        },
+        {
+          "selector": "button.company-switcher",
+          "pad": 4,
+          "label": "Mandant",
+          "text": "Wechselt den Firmenbereich."
+        },
+        {
+          "selector": "button.search-trigger",
+          "pad": 4,
+          "label": "Suchen",
+          "text": "Schnellsuche, auch mit ⌘K."
+        }
+      ]
+    },
+    {
+      "title": "Stammdaten: Kunden als Karten",
+      "text": "Jeder Kunde ist eine Karte mit seinen Projekten, einem Laufzeitbalken pro Projekt, dem Team und kleinen Kennzahlen. Ein Klick öffnet den Kunden.",
+      "alt": "PULSE-Testumgebung, Stammdaten-Seite Kunden mit fünf Kundenkarten",
+      "path": "/?view=md-customers&company=merch",
+      "actions": [
+        {
+          "waitFor": ".client-card"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".client-card >> nth=0",
+          "pad": 4,
+          "label": "Kundenkarte",
+          "text": "Projekte, Laufzeit und Team auf einen Blick."
+        },
+        {
+          "selector": "button.module-switch",
+          "pad": 4,
+          "label": "Modul",
+          "text": "Wechselt zwischen Rechnungen und Stammdaten."
+        }
+      ]
+    },
+    {
+      "title": "Vorlagen mit echter Vorschau",
+      "text": "Jede Vorlage zeigt ihren Text als Miniatur, die unten weich ausblendet; Felder erscheinen als Pills. Ein Klick öffnet den neuen Editor.",
+      "alt": "PULSE-Testumgebung, Stammdaten-Seite Vorlagen mit vier Dokument- und drei Mail-Vorlagen als Miniaturen",
+      "path": "/?view=md-templates&company=merch",
+      "actions": [
+        {
+          "waitFor": ".tpl-card"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".tpl-card >> nth=0",
+          "pad": 4,
+          "label": "Dokument",
+          "text": "Miniatur mit dem echten Vorlagentext."
+        },
+        {
+          "selector": ".tpl-card >> nth=4",
+          "pad": 4,
+          "label": "Mail",
+          "text": "Betreff und Text, Felder als Pills."
+        }
+      ]
+    },
+    {
+      "title": "Vorlagen schreiben: „/“ setzt Felder ein",
+      "text": "Du schreibst direkt auf dem Blatt. „/“ oder „{“ öffnet an der Schreibstelle die Auswahl: Das passende Feld ist schon markiert (nach „Monatsgehalt:“ das Monatsbrutto), Enter setzt es ein, Weitertippen filtert. Rechts siehst du die Vorschau mit einer Beispielperson.",
+      "alt": "PULSE-Testumgebung, Vorlagen-Editor mit Blatt, Feldleiste, offener Feldauswahl und Vorschau rechts",
+      "path": "/?view=md-templates&company=merch",
+      "actions": [
+        {
+          "waitFor": ".tpl-card"
+        },
+        {
+          "click": ".tpl-card >> nth=0"
+        },
+        {
+          "waitFor": ".tpl-rich"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": ".tpl-rich > div:nth-child(4)"
+        },
+        {
+          "press": "M"
+        },
+        {
+          "press": "o"
+        },
+        {
+          "press": "n"
+        },
+        {
+          "press": "a"
+        },
+        {
+          "press": "t"
+        },
+        {
+          "press": "s"
+        },
+        {
+          "press": "g"
+        },
+        {
+          "press": "e"
+        },
+        {
+          "press": "h"
+        },
+        {
+          "press": "a"
+        },
+        {
+          "press": "l"
+        },
+        {
+          "press": "t"
+        },
+        {
+          "press": ":"
+        },
+        {
+          "press": " "
+        },
+        {
+          "press": "/"
+        },
+        {
+          "waitFor": ".tpl-menu"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".tpl-menu",
+          "pad": 4,
+          "label": "Auswahl",
+          "text": "Passendes Feld vorgeschlagen, Enter setzt es ein."
+        },
+        {
+          "selector": ".tpl-fieldbar",
+          "pad": 2,
+          "label": "Feldleiste",
+          "text": "Alle Felder zum Klicken oder Ziehen."
+        },
+        {
+          "selector": ".tpl-toolbar button[title=\"Textbausteine\"]",
+          "pad": 3,
+          "label": "Textbausteine",
+          "text": "Fertige Absätze wie Probezeit oder Urlaub, auch eigene."
+        }
+      ]
+    }
+  ]
+}

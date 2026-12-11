@@ -1,0 +1,131 @@
+{
+  "publishedAt": "2026-12-11T13:26:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Rechnungen und Stammdaten im neuen Design",
+  "summary": "Rechnungen und Stammdaten in PULSE sind neu gestaltet: ruhigere Seiten, weniger Text, Karten statt langer Listen und ein neuer Vorlagen-Editor. Rechnungen, Gutschriften und PDFs bleiben inhaltlich gleich.",
+  "cardId": "56899e56-c913-4f15-8c4b-972beca01a36",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "„Rechnungen“ zeigt oben eine einzige Kennzahl-Zeile statt drei Blöcken. In der Seitenleiste wechselst du Mandant und Modul, „Suchen“ (⌘K) öffnet die Schnellsuche.",
+        "„Kunden“ erscheinen als Karten mit Projekten, Laufzeitbalken und Team; „Projekte“ sind nach Kunde gruppiert.",
+        "Bei „Locations“ stehen vom Außendienst gemeldete Orte oben als Karten zum Übernehmen, Zusammenführen oder Verwerfen.",
+        "„Vorlagen“ zeigen ihren echten Text als Miniatur. Im neuen Editor schreibst du direkt auf dem Blatt: „/“ setzt Felder ein (das passende ist schon vorgeschlagen), dazu Feldleiste, Textbausteine, Überschriften, Aufzählungen und Unterschriften."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Die Stammdaten gibt es vorerst nur in der PULSE-Testumgebung."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-11-pulse-neues-design/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Seite Rechnungen mit Kennzahl-Zeile unter dem Titel, links Seitenleiste mit Firmenwechsel und Suche",
+      "title": "Rechnungen: ruhiger und aufgeräumter",
+      "text": "Oben steht nur noch eine Kennzahl-Zeile. In der Seitenleiste wechselst du Mandant und Modul, und „Suchen“ (⌘K) öffnet die Schnellsuche.",
+      "annotations": [
+        {
+          "label": "Kennzahl-Zeile",
+          "text": "Eine Zeile statt drei Kennzahl-Blöcken."
+        },
+        {
+          "label": "Mandant",
+          "text": "Wechselt den Firmenbereich."
+        },
+        {
+          "label": "Suchen",
+          "text": "Schnellsuche, auch mit ⌘K."
+        }
+      ],
+      "focus": {
+        "x": 0.0056,
+        "y": 0.0622,
+        "w": 0.4806,
+        "h": 0.1873
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-pulse-neues-design/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Stammdaten-Seite Kunden mit fünf Kundenkarten",
+      "title": "Stammdaten: Kunden als Karten",
+      "text": "Jeder Kunde ist eine Karte mit seinen Projekten, einem Laufzeitbalken pro Projekt, dem Team und kleinen Kennzahlen. Ein Klick öffnet den Kunden.",
+      "annotations": [
+        {
+          "label": "Kundenkarte",
+          "text": "Projekte, Laufzeit und Team auf einen Blick."
+        },
+        {
+          "label": "Modul",
+          "text": "Wechselt zwischen Rechnungen und Stammdaten."
+        }
+      ],
+      "focus": {
+        "x": 0.0056,
+        "y": 0.14,
+        "w": 0.4481,
+        "h": 0.2831
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-pulse-neues-design/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Stammdaten-Seite Vorlagen mit vier Dokument- und drei Mail-Vorlagen als Miniaturen",
+      "title": "Vorlagen mit echter Vorschau",
+      "text": "Jede Vorlage zeigt ihren Text als Miniatur, die unten weich ausblendet; Felder erscheinen als Pills. Ein Klick öffnet den neuen Editor.",
+      "annotations": [
+        {
+          "label": "Dokument",
+          "text": "Miniatur mit dem echten Vorlagentext."
+        },
+        {
+          "label": "Mail",
+          "text": "Betreff und Text, Felder als Pills."
+        }
+      ],
+      "focus": {
+        "x": 0.2,
+        "y": 0.1663,
+        "w": 0.1882,
+        "h": 0.7199
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-pulse-neues-design/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Vorlagen-Editor mit Blatt, Feldleiste, offener Feldauswahl und Vorschau rechts",
+      "title": "Vorlagen schreiben: „/“ setzt Felder ein",
+      "text": "Du schreibst direkt auf dem Blatt. „/“ oder „{“ öffnet an der Schreibstelle die Auswahl: Das passende Feld ist schon markiert (nach „Monatsgehalt:“ das Monatsbrutto), Enter setzt es ein, Weitertippen filtert. Rechts siehst du die Vorschau mit einer Beispielperson.",
+      "annotations": [
+        {
+          "label": "Auswahl",
+          "text": "Passendes Feld vorgeschlagen, Enter setzt es ein."
+        },
+        {
+          "label": "Feldleiste",
+          "text": "Alle Felder zum Klicken oder Ziehen."
+        },
+        {
+          "label": "Textbausteine",
+          "text": "Fertige Absätze wie Probezeit oder Urlaub, auch eigene."
+        }
+      ],
+      "focus": {
+        "x": 0.1236,
+        "y": 0.1908,
+        "w": 0.5197,
+        "h": 0.7792
+      }
+    }
+  ]
+}
