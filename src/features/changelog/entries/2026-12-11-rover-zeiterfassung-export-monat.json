@@ -1,0 +1,75 @@
+{
+  "publishedAt": "2026-12-11T12:01:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Mars Rover",
+  "title": "Mars Rover: Zeiterfassung-Export nach Monat und Jahr wie bei den Diäten",
+  "summary": "„Export“ → „Zeiterfassung“ fragt jetzt wie die Diäten nach Jahr und Monat und exportiert nur diesen Monat. Nach dem Jahresabschluss lädt die Seite außerdem nur noch das neue Jahr; 2026 lädt erst, wenn du die Zeile anklickst.",
+  "cardId": "dc19b0e3-a8f2-477e-9429-0c615e48a37b",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Datei heißt zum Beispiel „Zeiterfassung_12_2026.xlsx“ und enthält nur die Tage dieses Monats. Alle offenen Tage auf einmal in einer Datei gibt es dafür nicht mehr.",
+        "In der Ansicht „Nach Gebietsleiter“ enthält die Datei den gewählten Monat dieses Gebietsleiters.",
+        "Ein Monat aus einem abgeschlossenen Jahr geht genauso: Geladen wird nur dieser Monat, nicht das ganze Archiv. „Export 2026“ in der aufgeklappten Jahreszeile exportiert weiterhin das ganze Jahr.",
+        "Nach dem Jahresabschluss lädt die Zeiterfassung beim Öffnen nur noch die offenen Tage. Die Zeile „Archiv 2026“ lädt erst, wenn du sie anklickst."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Der Monats-Export funktioniert ab sofort. Schneller lädt die Seite erst, wenn 2026 unter „Archiv“ abgeschlossen ist (ab dem 1. Jänner möglich); die Anleitung steht im Eintrag „Mars Rover: Jahresabschluss mit aufklappbarem Archiv je Jahr“."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-11-rover-zeiterfassung-export-monat/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Rover-Zeiterfassung mit geöffnetem Fenster Export und den Möglichkeiten Zeiterfassung und Diäten",
+      "title": "Klick in der Zeiterfassung auf „Export“ → „Zeiterfassung“",
+      "text": "Oben rechts in der Zeiterfassung öffnet „Export“ die Auswahl. „Zeiterfassung“ exportiert jetzt nicht mehr sofort, sondern fragt zuerst nach dem Monat.",
+      "annotations": [
+        {
+          "label": "Zeiterfassung",
+          "text": "Führt jetzt zur Monatsauswahl."
+        }
+      ],
+      "focus": {
+        "x": 0.3618,
+        "y": 0.4424,
+        "w": 0.2764,
+        "h": 0.1022
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-rover-zeiterfassung-export-monat/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Fenster Zeiterfassung Export mit Jahr 2026, den zwölf Monaten mit Dezember ausgewählt, der Anzeige Dezember 2026 und dem Knopf Exportieren",
+      "title": "Wähl Jahr und Monat und klick auf „Exportieren“",
+      "text": "Wie bei den Diäten wählst du Jahr und Monat; darunter steht zur Kontrolle der gewählte Zeitraum. „Exportieren“ lädt die Datei mit genau diesem Monat herunter, auch für Monate aus einem abgeschlossenen Jahr.",
+      "annotations": [
+        {
+          "label": "Jahr",
+          "text": "Dieses oder letztes Jahr."
+        },
+        {
+          "label": "Monat",
+          "text": "Ein Monat pro Datei, hier Dezember."
+        },
+        {
+          "label": "Exportieren",
+          "text": "Lädt nur diesen Monat herunter."
+        }
+      ],
+      "focus": {
+        "x": 0.3646,
+        "y": 0.3522,
+        "w": 0.2708,
+        "h": 0.4222
+      }
+    }
+  ]
+}

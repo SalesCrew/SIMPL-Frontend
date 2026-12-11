@@ -1,0 +1,62 @@
+{
+  "id": "2026-12-11-rover-zeiterfassung-export-monat",
+  "app": "Mars Rover",
+  "baseUrl": "http://127.0.0.1:5252",
+  "expect": "Dashboard",
+  "shots": [
+    {
+      "title": "Klick in der Zeiterfassung auf „Export“ → „Zeiterfassung“",
+      "text": "Oben rechts in der Zeiterfassung öffnet „Export“ die Auswahl. „Zeiterfassung“ exportiert jetzt nicht mehr sofort, sondern fragt zuerst nach dem Monat.",
+      "alt": "Rover-Zeiterfassung mit geöffnetem Fenster Export und den Möglichkeiten Zeiterfassung und Diäten",
+      "path": "/",
+      "actions": [
+        { "click": "aside button[title=\"Zeiterfassung\"]" },
+        { "hover": "h1" },
+        { "waitFor": "role=heading[level=1][name=\"Zeiterfassung\"]" },
+        { "click": "header >> role=button[name=\"Export\"]" },
+        { "waitFor": "role=dialog[name=\"Export\"]" },
+        { "wait": 400 }
+      ],
+      "annotations": [
+        {
+          "selector": "role=dialog[name=\"Export\"] >> role=button[name=/^Zeiterfassung/]",
+          "pad": 5,
+          "label": "Zeiterfassung",
+          "text": "Führt jetzt zur Monatsauswahl."
+        }
+      ]
+    },
+    {
+      "title": "Wähl Jahr und Monat und klick auf „Exportieren“",
+      "text": "Wie bei den Diäten wählst du Jahr und Monat; darunter steht zur Kontrolle der gewählte Zeitraum. „Exportieren“ lädt die Datei mit genau diesem Monat herunter, auch für Monate aus einem abgeschlossenen Jahr.",
+      "alt": "Fenster Zeiterfassung Export mit Jahr 2026, den zwölf Monaten mit Dezember ausgewählt, der Anzeige Dezember 2026 und dem Knopf Exportieren",
+      "continue": true,
+      "actions": [
+        { "click": "role=dialog[name=\"Export\"] >> role=button[name=/^Zeiterfassung/]" },
+        { "waitFor": "role=dialog[name=\"Zeiterfassung Export\"]" },
+        { "click": "role=dialog[name=\"Zeiterfassung Export\"] >> role=radio[name=\"Dezember\"]" },
+        { "wait": 400 }
+      ],
+      "annotations": [
+        {
+          "selector": "role=dialog[name=\"Zeiterfassung Export\"] >> role=combobox[name=\"Jahr\"]",
+          "pad": 5,
+          "label": "Jahr",
+          "text": "Dieses oder letztes Jahr."
+        },
+        {
+          "selector": "role=dialog[name=\"Zeiterfassung Export\"] >> label:has-text(\"Dezember\")",
+          "pad": 5,
+          "label": "Monat",
+          "text": "Ein Monat pro Datei, hier Dezember."
+        },
+        {
+          "selector": "role=dialog[name=\"Zeiterfassung Export\"] >> role=button[name=\"Exportieren\"]",
+          "pad": 5,
+          "label": "Exportieren",
+          "text": "Lädt nur diesen Monat herunter."
+        }
+      ]
+    }
+  ]
+}
