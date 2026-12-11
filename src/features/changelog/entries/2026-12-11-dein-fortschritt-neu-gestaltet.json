@@ -1,0 +1,111 @@
+{
+  "publishedAt": "2026-12-11T12:50:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Dein Fortschritt",
+  "title": "„Dein Fortschritt“ ist aufgeräumt und neu gestaltet",
+  "summary": "Die persönliche Statistik ist ruhiger und logischer aufgebaut: Filter in einer Leiste, Kennzahlen in einem Streifen und ein eigener Kalender für „Vergleich ab“. Alle Diagramme und Funktionen sind geblieben.",
+  "cardId": null,
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "„Zeitraum“, „Von“, „Bis“, „Label“ und „Vergleich ab“ stehen in einer Leiste, die beim Scrollen oben bleibt.",
+        "„Vergleich ab“ öffnet einen Kalender: Tag anklicken, mit den Pfeiltasten wählen oder als TT.MM.JJJJ tippen.",
+        "Die Seite ist in „Verlauf“ und „Muster“ gegliedert; „So liest du diese Werte“ klappt unter jedem Bereich auf.",
+        "Am Tablet und Handy ordnet sich alles neu, die Kennzahlen werden dort zu einer kurzen Liste."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Durchschnitte, Schwellenwerte, Meetings, Vergleich, CSV und Drucken funktionieren wie bisher. Der Meeting-Überblick steht jetzt unter dem Tagesdiagramm."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-11-dein-fortschritt-neu-gestaltet/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Kopf von „Dein Fortschritt“ mit Filterleiste und Kennzahlen-Streifen",
+      "title": "Alles Wichtige auf einen Blick",
+      "text": "Oben stehen die Filter in einer Leiste, darunter deine fünf Kennzahlen in einem Streifen. Was heute passiert ist und „Aktualisieren“ findest du rechts beim Titel.",
+      "annotations": [
+        {
+          "label": "Heute & Live",
+          "text": "Heutige Abschlüsse, Datenstand und „Aktualisieren“ beim Titel."
+        },
+        {
+          "label": "Filterleiste",
+          "text": "Zeitraum, Wochen, Label und Vergleichsdatum in einer Leiste."
+        },
+        {
+          "label": "Kennzahlen",
+          "text": "Fünf Werte in einem Streifen; das ? erklärt jeden Wert."
+        }
+      ],
+      "focus": {
+        "x": 0.1694,
+        "y": 0.1653,
+        "w": 0.8111,
+        "h": 0.3403
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-dein-fortschritt-neu-gestaltet/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Geöffneter Kalender für „Vergleich ab“",
+      "title": "Vergleichsdatum im Kalender wählen",
+      "text": "Klick auf „Vergleich ab“. Wähl einen Tag im Kalender oder tipp das Datum als TT.MM.JJJJ und drück „Übernehmen“.",
+      "annotations": [
+        {
+          "label": "Datum tippen",
+          "text": "TT.MM.JJJJ eingeben und „Übernehmen“."
+        },
+        {
+          "label": "Kalender",
+          "text": "Tag anklicken oder mit den Pfeiltasten wählen."
+        },
+        {
+          "label": "Gesamte Historie",
+          "text": "Springt zurück an den Anfang deiner Daten."
+        }
+      ],
+      "focus": {
+        "x": 0.7979,
+        "y": 0.3472,
+        "w": 0.1889,
+        "h": 0.4033
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-dein-fortschritt-neu-gestaltet/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Wochenverlauf mit „Ansicht“, Erklärungen und angehefteter Filterleiste",
+      "title": "Diagramme lesen",
+      "text": "Die Filterleiste bleibt beim Scrollen oben. Über „Ansicht“ wählst du, was das Diagramm zeigt; die Erklärungen klappst du direkt darunter auf.",
+      "annotations": [
+        {
+          "label": "Bleibt oben",
+          "text": "Die Filter bleiben beim Scrollen erreichbar."
+        },
+        {
+          "label": "Ansicht",
+          "text": "Hier wechselst du, was das Diagramm zeigt."
+        },
+        {
+          "label": "Erklärungen",
+          "text": "„So liest du diese Werte“ klappt bei Bedarf auf."
+        }
+      ],
+      "focus": {
+        "x": 0.1694,
+        "y": 0.0911,
+        "w": 0.8111,
+        "h": 0.6173
+      }
+    }
+  ]
+}
