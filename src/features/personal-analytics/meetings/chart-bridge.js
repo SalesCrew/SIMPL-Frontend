@@ -10,7 +10,7 @@ export function createMeetingChartBridge({document,options,lifecycle,getState}) 
    const chart=document.getElementById(id),panel=chart?.closest('.panel');if(!panel)continue;
    let slot=slots.get(id);if(!slot||!panel.contains(slot)){
     slot=document.createElement('div');slot.className='personal-meeting-chart-slot';slot.dataset.meetingChart=id;
-    const head=panel.querySelector('.panel-head');(head||chart).after(slot);panel.classList.add('meeting-chart-panel');slots.set(id,slot);
+    const anchor=chart.closest('.cohort-layout,.daily-scroll')||chart;anchor.before(slot);panel.classList.add('meeting-chart-panel');slots.set(id,slot);
    }
    const timeline=panel.querySelector('[data-average-timeline="'+id+'"]'),svg=timeline&&!timeline.hidden?timeline.querySelector('svg'):chart.querySelector('svg'),savedPlot=meetingPlot(svg),plot=savedPlot?{...savedPlot,width:svg.viewBox.baseVal.width,height:svg.viewBox.baseVal.height}:null;
    const onLabelChange=label=>{const select=document.getElementById('project-filter');if(!select||![...select.options].some(option=>option.value===label))return;select.value=label;select.dispatchEvent(new select.ownerDocument.defaultView.Event('change',{bubbles:true}));};

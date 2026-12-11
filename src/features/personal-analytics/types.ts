@@ -62,6 +62,7 @@ export interface AnalyticsMountOptions {
   mountThresholdOccupancy?: (slot: HTMLElement, model: ThresholdOccupancyModel) => { update: (model: ThresholdOccupancyModel) => void; destroy: () => void };
   mountSelect: (slot: HTMLElement, select: HTMLSelectElement, label: string) => MountedControl;
   mountInfo: (slot: HTMLElement, content: string, label: string) => MountedControl;
+  mountDate?: (slot: HTMLElement, input: HTMLInputElement, label: string) => MountedControl;
   mountMovingAverage: (slot: HTMLElement, model: AverageControlModel, onChange: (settings: AverageSettings) => void, onExport: () => void) => AverageMountedControl;
 }
 export interface AnalyticsHandle {

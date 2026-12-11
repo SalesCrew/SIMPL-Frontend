@@ -1,62 +1,62 @@
-.personal-analytics-skeleton {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar-thumb) transparent;
-  background: #fdfefd;
-  font-family: var(--font-ui);
-}
-.personal-skeleton-wrap { max-width: 1550px; margin: 0 auto; padding: 37px 38px 38px; }
-.personal-skeleton-header { margin-bottom: 27px; }
-.personal-skeleton-header h1 { font-size: 34px; line-height: 1.3; font-weight: var(--font-weight-bold); color: #263a2f; }
-.personal-skeleton-header p { margin-top: 9px; font-size: 11px; line-height: 1.6; color: #7a877b; }
+/* Loads before stats.css (lazy page), so values are literal and mirror the page tokens. */
+.personal-analytics-skeleton { flex: 1; min-width: 0; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #c3cdc580 transparent; background: #f6f8f5; font-family: var(--font-ui); }
+.personal-skeleton-wrap { max-width: 1440px; margin: 0 auto; padding: 34px 36px 48px; }
+.personal-skeleton-header { margin-bottom: 22px; }
+.personal-skeleton-eyebrow { width: 210px; height: 10px; margin-bottom: 14px; }
+.personal-skeleton-header h1 { font-size: 32px; line-height: 1.15; font-weight: var(--font-weight-bold); letter-spacing: -.01em; color: #1f2e25; }
+.personal-skeleton-header h1 span { color: #33765b; }
+.personal-skeleton-header p { margin-top: 10px; font-size: 13px; line-height: 1.55; color: #64716a; }
 .personal-skeleton-content { animation: personal-skeleton-breathe 1.8s ease-in-out infinite; }
-.personal-skeleton-block { display: block; border-radius: 5px; background: #edf1e9; }
-.personal-skeleton-card { min-width: 0; padding: 22px; border: 1px solid #e8ede5; border-radius: 16px; background: #fff; }
-.personal-skeleton-filters { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.2fr; gap: 14px; padding: 18px; margin-bottom: 17px; border: 1px solid #e8ede5; border-radius: 15px; background: #fff; }
-.personal-skeleton-filters > span { height: 39px; border-radius: 11px; }
-.personal-skeleton-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.personal-skeleton-block { display: block; border-radius: 6px; background: #e9eee9; }
+.personal-skeleton-card { min-width: 0; padding: 24px; border: 1px solid #e5eae5; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px #1b31240a; }
+.personal-skeleton-filters { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 12px 20px; margin-bottom: 18px; padding: 12px 14px; border: 1px solid #e5eae5; border-radius: 14px; background: #fff; }
+.personal-skeleton-presets { width: 260px; height: 36px; border-radius: 10px; }
+.personal-skeleton-filters > div { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr 1.1fr; gap: 12px; }
+.personal-skeleton-filters > div > span { height: 36px; border-radius: 10px; }
+.personal-skeleton-metrics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 34px; border: 1px solid #e5eae5; border-radius: 16px; background: #fff; overflow: hidden; }
+.personal-skeleton-metric { min-width: 0; padding: 20px 22px 22px; }
+.personal-skeleton-metric + .personal-skeleton-metric { border-left: 1px solid #eef2ee; }
 .personal-skeleton-label { height: 9px; width: 70%; max-width: 160px; }
-.personal-skeleton-value { height: 32px; width: 64px; margin: 18px 0 13px; border-radius: 7px; background: #e5ecdf; }
-.personal-skeleton-note { height: 8px; width: 84%; max-width: 290px; margin-top: 10px; }
-.personal-skeleton-title { height: 13px; width: 57%; max-width: 250px; }
-.personal-skeleton-charts { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(250px, 1fr); gap: 18px; }
-.personal-skeleton-select { height: 34px; margin-top: 25px; border-radius: 9px; background: #f3f6ef; }
-.personal-skeleton-grid { height: 208px; margin: 24px 0 10px 18px; border-bottom: 1px solid #e8ede5; background: repeating-linear-gradient(to top, transparent 0, transparent calc(25% - 1px), #f0f3ed calc(25% - 1px), #f0f3ed 25%); }
-.personal-skeleton-row { margin-top: 31px; }
+.personal-skeleton-value { height: 28px; width: 72px; margin-top: 26px; border-radius: 7px; }
+.personal-skeleton-section { width: 70px; height: 9px; margin: 0 2px 14px; }
+.personal-skeleton-note { height: 8px; width: 60%; max-width: 320px; margin-top: 12px; background: #eff3ef; }
+.personal-skeleton-title { height: 13px; width: 50%; max-width: 280px; }
+.personal-skeleton-charts { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr); gap: 16px; }
+.personal-skeleton-grid { height: 230px; margin: 30px 0 6px 22px; border-bottom: 1px solid #e5eae5; background: repeating-linear-gradient(to top, transparent 0, transparent calc(25% - 1px), #eff3ef calc(25% - 1px), #eff3ef 25%); }
+.personal-skeleton-row { margin-top: 28px; }
 .personal-skeleton-row .personal-skeleton-label { width: 45%; }
-.personal-skeleton-bar { height: 6px; width: 88%; margin-top: 13px; background: #e5ecdf; }
+.personal-skeleton-bar { height: 6px; width: 88%; margin-top: 12px; background: #eff3ef; }
 .personal-skeleton-row:nth-child(3) .personal-skeleton-bar { width: 68%; }
 .personal-skeleton-row:nth-child(4) .personal-skeleton-bar { width: 49%; }
 .personal-skeleton-row:nth-child(5) .personal-skeleton-bar { width: 35%; }
 .personal-skeleton-row:nth-child(6) .personal-skeleton-bar { width: 23%; }
-.personal-skeleton-daily { margin-top: 18px; }
-.personal-skeleton-daily .personal-skeleton-grid { height: 140px; }
+.personal-skeleton-daily { margin-top: 16px; }
+.personal-skeleton-daily .personal-skeleton-grid { height: 150px; }
 @keyframes personal-skeleton-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 @media (max-width: 1250px) {
-  .personal-skeleton-wrap { padding: 28px; }
-  .personal-skeleton-metrics { gap: 10px; }
-  .personal-skeleton-charts { grid-template-columns: minmax(0, 1fr) 255px; }
+  .personal-skeleton-wrap { padding: 28px 28px 40px; }
+  .personal-skeleton-filters { grid-template-columns: minmax(0, 1fr); }
+  .personal-skeleton-metrics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .personal-skeleton-metric:nth-child(-n+2) { grid-column: span 3; }
+  .personal-skeleton-metric:nth-child(n+3) { grid-column: span 2; border-top: 1px solid #eef2ee; }
+  .personal-skeleton-metric:nth-child(3) { border-left: 0; }
 }
 @media (max-width: 1000px) {
   .personal-skeleton-wrap { padding: 24px; }
-  .personal-skeleton-charts { grid-template-columns: 1fr; }
+  .personal-skeleton-charts { grid-template-columns: minmax(0, 1fr); }
   .personal-skeleton-breakdown { display: none; }
 }
 @media (max-width: 750px) {
   .personal-skeleton-wrap { padding: 22px 16px 28px; }
-  .personal-skeleton-header { margin-bottom: 20px; }
-  .personal-skeleton-header h1 { font-size: 29px; }
-  .personal-skeleton-filters { grid-template-columns: 1fr 1fr; padding: 14px; gap: 12px; }
-  .personal-skeleton-metrics { grid-template-columns: 1fr 1fr; }
-  .personal-skeleton-card { padding: 18px 17px; }
-  .personal-skeleton-label { width: 82%; }
+  .personal-skeleton-header h1 { font-size: 28px; }
+  .personal-skeleton-presets { width: 100%; }
+  .personal-skeleton-filters > div { grid-template-columns: 1fr 1fr; }
+  .personal-skeleton-metrics { grid-template-columns: minmax(0, 1fr); }
+  .personal-skeleton-metric:nth-child(n) { grid-column: auto; display: flex; justify-content: space-between; align-items: center; padding: 16px; border-left: 0; border-top: 1px solid #eef2ee; }
+  .personal-skeleton-metric:first-child { border-top: 0; }
+  .personal-skeleton-value { margin-top: 0; width: 56px; height: 22px; }
+  .personal-skeleton-card { padding: 18px 16px; }
   .personal-skeleton-grid { height: 180px; margin-left: 8px; }
 }
+@media (max-width: 520px) { .personal-skeleton-filters > div { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .personal-skeleton-content { animation: none; } }
-
-@media(max-width:750px){.personal-skeleton-metrics>.personal-skeleton-card:last-child{grid-column:1/-1}}
-
-@media screen and (min-width:751px) and (max-width:1050px){.personal-skeleton-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}

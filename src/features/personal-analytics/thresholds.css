@@ -1,78 +1,113 @@
-.personal-threshold-slot{display:inline-flex;flex:0 0 auto}
-.personal-productivity .personal-threshold-trigger{display:inline-flex;align-items:center;gap:6px;min-height:31px;border:1px solid #dfe6ef;background:#fff;color:#718196;border-radius:8px;padding:7px 9px;font:500 9px var(--font-ui);white-space:nowrap;cursor:pointer}
-.personal-productivity .personal-threshold-trigger:hover,.personal-productivity .personal-threshold-trigger.is-active,.personal-productivity .personal-threshold-trigger[data-state=open]{background:#f3f6fa;color:#45647f;border-color:#c7d5e4}
-.personal-productivity .personal-threshold-trigger:focus-visible{outline:1px solid #9ab2ce;outline-offset:2px}
-.personal-threshold-popover{z-index:125;width:min(350px,calc(100vw - 24px));max-height:min(650px,var(--radix-popover-content-available-height),calc(100dvh - 28px));overflow:auto;background:#fff;color:#475569;border:1px solid #dce5ee;border-radius:14px;box-shadow:0 10px 36px #26394e1c;padding:17px;font:11px var(--font-ui);scrollbar-width:thin;scrollbar-color:#c2cfdd90 transparent;animation:personal-popover-in .12s ease-out}
-.personal-threshold-heading{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
-.personal-threshold-heading strong{font-size:13px;font-weight:600;color:#2c4156;line-height:1.6}
-.personal-threshold-heading p{font-size:10px;color:#8a98a8;line-height:1.7;margin:4px 0 0}
-.personal-threshold-heading .icon-button{flex:0 0 24px;width:24px;height:24px;color:#8c9bad}
-.threshold-label{display:block;font-size:10px;color:#718296;margin:15px 0 7px}
-.personal-threshold-popover .select-trigger{height:36px;width:100%;font-size:10px;border-color:#dce4ee;color:#4d647c}
-.threshold-value-field{display:flex;align-items:center;border:1px solid #dce4ee;border-radius:9px;background:#fcfdfe;padding:0 11px;gap:8px;min-height:43px}
-.threshold-value-field:focus-within{border-color:#9cb7d1}
-.threshold-value-field input{border:0;outline:0;box-shadow:none;min-width:0;flex:1;width:100%;padding:10px 0;background:transparent;font:500 18px var(--font-ui);color:#334d65}
-.threshold-value-field input::placeholder{color:#bfcbda;font-size:14px;font-weight:400}
-.threshold-value-field>span{font-size:10px;color:#8a9caf;white-space:nowrap}
-.threshold-preview{display:flex;justify-content:space-between;gap:12px;margin:10px 0 18px;font-size:9px;color:#8293a4}
-.threshold-preview span{display:flex;align-items:center;gap:6px}
-.threshold-preview i{height:5px;width:5px;border-radius:50%}.threshold-preview .is-green{background:#2b8a64}.threshold-preview .is-red{background:#c15c65}
-.threshold-background{display:flex;gap:8px;align-items:center;font-size:10px;line-height:1.8;color:#5d7389;cursor:pointer}
-.personal-threshold-popover input[type=checkbox]{width:12px;height:12px;accent-color:#6484a5;flex:0 0 12px}
-.threshold-lines{border-top:1px solid #e9eef4;border-bottom:1px solid #e9eef4;margin:15px 0 10px;padding:11px 0;color:#6b8197}
-.threshold-lines summary{cursor:pointer;font-size:10px;line-height:1.8}.threshold-lines summary>span{float:right;font-size:9px;color:#95a5b6}
-.threshold-lines>div{display:grid;gap:9px;padding-top:13px;max-height:210px;overflow:auto;scrollbar-width:thin;scrollbar-color:#c2cfdd90 transparent}
-.threshold-lines label{display:flex;align-items:flex-start;gap:8px;font-size:10px;color:#6b8197;line-height:1.7}
-.threshold-note,.threshold-empty{font-size:9px;color:#91a0b1;line-height:1.85;margin:12px 0}
-.threshold-error{font-size:10px;color:#af6671;margin:10px 0}
-.threshold-auto-value{margin:15px 0 5px;padding:13px;background:#f4f7f3;border:1px solid #e4ebe1;border-radius:10px}
-.threshold-auto-value strong{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;font-size:24px;font-weight:500;color:#426b53}
-.threshold-auto-value small{font-size:9px;font-weight:400;color:#82927c}
-.threshold-auto-value p{font-size:9px;color:#778873;line-height:1.85;margin:7px 0 0}
-.threshold-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:8px}
-.threshold-actions button{border:0;border-radius:7px;background:transparent;color:#8a9bad;padding:8px 0;font:10px var(--font-ui);cursor:pointer}
-.threshold-actions button:disabled{opacity:.4;cursor:default}
-.threshold-actions .threshold-apply{padding:9px 17px;background:#426b53;color:#fff;font-weight:500}
-.threshold-actions .threshold-apply:hover:not(:disabled){background:#365a44}
-.personal-productivity .personal-threshold-status{margin:0 22px 9px;font:9px var(--font-ui);color:#718498;line-height:1.9}
-.personal-productivity .overlay-tools.has-threshold-occupancy{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) minmax(140px,.7fr) minmax(280px,1.15fr);gap:16px;align-items:end}
-.personal-productivity .overlay-tools.has-threshold-occupancy .field{min-width:0;max-width:none;width:100%}
-.personal-productivity .overlay-tools.has-threshold-occupancy .comparison-check{min-width:0;align-self:center}
-.personal-productivity .personal-threshold-occupancy{min-width:0;margin:0;padding:0;font:10px/1.6 var(--font-ui);color:#6c7d73;align-self:center}
-.personal-productivity .personal-threshold-occupancy[hidden]{display:none}
-.threshold-occupancy-mini-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:9px;color:#829080;margin-bottom:2px}
-.personal-productivity .threshold-occupancy-details-trigger{display:inline-flex;align-items:center;gap:3px;padding:0;border:0;background:transparent;color:#6e876d;font:9px/1.7 var(--font-ui);cursor:pointer;white-space:nowrap}
-.threshold-occupancy-mini-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;min-height:19px}
-.threshold-occupancy-label{display:flex;min-width:0;gap:6px;align-items:baseline;color:#5b6f63;font-size:10px;line-height:1.65}
-.threshold-occupancy-label svg{width:18px;height:6px;flex:0 0 18px;align-self:center}
-.threshold-occupancy-mini-row .threshold-occupancy-label>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.threshold-occupancy-values{display:flex;align-items:baseline;justify-content:flex-end;gap:9px;font-variant-numeric:tabular-nums;font-weight:500;font-size:10px}
-.threshold-occupancy-values>span{white-space:nowrap}.threshold-occupancy-values .is-above{color:#2b805e}.threshold-occupancy-values .is-below{color:#b35961}.threshold-occupancy-values .is-equal{color:#7d8891;font-size:9px}
-.threshold-occupancy-empty{font-size:9px;color:#8b978e;max-width:170px;text-align:right;line-height:1.65}
-.threshold-occupancy-popover{z-index:125;width:min(510px,calc(100vw - 24px));max-height:min(620px,var(--radix-popover-content-available-height),calc(100dvh - 28px));overflow:auto;scrollbar-width:thin;scrollbar-color:#c3cec380 transparent;background:#fff;border:1px solid #e1e8df;border-radius:12px;box-shadow:0 8px 28px #354d321a;padding:16px;font:10px/1.8 var(--font-ui);color:#6c7d73;animation:personal-popover-in .12s ease-out}
-.threshold-occupancy-popover-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:5px}.threshold-occupancy-popover-heading strong{font-size:12px;font-weight:500;color:#526c5b}.threshold-occupancy-popover-heading p{font-size:9px;color:#8b978b;margin:3px 0 0}.threshold-occupancy-popover-heading button{flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;border:0;border-radius:5px;background:transparent;color:#94a08e;cursor:pointer}
-.threshold-occupancy-detail-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 14px;padding:12px 0;border-bottom:1px solid #edf1eb}
-.threshold-occupancy-detail-row .threshold-occupancy-label>span{overflow-wrap:anywhere}
-.threshold-occupancy-detail-row .threshold-occupancy-values{flex-wrap:wrap;gap:4px 10px}
-.threshold-occupancy-reference{grid-column:1/-1;margin:0 0 0 24px;color:#88958b;font-size:9px;line-height:1.7}
-.threshold-occupancy-bar{display:flex;grid-column:1/-1;height:2px;margin-left:24px;overflow:hidden;border-radius:2px;background:#f0f3ef}
-.threshold-occupancy-bar i{height:100%;flex-shrink:0}.threshold-occupancy-bar .is-above{background:#80b299}.threshold-occupancy-bar .is-below{background:#d3a1a5}.threshold-occupancy-bar .is-equal{background:#b9c2ca}
-.threshold-occupancy-method{margin-top:12px;font-size:9px;color:#87948b}.threshold-occupancy-method summary{width:max-content;max-width:100%;cursor:pointer}.threshold-occupancy-method p{margin:7px 0 0;line-height:1.9;color:#7d8e80}
-.personal-productivity .threshold-occupancy-details-trigger:focus-visible,.threshold-occupancy-popover button:focus-visible,.threshold-occupancy-method summary:focus-visible{outline:1px solid #a5b9a8;outline-offset:2px;border-radius:2px}
-@media(max-width:1050px){.personal-productivity .overlay-tools.has-threshold-occupancy{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}}
-@media(max-width:600px){.personal-productivity .overlay-tools.has-threshold-occupancy{grid-template-columns:minmax(0,1fr);gap:12px}.threshold-occupancy-detail-row{grid-template-columns:minmax(0,1fr)}.threshold-occupancy-detail-row .threshold-occupancy-values{justify-content:flex-start;margin-left:24px}}
-@media(prefers-reduced-motion:reduce){.threshold-occupancy-popover{animation:none}}
-@media print{.threshold-occupancy-popover{display:none!important}}
-.personal-productivity .personal-read-cycle-coverage{margin:8px 22px 13px;padding:11px 13px;border-radius:9px;background:#f5f8f3;color:#788a70;font:10px/1.85 var(--font-ui)}
-.personal-productivity .personal-read-cycle-coverage[hidden]{display:none}
-.personal-productivity .personal-read-cycle-cadence{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:5px 22px 12px;font:10px/1.8 var(--font-ui);color:#7d8e75}
-.personal-productivity .personal-read-cycle-cadence[hidden]{display:none}
-.personal-read-cycle-cadence>span{color:#4b789e}
-.personal-read-cycle-cadence label{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:10px/1.8 var(--font-ui);color:#7d8e75}
-.personal-read-cycle-cadence input{width:12px;height:12px;accent-color:#4b789e}
-.personal-read-cycle-cadence input:focus-visible{outline:1px solid #9aafbd;outline-offset:2px}
-.personal-productivity .personal-read-cycle-cadence:focus{outline:none}
-.personal-threshold-popover button:focus-visible{outline:1px solid #99b2ce;outline-offset:2px}
-@media(max-width:750px){.personal-threshold-popover{padding:15px}.personal-productivity .personal-threshold-status{margin-left:14px;margin-right:14px}}
-@media(prefers-reduced-motion:reduce){.personal-threshold-popover{animation:none!important}}
-@media print{.personal-threshold-slot,.personal-threshold-popover{display:none!important}}
+/* Threshold lines, occupancy summary and read-cycle notes: same tokens and type scale as stats.css. */
+.personal-threshold-slot { display: inline-flex; flex: 0 0 auto; }
+.personal-productivity .personal-threshold-trigger { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 6px 10px; border: 1px solid var(--pa-line-strong, #d6ded7); border-radius: 9px; background: #fff; color: var(--pa-muted, #64716a); font: var(--font-weight-medium) 12px var(--font-ui); white-space: nowrap; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.personal-productivity .personal-threshold-trigger:hover, .personal-productivity .personal-threshold-trigger[data-state=open] { background: var(--pa-sunken, #f4f7f3); border-color: #c7d1c9; color: var(--pa-ink, #1f2e25); }
+.personal-productivity .personal-threshold-trigger.is-active { background: var(--pa-accent-soft, #e4f0e8); border-color: var(--pa-accent-line, #b8d3c1); color: var(--pa-accent-strong, #275e48); }
+.personal-productivity .personal-threshold-trigger:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #8fb39d; }
+
+.personal-threshold-popover { z-index: 140; width: min(360px, calc(100vw - 24px)); max-height: min(650px, var(--radix-popover-content-available-height), calc(100dvh - 28px)); overflow: auto; padding: 16px; background: #fff; border: 1px solid var(--pa-line, #e5eae5); border-radius: 14px; box-shadow: var(--pa-pop-shadow, 0 18px 44px #1b312420); color: var(--pa-text, #3e4c43); font: 12.5px/1.55 var(--font-ui); scrollbar-width: thin; scrollbar-color: #c8d2ca80 transparent; animation: pa-pop .14s cubic-bezier(.22, .8, .24, 1); }
+.personal-threshold-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+.personal-threshold-heading strong { font-size: 13.5px; font-weight: var(--font-weight-semibold); line-height: 1.5; color: var(--pa-ink, #1f2e25); }
+.personal-threshold-heading p { margin: 3px 0 0; font-size: 12px; line-height: 1.6; color: var(--pa-muted, #64716a); }
+.personal-threshold-heading .icon-button { flex: 0 0 26px; width: 26px; height: 26px; color: var(--pa-faint, #8b958e); }
+.threshold-label { display: block; margin: 14px 0 7px; font-size: 12px; font-weight: var(--font-weight-medium); color: var(--pa-muted, #64716a); }
+.personal-threshold-popover .select-trigger { width: 100%; height: 38px; min-height: 38px; padding: 7px 11px; border-radius: 10px; font-size: 12.5px; border-color: var(--pa-line-strong, #d6ded7); color: var(--pa-ink, #1f2e25); background: #fff; }
+.threshold-value-field { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; border: 1px solid var(--pa-line-strong, #d6ded7); border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.threshold-value-field:focus-within { border-color: #9cbca8; box-shadow: 0 0 0 3px #33765b14; }
+.threshold-value-field input { flex: 1; width: 100%; min-width: 0; padding: 10px 0; border: 0; outline: 0; box-shadow: none; background: transparent; font: var(--font-weight-semibold) 20px var(--font-ui); color: var(--pa-ink, #1f2e25); font-variant-numeric: tabular-nums; }
+.threshold-value-field input::placeholder { font-size: 14px; font-weight: var(--font-weight-regular); color: #b4bdb6; }
+.threshold-value-field > span { font-size: 12px; color: var(--pa-faint, #8b958e); white-space: nowrap; }
+.threshold-preview { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 16px; font-size: 12px; color: var(--pa-muted, #64716a); }
+.threshold-preview span { display: flex; align-items: center; gap: 6px; }
+.threshold-preview i { width: 7px; height: 7px; border-radius: 50%; }
+.threshold-preview .is-green { background: #2b8a64; }
+.threshold-preview .is-red { background: #c15c65; }
+.threshold-background { display: flex; align-items: center; gap: 9px; font-size: 12.5px; line-height: 1.6; color: var(--pa-text, #3e4c43); cursor: pointer; }
+.personal-threshold-popover input[type=checkbox] { flex: 0 0 14px; width: 14px; height: 14px; accent-color: var(--pa-accent, #33765b); }
+.threshold-lines { margin: 14px 0 10px; padding: 10px 0; border-top: 1px solid var(--pa-line-soft, #eef2ee); border-bottom: 1px solid var(--pa-line-soft, #eef2ee); color: var(--pa-text, #3e4c43); }
+.threshold-lines summary { font-size: 12.5px; font-weight: var(--font-weight-medium); line-height: 1.6; cursor: pointer; }
+.threshold-lines summary > span { float: right; font-size: 12px; font-weight: var(--font-weight-regular); color: var(--pa-faint, #8b958e); }
+.threshold-lines > div { display: grid; gap: 8px; max-height: 210px; padding-top: 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: #c8d2ca80 transparent; }
+.threshold-lines label { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; line-height: 1.5; color: var(--pa-text, #3e4c43); cursor: pointer; }
+.threshold-note, .threshold-empty { margin: 12px 0; font-size: 12px; line-height: 1.65; color: var(--pa-muted, #64716a); }
+.threshold-error { margin: 10px 0; font-size: 12px; color: var(--pa-danger, #b0505c); }
+.threshold-auto-value { margin: 14px 0 4px; padding: 13px 14px; border: 1px solid var(--pa-line, #e5eae5); border-radius: 10px; background: var(--pa-sunken, #f4f7f3); }
+.threshold-auto-value strong { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; font-size: 24px; font-weight: var(--font-weight-semibold); color: var(--pa-ink, #1f2e25); font-variant-numeric: tabular-nums; }
+.threshold-auto-value small { font-size: 12px; font-weight: var(--font-weight-regular); color: var(--pa-muted, #64716a); }
+.threshold-auto-value p { margin: 6px 0 0; font-size: 12px; line-height: 1.65; color: var(--pa-muted, #64716a); }
+.threshold-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 10px; }
+.threshold-actions button { padding: 8px 0; border: 0; border-radius: 9px; background: transparent; color: var(--pa-muted, #64716a); font: var(--font-weight-medium) 12.5px var(--font-ui); cursor: pointer; }
+.threshold-actions button:hover:not(:disabled) { color: var(--pa-ink, #1f2e25); }
+.threshold-actions button:disabled { opacity: .4; cursor: default; }
+.threshold-actions .threshold-apply { padding: 9px 16px; background: var(--pa-accent, #33765b); color: #fff; }
+.threshold-actions .threshold-apply:hover:not(:disabled) { background: var(--pa-accent-strong, #275e48); color: #fff; }
+.personal-threshold-popover button:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #8fb39d; }
+.personal-productivity .personal-threshold-status { margin: 0 var(--pa-pad, 24px) 10px; font: 12px/1.65 var(--font-ui); color: var(--pa-muted, #64716a); }
+
+/* Occupancy summary next to the comparison tools */
+.personal-productivity .overlay-tools.has-threshold-occupancy { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(150px, .7fr) minmax(280px, 1.15fr); gap: 16px; align-items: end; }
+.personal-productivity .overlay-tools.has-threshold-occupancy .field { width: 100%; min-width: 0; max-width: none; }
+.personal-productivity .overlay-tools.has-threshold-occupancy .comparison-check { min-width: 0; align-self: center; }
+.personal-productivity .personal-threshold-occupancy { min-width: 0; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--pa-sunken, #f4f7f3); font: 12px/1.55 var(--font-ui); color: var(--pa-muted, #64716a); align-self: stretch; }
+.personal-productivity .personal-threshold-occupancy[hidden] { display: none; }
+.threshold-occupancy-compact { display: grid; gap: 2px; }
+.threshold-occupancy-mini-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 2px; font-size: 11.5px; font-weight: var(--font-weight-medium); color: var(--pa-muted, #64716a); }
+.personal-productivity .threshold-occupancy-details-trigger { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; color: var(--pa-accent-strong, #275e48); font: var(--font-weight-medium) 12px/1.6 var(--font-ui); white-space: nowrap; cursor: pointer; }
+.personal-productivity .threshold-occupancy-details-trigger:hover { text-decoration: underline; text-underline-offset: 3px; }
+.threshold-occupancy-mini-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 22px; }
+.threshold-occupancy-label { display: flex; align-items: baseline; gap: 7px; min-width: 0; font-size: 12px; line-height: 1.55; color: var(--pa-text, #3e4c43); }
+.threshold-occupancy-label svg { flex: 0 0 18px; width: 18px; height: 6px; align-self: center; }
+.threshold-occupancy-mini-row .threshold-occupancy-label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.threshold-occupancy-values { display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; font-size: 12px; font-weight: var(--font-weight-semibold); font-variant-numeric: tabular-nums; }
+.threshold-occupancy-values > span { white-space: nowrap; }
+.threshold-occupancy-values .is-above { color: #2b805e; }
+.threshold-occupancy-values .is-below { color: #b35961; }
+.threshold-occupancy-values .is-equal { font-size: 11.5px; font-weight: var(--font-weight-medium); color: var(--pa-faint, #8b958e); }
+.threshold-occupancy-empty { max-width: 220px; font-size: 12px; line-height: 1.55; color: var(--pa-muted, #64716a); }
+.threshold-occupancy-popover { z-index: 140; width: min(520px, calc(100vw - 24px)); max-height: min(620px, var(--radix-popover-content-available-height), calc(100dvh - 28px)); overflow: auto; padding: 16px 18px; background: #fff; border: 1px solid var(--pa-line, #e5eae5); border-radius: 14px; box-shadow: var(--pa-pop-shadow, 0 18px 44px #1b312420); color: var(--pa-text, #3e4c43); font: 12.5px/1.55 var(--font-ui); scrollbar-width: thin; scrollbar-color: #c8d2ca80 transparent; animation: pa-pop .14s cubic-bezier(.22, .8, .24, 1); }
+.threshold-occupancy-popover-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
+.threshold-occupancy-popover-heading strong { font-size: 13.5px; font-weight: var(--font-weight-semibold); color: var(--pa-ink, #1f2e25); }
+.threshold-occupancy-popover-heading p { margin: 3px 0 0; font-size: 12px; color: var(--pa-muted, #64716a); }
+.threshold-occupancy-popover-heading button { flex: 0 0 26px; display: grid; place-items: center; width: 26px; height: 26px; border: 0; border-radius: 7px; background: transparent; color: var(--pa-faint, #8b958e); cursor: pointer; }
+.threshold-occupancy-popover-heading button:hover { background: var(--pa-sunken, #f4f7f3); color: var(--pa-ink, #1f2e25); }
+.threshold-occupancy-detail-list { display: grid; }
+.threshold-occupancy-detail-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 14px; padding: 12px 0; border-bottom: 1px solid var(--pa-line-soft, #eef2ee); }
+.threshold-occupancy-detail-row .threshold-occupancy-label > span { overflow-wrap: anywhere; }
+.threshold-occupancy-detail-row .threshold-occupancy-values { flex-wrap: wrap; gap: 4px 10px; }
+.threshold-occupancy-reference { grid-column: 1 / -1; margin: 0 0 0 25px; font-size: 12px; line-height: 1.6; color: var(--pa-muted, #64716a); }
+.threshold-occupancy-bar { grid-column: 1 / -1; display: flex; height: 4px; margin-left: 25px; overflow: hidden; border-radius: 4px; background: var(--pa-line-soft, #eef2ee); }
+.threshold-occupancy-bar i { flex-shrink: 0; height: 100%; }
+.threshold-occupancy-bar .is-above { background: #80b299; }
+.threshold-occupancy-bar .is-below { background: #d3a1a5; }
+.threshold-occupancy-bar .is-equal { background: #b9c2ca; }
+.threshold-occupancy-method { margin-top: 12px; font-size: 12px; color: var(--pa-muted, #64716a); }
+.threshold-occupancy-method summary { width: max-content; max-width: 100%; cursor: pointer; font-weight: var(--font-weight-medium); }
+.threshold-occupancy-method p { margin: 6px 0 0; line-height: 1.7; }
+.personal-productivity .threshold-occupancy-details-trigger:focus-visible, .threshold-occupancy-popover button:focus-visible, .threshold-occupancy-method summary:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #8fb39d; border-radius: 5px; }
+
+/* Read-cycle hints inside the comparison */
+.personal-productivity .personal-read-cycle-coverage { margin: 10px var(--pa-pad, 24px) 12px; padding: 11px 14px; border-radius: 10px; background: var(--pa-sunken, #f4f7f3); color: var(--pa-muted, #64716a); font: 12.5px/1.65 var(--font-ui); }
+.personal-productivity .personal-read-cycle-coverage[hidden] { display: none; }
+.personal-productivity .personal-read-cycle-cadence { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin: 6px var(--pa-pad, 24px) 12px; font: 12.5px/1.6 var(--font-ui); color: var(--pa-muted, #64716a); }
+.personal-productivity .personal-read-cycle-cadence[hidden] { display: none; }
+.personal-read-cycle-cadence > span { color: var(--meeting-project, #4a76a8); }
+.personal-read-cycle-cadence label { display: inline-flex; align-items: center; gap: 9px; font: 12.5px/1.6 var(--font-ui); color: var(--pa-text, #3e4c43); cursor: pointer; }
+.personal-productivity .personal-read-cycle-cadence:focus { outline: none; }
+
+@media (max-width: 1050px) {
+  .personal-productivity .overlay-tools.has-threshold-occupancy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+}
+@media (max-width: 750px) {
+  .personal-threshold-popover { padding: 15px; }
+}
+@media (max-width: 600px) {
+  .personal-productivity .overlay-tools.has-threshold-occupancy { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .threshold-occupancy-detail-row { grid-template-columns: minmax(0, 1fr); }
+  .threshold-occupancy-detail-row .threshold-occupancy-values { justify-content: flex-start; margin-left: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .personal-threshold-popover, .threshold-occupancy-popover { animation: none !important; }
+}
+@media print {
+  .personal-threshold-slot, .personal-threshold-popover, .threshold-occupancy-popover { display: none !important; }
+}
