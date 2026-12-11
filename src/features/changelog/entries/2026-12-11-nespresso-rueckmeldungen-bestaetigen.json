@@ -1,0 +1,83 @@
+{
+  "publishedAt": "2026-12-11T11:40:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Nespresso",
+  "title": "Nespresso: Zusagen der Promotoren direkt im Einsatzplan bestätigen",
+  "summary": "Unter „Einsätze verteilen“ siehst du jetzt alle Zusagen und Absagen auf deine Anfragen. Mit „Alle bestätigen“ teilst du einer Person alle ihre Einsätze auf einmal zu, und ein Einsatz kann nie zwei Lead-Promotoren bekommen.",
+  "cardId": "fd8aab6a-9f15-4ce5-91ac-95ec26d00ffa",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "„Rückmeldungen“ im Admin-Einsatzplan zeigt alle Zusagen pro Person. „Alle bestätigen“ teilt alle Zusagen einer Person auf einmal zu, ✓ und ✗ einzelne Einsätze.",
+        "Haben mehrere Personen für denselben Einsatz zugesagt, steht dort „2 Zusagen“. Bestätigst du eine Person, verschwinden die anderen Zusagen für diesen Einsatz sofort aus allen Karten.",
+        "Jeder Einsatz hat höchstens einen Lead-Promotor, auch wenn zwei Admins gleichzeitig bestätigen oder jemand im Einsatz einen anderen Promotor wählt. Wer zu spät ist, sieht „Schon besetzt“.",
+        "Im Reiter „Absagen“ stehen die Absagen mit Begründung. „Ersatz finden“ öffnet Perfect Match für den Einsatz, „Gesehen“ räumt die Absage weg."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Bestätigte Einsätze stehen sofort im Einsatzplan. Wählst du im Einsatz einen anderen Promotor, ersetzt er den bisherigen Lead, statt einen zweiten dazuzusetzen."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-11-nespresso-rueckmeldungen-bestaetigen/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Liste „Rückmeldungen“ mit Testdaten: Karten von Ben Huber mit vier Zusagen, Hanna Koch mit einer bereits besetzten Zusage und Cara Wolf mit einer Zusage für Freitag 18.12.",
+      "title": "Öffne „Rückmeldungen“ unter „Einsätze verteilen“",
+      "text": "Im Admin-Einsatzplan steht unter „Einsätze verteilen“ die Liste „Rückmeldungen“. Jede Karte ist eine Person mit ihren Zusagen auf deine Anfragen.\n\n„2 Zusagen“ heißt: Für diesen Einsatz hat noch jemand zugesagt. „Schon besetzt“ heißt: Der Einsatz hat bereits einen Lead-Promotor.",
+      "annotations": [
+        {
+          "label": "Alle bestätigen",
+          "text": "Teilt Ben alle vier Zusagen auf einmal zu."
+        },
+        {
+          "label": "2 Zusagen",
+          "text": "Für Fr 18.12. hat auch Cara zugesagt."
+        },
+        {
+          "label": "Einzeln",
+          "text": "✓ bestätigt nur diesen einen Einsatz, ✗ lehnt ihn ab."
+        }
+      ],
+      "focus": {
+        "x": 0.0757,
+        "y": 0.4844,
+        "w": 0.4389,
+        "h": 0.4389
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-nespresso-rueckmeldungen-bestaetigen/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Liste „Rückmeldungen“ nach der Bestätigung: Caras Karte ist weg, Ben Huber hat nur noch drei Zusagen, der Reiter zeigt vier offene Zusagen",
+      "title": "Bestätige eine Zusage",
+      "text": "Klick bei Cara auf ✓: Sie bekommt den Einsatz am Fr 18.12. Bens Zusage für denselben Einsatz verschwindet sofort aus seiner Karte, sein „Alle bestätigen“ gilt nur noch für die drei freien Einsätze.\n\nZwei Lead-Promotoren für einen Einsatz sind nicht mehr möglich, auch wenn zwei Admins gleichzeitig klicken.",
+      "annotations": [
+        {
+          "label": "Ben",
+          "text": "Seine Zusage für Fr 18.12. ist weg, weil Cara den Einsatz hat."
+        },
+        {
+          "label": "Schon besetzt",
+          "text": "Dieser Einsatz hat schon einen Lead; hier bleibt nur ✗."
+        },
+        {
+          "label": "Offene Zusagen",
+          "text": "Zählt nur, was noch zu entscheiden ist."
+        }
+      ],
+      "focus": {
+        "x": 0.075,
+        "y": 0.6089,
+        "w": 0.8854,
+        "h": 0.3328
+      }
+    }
+  ]
+}

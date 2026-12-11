@@ -1,0 +1,66 @@
+{
+  "publishedAt": "2026-12-11T11:41:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: „Zurück“ im Begründungsfenster der Einsatz-Anfragen",
+  "summary": "Wer in der Promotor-App Einsätze abwählt und auf „Auswählen“ tippt, kommt jetzt mit „Zurück“ wieder zur Auswahl. Dabei wird nichts gesendet, und Auswahl und Begründungen bleiben stehen.",
+  "cardId": "e8082f80-ac08-48a5-af92-3b3746622e17",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Das Fenster „Begründung erforderlich“ hatte keinen Ausweg: Wer sich bei der Auswahl vertippt hatte, musste für jeden abgewählten Markt eine Begründung schreiben und absenden."
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Absenden geht weiterhin nur mit einer Begründung für jeden Markt, den der Promotor nicht nimmt. Am Computer schließt auch die Escape-Taste das Fenster."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-11-nespresso-anfragen-zurueck/step-1.jpg",
+      "width": 430,
+      "height": 900,
+      "alt": "Promotor-App mit Testdaten: zwei Einsatz-Anfragen, Graz ausgewählt, darunter die Knöpfe „Alle annehmen“ und „Auswählen“",
+      "title": "Wähl deine Einsätze und tipp auf „Auswählen“",
+      "text": "In der Promotor-App tippt der Promotor die Einsätze an, die er nehmen will, und dann auf „Auswählen“. Für jeden Markt, den er nicht nimmt, öffnet sich ein Fenster für die Begründung.",
+      "annotations": [
+        {
+          "label": "Auswahl",
+          "text": "Graz ist ausgewählt, Wien Columbus nicht."
+        },
+        {
+          "label": "Auswählen",
+          "text": "Öffnet das Fenster für die Begründung."
+        }
+      ],
+      "focus": {
+        "x": 0.1026,
+        "y": 0.2253,
+        "w": 0.7949,
+        "h": 0.3025
+      }
+    },
+    {
+      "image": "/changelog/2026-12-11-nespresso-anfragen-zurueck/step-2.jpg",
+      "width": 430,
+      "height": 900,
+      "alt": "Fenster „Begründung erforderlich“ für MediaMarkt Wien Columbus mit den Knöpfen „Zurück“ und „Absenden“",
+      "title": "Mit „Zurück“ zur Auswahl",
+      "text": "Hat er sich vertippt, bringt ihn „Zurück“ wieder zur Auswahl. Es wird nichts gesendet; ausgewählte Einsätze und schon geschriebene Begründungen bleiben stehen.",
+      "annotations": [
+        {
+          "label": "Zurück",
+          "text": "Schließt das Fenster, ohne etwas zu senden."
+        }
+      ],
+      "focus": {
+        "x": 0.0756,
+        "y": 0.7117,
+        "w": 0.2817,
+        "h": 0.0556
+      }
+    }
+  ]
+}

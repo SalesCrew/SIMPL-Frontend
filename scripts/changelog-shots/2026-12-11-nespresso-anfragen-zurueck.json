@@ -1,0 +1,77 @@
+{
+  "id": "2026-12-11-nespresso-anfragen-zurueck",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34272",
+  "startPath": "http://127.0.0.1:34271/_fixture/login?as=emil&to=/promotors/einsatz",
+  "expect": "Deine Einsätze",
+  "viewport": {
+    "width": 430,
+    "height": 900
+  },
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-4",
+    "a[href^=\"tel:\"]"
+  ],
+  "shots": [
+    {
+      "title": "Wähl deine Einsätze und tipp auf „Auswählen“",
+      "text": "In der Promotor-App tippt der Promotor die Einsätze an, die er nehmen will, und dann auf „Auswählen“. Für jeden Markt, den er nicht nimmt, öffnet sich ein Fenster für die Begründung.",
+      "alt": "Promotor-App mit Testdaten: zwei Einsatz-Anfragen, Graz ausgewählt, darunter die Knöpfe „Alle annehmen“ und „Auswählen“",
+      "path": "/promotors/einsatz",
+      "actions": [
+        {
+          "waitFor": "button:has-text(\"Auswählen\")"
+        },
+        {
+          "scrollIntoView": "button:has-text(\"Auswählen\")"
+        },
+        {
+          "click": "text=MediaMarkt Graz Ost"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "div.cursor-pointer:has-text(\"MediaMarkt Graz Ost\")",
+          "pad": 5,
+          "label": "Auswahl",
+          "text": "Graz ist ausgewählt, Wien Columbus nicht."
+        },
+        {
+          "selector": "button:has-text(\"Auswählen\")",
+          "pad": 5,
+          "label": "Auswählen",
+          "text": "Öffnet das Fenster für die Begründung."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Mit „Zurück“ zur Auswahl",
+      "text": "Hat er sich vertippt, bringt ihn „Zurück“ wieder zur Auswahl. Es wird nichts gesendet; ausgewählte Einsätze und schon geschriebene Begründungen bleiben stehen.",
+      "alt": "Fenster „Begründung erforderlich“ für MediaMarkt Wien Columbus mit den Knöpfen „Zurück“ und „Absenden“",
+      "actions": [
+        {
+          "click": "button:has-text(\"Auswählen\")"
+        },
+        {
+          "waitFor": "[role=dialog] button:has-text(\"Zurück\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[role=dialog] button:has-text(\"Zurück\")",
+          "pad": 5,
+          "label": "Zurück",
+          "text": "Schließt das Fenster, ohne etwas zu senden."
+        }
+      ]
+    }
+  ]
+}

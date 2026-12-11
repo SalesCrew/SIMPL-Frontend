@@ -1,0 +1,93 @@
+{
+  "id": "2026-12-11-nespresso-rueckmeldungen-bestaetigen",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34272",
+  "startPath": "http://127.0.0.1:34271/_fixture/login?as=admin&to=/admin/einsatzplan",
+  "expect": "Einsätze verteilen",
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-8",
+    "div.fixed.top-0.left-0 img"
+  ],
+  "shots": [
+    {
+      "title": "Öffne „Rückmeldungen“ unter „Einsätze verteilen“",
+      "text": "Im Admin-Einsatzplan steht unter „Einsätze verteilen“ die Liste „Rückmeldungen“. Jede Karte ist eine Person mit ihren Zusagen auf deine Anfragen.\n\n„2 Zusagen“ heißt: Für diesen Einsatz hat noch jemand zugesagt. „Schon besetzt“ heißt: Der Einsatz hat bereits einen Lead-Promotor.",
+      "alt": "Liste „Rückmeldungen“ mit Testdaten: Karten von Ben Huber mit vier Zusagen, Hanna Koch mit einer bereits besetzten Zusage und Cara Wolf mit einer Zusage für Freitag 18.12.",
+      "path": "/admin/einsatzplan",
+      "actions": [
+        {
+          "waitFor": "[data-testid=invitation-inbox] button:has-text(\"Alle bestätigen\")"
+        },
+        {
+          "press": "End"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[data-testid=invitation-inbox] button:has-text(\"Alle bestätigen\")",
+          "label": "Alle bestätigen",
+          "text": "Teilt Ben alle vier Zusagen auf einmal zu."
+        },
+        {
+          "selector": "[data-testid=invitation-inbox] li:has(button[aria-label=\"Ben Huber für Fr 18.12. bestätigen\"])",
+          "pad": 4,
+          "label": "2 Zusagen",
+          "text": "Für Fr 18.12. hat auch Cara zugesagt."
+        },
+        {
+          "selector": "button[aria-label=\"Cara Wolf für Fr 18.12. bestätigen\"]",
+          "pad": 3,
+          "label": "Einzeln",
+          "text": "✓ bestätigt nur diesen einen Einsatz, ✗ lehnt ihn ab."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Bestätige eine Zusage",
+      "text": "Klick bei Cara auf ✓: Sie bekommt den Einsatz am Fr 18.12. Bens Zusage für denselben Einsatz verschwindet sofort aus seiner Karte, sein „Alle bestätigen“ gilt nur noch für die drei freien Einsätze.\n\nZwei Lead-Promotoren für einen Einsatz sind nicht mehr möglich, auch wenn zwei Admins gleichzeitig klicken.",
+      "alt": "Liste „Rückmeldungen“ nach der Bestätigung: Caras Karte ist weg, Ben Huber hat nur noch drei Zusagen, der Reiter zeigt vier offene Zusagen",
+      "actions": [
+        {
+          "click": "button[aria-label=\"Cara Wolf für Fr 18.12. bestätigen\"]"
+        },
+        {
+          "waitFor": "[data-testid=invitation-inbox] p:has-text(\"3 Zusagen\")"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "press": "End"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[data-testid=invitation-inbox] div.rounded-xl:has(button[aria-label^=\"Ben Huber für\"])",
+          "pad": 4,
+          "label": "Ben",
+          "text": "Seine Zusage für Fr 18.12. ist weg, weil Cara den Einsatz hat."
+        },
+        {
+          "selector": "[data-testid=invitation-inbox] li:has(button[aria-label=\"Hanna Koch für Sa 19.12. ablehnen\"])",
+          "pad": 4,
+          "label": "Schon besetzt",
+          "text": "Dieser Einsatz hat schon einen Lead; hier bleibt nur ✗."
+        },
+        {
+          "selector": "[data-testid=invitation-inbox] button:has-text(\"Zusagen (\")",
+          "pad": 4,
+          "label": "Offene Zusagen",
+          "text": "Zählt nur, was noch zu entscheiden ist."
+        }
+      ]
+    }
+  ]
+}
