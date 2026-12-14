@@ -1,0 +1,102 @@
+{
+  "publishedAt": "2026-12-14T13:17:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: Gelöschte Promotoren kannst du wieder annehmen",
+  "summary": "Bewirbt sich jemand noch einmal, der früher gelöscht wurde, klappt „Annehmen“ jetzt ohne Fehler. Das frühere Konto wird wieder aktiv, mit neuem Passwort und allen bisherigen Einsätzen.",
+  "cardId": "c30f1b6d-831f-4f7a-9ddb-067cbe711962",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Wird ein Promotor gelöscht, bleiben Konto und E-Mail im Hintergrund erhalten. Bei einer neuen Bewerbung wollte „Erstellen“ trotzdem ein zweites Konto anlegen. Es kam die englische Meldung, dass die E-Mail schon registriert ist, obwohl die Person nirgends in der Liste stand."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Gehört die E-Mail zu einem gelöschten Promotor, wird das frühere Konto wieder aktiviert. Einsätze, Dokumente und Bankdaten von früher sind noch da, die Angaben aus der neuen Bewerbung werden übernommen.",
+        "Gehört die E-Mail zu einem aktiven Promotor, steht jetzt der Name dabei: „Es gibt schon einen aktiven Promotor mit dieser E-Mail“. Am bestehenden Konto ändert sich nichts, und die Bewerbung bleibt offen.",
+        "Auch bei einer falsch geschriebenen E-Mail oder einem zu kurzen Passwort siehst du eine klare Meldung auf Deutsch."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Ist dir der Fehler schon begegnet: Seite neu laden und die Bewerbung noch einmal annehmen, mit derselben E-Mail. Kopiere die Login-Daten gleich, nach dem Schließen zeigt die App das Passwort nicht mehr an."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-14-nespresso-promotor-wieder-annehmen/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Seite „Stammdatenblatt“ mit zwei Testbewerbungen; markiert sind der Reiter „Bewerber“ und „Annehmen“ bei Zoe Testfrau",
+      "title": "Öffne „Bewerber“ und klick auf „Annehmen“",
+      "text": "Unter „Promotoren“ zeigt „Bewerber“ alle offenen Bewerbungen. Du musst nicht wissen, ob jemand schon einmal im Team war. Die App erkennt es an der E-Mail.",
+      "annotations": [
+        {
+          "label": "Bewerber",
+          "text": "Hier stehen alle offenen Bewerbungen."
+        },
+        {
+          "label": "Annehmen",
+          "text": "Öffnet das Fenster „Promotor anlegen“ für Zoe."
+        }
+      ],
+      "focus": {
+        "x": 0.3847,
+        "y": 0.0318,
+        "w": 0.5951,
+        "h": 0.8449
+      }
+    },
+    {
+      "image": "/changelog/2026-12-14-nespresso-promotor-wieder-annehmen/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Fenster „Promotor anlegen“ mit Testdaten von Zoe Testfrau; markiert sind das Feld „E-Mail“ und „Erstellen“",
+      "title": "Prüf die Angaben und klick auf „Erstellen“",
+      "text": "Name und E-Mail kommen aus der Bewerbung, ein Passwort ist schon vorgeschlagen. Lass die E-Mail so, wie sie ist. Mit einer anderen Adresse würde ein zweites Konto entstehen.",
+      "annotations": [
+        {
+          "label": "E-Mail",
+          "text": "Daran erkennt die App das frühere Konto."
+        },
+        {
+          "label": "Erstellen",
+          "text": "Legt ein neues Konto an oder aktiviert das frühere wieder."
+        }
+      ],
+      "focus": {
+        "x": 0.3326,
+        "y": 0.4344,
+        "w": 0.3347,
+        "h": 0.2533
+      }
+    },
+    {
+      "image": "/changelog/2026-12-14-nespresso-promotor-wieder-annehmen/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Fenster „E-Mail Template“ mit dem grünen Hinweis, dass Zoe Testfrau schon einmal im Team war, und dem E-Mail-Text mit Login-Daten aus Testdaten",
+      "title": "Kopiere die Login-Daten",
+      "text": "Der grüne Hinweis erscheint nur, wenn die Person schon einmal im Team war. Darunter steht der fertige E-Mail-Text. Klick darauf, um ihn zu kopieren, und schick ihn der Person. Die App verschickt ihn nicht selbst.",
+      "annotations": [
+        {
+          "label": "Schon im Team",
+          "text": "Das frühere Konto ist wieder aktiv, alles von damals ist noch da."
+        },
+        {
+          "label": "E-Mail-Text",
+          "text": "Ein Klick kopiert den Text mit den Login-Daten."
+        }
+      ],
+      "focus": {
+        "x": 0.3597,
+        "y": 0.2563,
+        "w": 0.2806,
+        "h": 0.5097
+      }
+    }
+  ]
+}

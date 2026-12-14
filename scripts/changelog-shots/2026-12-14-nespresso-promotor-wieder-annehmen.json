@@ -1,0 +1,119 @@
+{
+  "id": "2026-12-14-nespresso-promotor-wieder-annehmen",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34272",
+  "startPath": "http://127.0.0.1:34271/_fixture/login?as=admin&to=/admin/team",
+  "expect": "Team Management",
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-8",
+    "div.fixed.top-0.left-0 img"
+  ],
+  "shots": [
+    {
+      "title": "Öffne „Bewerber“ und klick auf „Annehmen“",
+      "text": "Unter „Promotoren“ zeigt „Bewerber“ alle offenen Bewerbungen. Du musst nicht wissen, ob jemand schon einmal im Team war. Die App erkennt es an der E-Mail.",
+      "alt": "Seite „Stammdatenblatt“ mit zwei Testbewerbungen; markiert sind der Reiter „Bewerber“ und „Annehmen“ bei Zoe Testfrau",
+      "path": "/admin/team",
+      "actions": [
+        {
+          "waitFor": "button:has-text(\"Bewerber\")"
+        },
+        {
+          "wait": 1500
+        },
+        {
+          "click": "button:has-text(\"Bewerber\")"
+        },
+        {
+          "waitFor": "text=Zoe Testfrau"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button:has-text(\"Bewerber\")",
+          "pad": 2,
+          "label": "Bewerber",
+          "text": "Hier stehen alle offenen Bewerbungen."
+        },
+        {
+          "selector": "div.grid > div:has-text(\"Zoe Testfrau\") >> button:has-text(\"Annehmen\")",
+          "pad": 2,
+          "label": "Annehmen",
+          "text": "Öffnet das Fenster „Promotor anlegen“ für Zoe."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Prüf die Angaben und klick auf „Erstellen“",
+      "text": "Name und E-Mail kommen aus der Bewerbung, ein Passwort ist schon vorgeschlagen. Lass die E-Mail so, wie sie ist. Mit einer anderen Adresse würde ein zweites Konto entstehen.",
+      "alt": "Fenster „Promotor anlegen“ mit Testdaten von Zoe Testfrau; markiert sind das Feld „E-Mail“ und „Erstellen“",
+      "actions": [
+        {
+          "click": "div.grid > div:has-text(\"Zoe Testfrau\") >> button:has-text(\"Annehmen\")"
+        },
+        {
+          "waitFor": "[role=dialog] >> text=Promotor anlegen"
+        },
+        {
+          "fill": [
+            "[role=dialog] input >> nth=2",
+            "Beispiel-Passwort"
+          ]
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[role=dialog] div:has(> label:text-is(\"E-Mail\"))",
+          "pad": 10,
+          "label": "E-Mail",
+          "text": "Daran erkennt die App das frühere Konto."
+        },
+        {
+          "selector": "[role=dialog] button:has-text(\"Erstellen\")",
+          "pad": 2,
+          "label": "Erstellen",
+          "text": "Legt ein neues Konto an oder aktiviert das frühere wieder."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Kopiere die Login-Daten",
+      "text": "Der grüne Hinweis erscheint nur, wenn die Person schon einmal im Team war. Darunter steht der fertige E-Mail-Text. Klick darauf, um ihn zu kopieren, und schick ihn der Person. Die App verschickt ihn nicht selbst.",
+      "alt": "Fenster „E-Mail Template“ mit dem grünen Hinweis, dass Zoe Testfrau schon einmal im Team war, und dem E-Mail-Text mit Login-Daten aus Testdaten",
+      "actions": [
+        {
+          "click": "[role=dialog] button:has-text(\"Erstellen\")"
+        },
+        {
+          "waitFor": "[role=dialog] >> text=war schon einmal im Team"
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[role=dialog] p.bg-green-50",
+          "pad": 3,
+          "label": "Schon im Team",
+          "text": "Das frühere Konto ist wieder aktiv, alles von damals ist noch da."
+        },
+        {
+          "selector": "[role=dialog] div.bg-gray-50",
+          "pad": 3,
+          "label": "E-Mail-Text",
+          "text": "Ein Klick kopiert den Text mit den Login-Daten."
+        }
+      ]
+    }
+  ]
+}
