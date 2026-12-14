@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-14T12:34:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Spot Agent",
+  "title": "Spot Agent: Korrekturen langer Texte kommen an, sonst mit Grund",
+  "summary": "Bei langen Antworten stand manchmal nur „Für diese Antwort liegt keine geprüfte Korrektur vor“. Jetzt kommen solche Korrekturen an, und wenn doch eine zurückgehalten wird, steht der Grund dabei.",
+  "cardId": "3ef1ad25-1cd6-4022-954b-16878bfe26f2",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei den ÖBB-Nightjet-Bögen blieb der lange Erlebnisbericht (Frage 1.7) mehrmals ohne Korrektur. Die KI hatte den Text richtig verbessert, zum Beispiel „4x“ zu „viermal“. Die technische Kontrolle hielt das aber für eine geänderte Angabe und hielt die Korrektur zurück, ohne zu sagen, warum. Am Fragebogen lag es nicht: Je länger ein Text ist, desto mehr solche Stellen enthält er."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Dieselbe Angabe in anderen Worten gilt nicht mehr als Änderung, etwa „4x“ und „viermal“ oder „9:30“ und „9.30“. Fällt eine Zahl oder Verneinung wirklich weg, hält die Kontrolle die Korrektur weiterhin zurück.",
+        "Wird eine Korrektur zurückgehalten, nennt die Rückfrage in der Regel die betroffenen Wörter, zum Beispiel: „… wurde zurückgehalten, weil dabei „4“ weggefallen wäre.“",
+        "Scheitert die Korrektur einer Antwort, bleiben die Korrekturen der anderen Antworten erhalten."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Nichts zu installieren: Die Erweiterung bleibt bei Version 0.4.13, die Änderung gilt für alle neuen KI-Prüfungen. Steht der alte Hinweis noch in einem Bogen, lass ihn einfach neu prüfen."
+    }
+  ]
+}
