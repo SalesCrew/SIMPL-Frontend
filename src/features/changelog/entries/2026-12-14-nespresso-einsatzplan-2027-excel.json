@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-14T15:15:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Nespresso",
+  "title": "Nespresso: Einsatzplan Februar bis Dezember 2027 als Excel",
+  "summary": "Aus der Jahresplanung des Kunden gibt es jetzt eine fertige Excel-Liste mit allen 5.347 Media-Markt-Einsätzen von Februar bis Dezember 2027. Sie ist aufgebaut wie der gewohnte Jänner-Plan.",
+  "cardId": "f3c9eba0-81b1-43f9-8fdd-eb7eab10403e",
+  "sections": [
+    {
+      "title": "Was neu ist",
+      "items": [
+        "Jeder Einsatz hat eine eigene Zeile mit Wochentag, Datum, Uhrzeit, Stunden, Markt, PLZ und Ort. Die Liste ist nach Datum sortiert und umfasst alle 56 Märkte.",
+        "Die Zahl der Einsätze pro Markt und Tag stimmt 1:1 mit der Jahresplanung des Kunden überein. Das ist dreifach geprüft.",
+        "Die Uhrzeiten sind die gewohnten Zeiten des jeweiligen Markts. Ausnahmen: Am 8. Dezember geht es von 10:00 bis 18:00, am 24. Dezember bis 13:00 und am 31. Dezember bis 16:00 oder 17:00.",
+        "23 Einsätze fallen in der Jahresplanung auf Feiertage: 5 auf Fronleichnam (27. Mai) und 18 auf Allerheiligen (1. November). Sie sind in der Spalte „Anmerkung“ markiert."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Die Liste wurde per E-Mail verschickt und liegt nicht auf der Karte. Die Spalte „Coffee Advisor“ ist noch leer. In der Nespresso-App ist vorerst nur der Jänner 2027 angelegt, Februar bis Dezember sind dort noch nicht eingespielt."
+    }
+  ]
+}
