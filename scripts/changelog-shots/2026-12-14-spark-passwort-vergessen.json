@@ -1,0 +1,128 @@
+{
+  "id": "2026-12-14-spark-passwort-vergessen",
+  "app": "Coke Spark",
+  "baseUrl": "http://127.0.0.1:3037",
+  "expect": "Welcome back",
+  "shots": [
+    {
+      "title": "Klick auf „Passwort vergessen?“",
+      "text": "Den Link findest du auf der Anmeldeseite von Coke Spark direkt beim Passwortfeld.",
+      "alt": "Anmeldeseite von Coke Spark mit markiertem Link „Passwort vergessen?“ beim Passwortfeld",
+      "path": "/",
+      "actions": [
+        {
+          "waitFor": "text=Passwort vergessen?"
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "text=Passwort vergessen?",
+          "pad": 5,
+          "label": "Passwort vergessen?",
+          "text": "Öffnet die Seite, auf der du den Link anforderst.",
+          "rect": {
+            "x": 1094,
+            "y": 446,
+            "w": 10,
+            "h": 10
+          }
+        }
+      ]
+    },
+    {
+      "title": "Fordere den Link an",
+      "text": "Gib die E-Mail-Adresse ein, mit der du dich bei Coke Spark anmeldest, und klick auf „Link senden“.",
+      "alt": "Seite „Passwort vergessen“ mit ausgefüllter E-Mail-Adresse und dem Knopf „Link senden“",
+      "path": "/auth/passwort-vergessen",
+      "actions": [
+        {
+          "fill": [
+            "input[type=email]",
+            "gm@example.test"
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "label": "Deine Adresse",
+          "text": "Dieselbe, mit der du dich sonst anmeldest.",
+          "selectors": [
+            "input[type=email] >> xpath=.."
+          ],
+          "rect": {
+            "x": 840,
+            "y": 434,
+            "w": 10,
+            "h": 10
+          },
+          "pad": 5
+        },
+        {
+          "selector": "role=button[name=/Link senden/]",
+          "label": "Link senden",
+          "text": "Schickt dir die E-Mail. Nach einer Minute kannst du sie noch einmal anfordern.",
+          "pad": 5
+        }
+      ]
+    },
+    {
+      "title": "Öffne die E-Mail",
+      "text": "Die E-Mail heißt „Neues Passwort für Coke Spark“. Klick darin auf „Neues Passwort festlegen“.",
+      "alt": "Rote E-Mail von Coke Spark mit der Überschrift „Passwort vergessen?“ und dem Knopf „Neues Passwort festlegen“",
+      "path": "http://127.0.0.1:3038/mail.html",
+      "annotations": [
+        {
+          "selector": "role=link[name=\"Neues Passwort festlegen\"]",
+          "label": "Neues Passwort festlegen",
+          "text": "Öffnet Coke Spark. Das geht auch auf einem anderen Gerät."
+        }
+      ]
+    },
+    {
+      "title": "Leg dein neues Passwort fest",
+      "text": "Gib das neue Passwort zweimal ein, klick auf „Passwort speichern“ und melde dich danach wie gewohnt an.",
+      "alt": "Seite „Neues Passwort“ mit zwei ausgefüllten Passwortfeldern und dem Knopf „Passwort speichern“",
+      "path": "/auth/reset-password?token_hash=beispiel&type=recovery",
+      "actions": [
+        {
+          "waitFor": "role=button[name=\"Passwort speichern\"]"
+        },
+        {
+          "fill": [
+            "input[type=password] >> nth=0",
+            "Beispiel-Passwort"
+          ]
+        },
+        {
+          "fill": [
+            "input[type=password] >> nth=1",
+            "Beispiel-Passwort"
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "input[type=password] >> nth=0 >> xpath=..",
+            "input[type=password] >> nth=1 >> xpath=.."
+          ],
+          "label": "Zweimal eingeben",
+          "text": "Mindestens 8 Zeichen, beide Male gleich.",
+          "rect": {
+            "x": 840,
+            "y": 385,
+            "w": 10,
+            "h": 10
+          },
+          "pad": 5
+        },
+        {
+          "selector": "role=button[name=\"Passwort speichern\"]",
+          "label": "Passwort speichern",
+          "text": "Erst hier wird der Link eingelöst.",
+          "pad": 5
+        }
+      ]
+    }
+  ]
+}

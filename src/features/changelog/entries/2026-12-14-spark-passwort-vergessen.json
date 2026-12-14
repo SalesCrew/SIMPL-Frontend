@@ -1,0 +1,119 @@
+{
+  "publishedAt": "2026-12-14T12:12:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: „Passwort vergessen“ funktioniert wieder",
+  "summary": "Wer sein Passwort für Coke Spark nicht mehr weiß, holt sich auf der Anmeldeseite selbst einen Link per E-Mail und legt ein neues fest. Der Ablauf ist für alle Rollen gleich.",
+  "cardId": "51a41b10-8a63-5370-ac59-b07ec4b640fb",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Die Seiten „Passwort vergessen“ und „Neues Passwort“ stürzten beim Öffnen ab. Niemand konnte dort einen Link anfordern."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Beide Seiten öffnen sich wieder, für GM, SM, Admin, SM-Admin und Kunden.",
+        "Die E-Mail kommt jetzt im Coke-Spark-Design. Der Link gilt 1 Stunde und funktioniert genau einmal.",
+        "Der Link wird erst beim Speichern eingelöst. Prüft ein E-Mail-Programm ihn vorher automatisch, bleibt er gültig.",
+        "Alle Hinweise sind auf Deutsch. Ist ein Link abgelaufen, forderst du direkt einen neuen an."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Kommt nach ein paar Minuten keine E-Mail, schau im Spam-Ordner nach und prüf die Adresse. Nach dem Speichern wirst du überall abgemeldet und meldest dich mit dem neuen Passwort an."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-14-spark-passwort-vergessen/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Anmeldeseite von Coke Spark mit markiertem Link „Passwort vergessen?“ beim Passwortfeld",
+      "title": "Klick auf „Passwort vergessen?“",
+      "text": "Den Link findest du auf der Anmeldeseite von Coke Spark direkt beim Passwortfeld.",
+      "annotations": [
+        {
+          "label": "Passwort vergessen?",
+          "text": "Öffnet die Seite, auf der du den Link anforderst."
+        }
+      ],
+      "focus": {
+        "x": 0.7563,
+        "y": 0.4873,
+        "w": 0.0903,
+        "h": 0.0294
+      }
+    },
+    {
+      "image": "/changelog/2026-12-14-spark-passwort-vergessen/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Seite „Passwort vergessen“ mit ausgefüllter E-Mail-Adresse und dem Knopf „Link senden“",
+      "title": "Fordere den Link an",
+      "text": "Gib die E-Mail-Adresse ein, mit der du dich bei Coke Spark anmeldest, und klick auf „Link senden“.",
+      "annotations": [
+        {
+          "label": "Deine Adresse",
+          "text": "Dieselbe, mit der du dich sonst anmeldest."
+        },
+        {
+          "label": "Link senden",
+          "text": "Schickt dir die E-Mail. Nach einer Minute kannst du sie noch einmal anfordern."
+        }
+      ],
+      "focus": {
+        "x": 0.5799,
+        "y": 0.4767,
+        "w": 0.2667,
+        "h": 0.1664
+      }
+    },
+    {
+      "image": "/changelog/2026-12-14-spark-passwort-vergessen/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Rote E-Mail von Coke Spark mit der Überschrift „Passwort vergessen?“ und dem Knopf „Neues Passwort festlegen“",
+      "title": "Öffne die E-Mail",
+      "text": "Die E-Mail heißt „Neues Passwort für Coke Spark“. Klick darin auf „Neues Passwort festlegen“.",
+      "annotations": [
+        {
+          "label": "Neues Passwort festlegen",
+          "text": "Öffnet Coke Spark. Das geht auch auf einem anderen Gerät."
+        }
+      ],
+      "focus": {
+        "x": 0.3556,
+        "y": 0.4222,
+        "w": 0.2889,
+        "h": 0.0778
+      }
+    },
+    {
+      "image": "/changelog/2026-12-14-spark-passwort-vergessen/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Seite „Neues Passwort“ mit zwei ausgefüllten Passwortfeldern und dem Knopf „Passwort speichern“",
+      "title": "Leg dein neues Passwort fest",
+      "text": "Gib das neue Passwort zweimal ein, klick auf „Passwort speichern“ und melde dich danach wie gewohnt an.",
+      "annotations": [
+        {
+          "label": "Zweimal eingeben",
+          "text": "Mindestens 8 Zeichen, beide Male gleich."
+        },
+        {
+          "label": "Passwort speichern",
+          "text": "Erst hier wird der Link eingelöst."
+        }
+      ],
+      "focus": {
+        "x": 0.5799,
+        "y": 0.4222,
+        "w": 0.2667,
+        "h": 0.2747
+      }
+    }
+  ]
+}
