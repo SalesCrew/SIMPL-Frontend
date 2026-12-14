@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-14T15:13:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Inkognito",
+  "title": "Inkognito: Tourenplan 2027 als Landkarte und Excel",
+  "summary": "Für die Jahresplanung 2027 sind alle 261 Standorte auf 48 Touren verteilt. Eine Landkarte zeigt jede Tour, die Excel-Liste enthält dieselben Tournummern.",
+  "cardId": "20148bfd-1451-4b49-bfe7-6a73ab39c97f",
+  "sections": [
+    {
+      "title": "Was neu ist",
+      "items": [
+        "Jede Tour hat 3 bis 7 Standorte, die nah beieinander liegen. Der Name ist das Bundesland plus laufende Nummer, zum Beispiel W1 oder N1.",
+        "Auf der Landkarte klickst du eine Tour an und siehst Reihenfolge, Fahrzeit, Kilometer und wann alle Geschäfte offen haben. Dazu steht kurz, warum die Tour so aussieht.",
+        "In der Excel-Liste ist bei jedem Standort die Tournummer eingetragen. Zwei neue Blätter zeigen alle Touren und die Reihenfolge der Standorte.",
+        "Nach der ersten Rückmeldung sind fünf zu weite Touren geteilt. In Niederösterreich steht jetzt auch die Gesamtzeit ab Wien dabei."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "In SIMPL ändert sich nichts. Landkarte und Excel sind eigene Dateien und liegen nicht auf der Karte. Die Touren sind ein Grundgerüst und lassen sich von Hand weiter anpassen."
+    }
+  ]
+}
