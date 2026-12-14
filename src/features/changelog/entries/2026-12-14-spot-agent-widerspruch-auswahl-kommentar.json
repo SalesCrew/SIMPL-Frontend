@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-14T12:35:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Spot Agent",
+  "title": "Spot Agent: Auswahl und Kommentar werden verglichen",
+  "summary": "Die KI vergleicht jetzt jede angekreuzte Antwort eigens mit dem Kommentar darunter und fragt nach, wenn beides nicht zusammenpasst.",
+  "cardId": "af5cb291-f499-4301-8cc9-45aa646f17da",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei einem ÖBB-Bogen war „Sie erhalten eine neue Karte“ mit „trifft nicht zu“ angekreuzt, der Kommentar beschrieb aber, wie die Karte übergeben wurde. Die Frage war trotzdem grün. In einem anderen Bogen hatte die KI den Widerspruch erkannt, die Rückfrage verschwand aber, sobald der Kommentar von Hand umformuliert wurde, obwohl die Auswahl gleich blieb."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Eine eigene Kontrolle vergleicht jede Auswahl mit ihrem Kommentar. Treffer werden ein zweites Mal geprüft, damit möglichst keine unnötigen Rückfragen entstehen.",
+        "Formulierst du den Kommentar um und lässt die Auswahl stehen, bleibt die Rückfrage offen, solange beides nicht zusammenpasst.",
+        "Passt der neue Kommentar zur Auswahl oder änderst du die Auswahl, schließt sich die Rückfrage von selbst."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Nichts zu installieren, die Erweiterung bleibt bei Version 0.4.13. Direkt nach dem Tippen zeigt die Frage kurz Grün; die Rückfrage kommt beim nächsten Schritt in diesem Bogen zurück. Sagt ein Kommentar nicht, wie es ausging, fragt diese Kontrolle nicht nach."
+    }
+  ]
+}
