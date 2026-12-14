@@ -1,0 +1,24 @@
+{
+  "publishedAt": "2026-12-14T15:13:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Passwort-E-Mails kommen jetzt von merchandising.at",
+  "summary": "Die E-Mail zu „Passwort vergessen“ hat bei Coke Spark einen neuen Absender. Die Adresse endet jetzt auf merchandising.at statt auf merch.at.",
+  "cardId": "cfa85b5e-b486-482a-8b75-09900b3924c0",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Der Absender der E-Mail endet auf merchandising.at. Bisher war es merch.at.",
+        "Die Adresse passt damit zum Mailserver, über den Coke Spark die E-Mails verschickt.",
+        "Absendername, Betreff und Design der E-Mail bleiben gleich."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Am Ablauf ändert sich nichts. Kommt nach ein paar Minuten keine E-Mail, schau im Spam-Ordner nach. Hast du in deinem E-Mail-Programm eine Regel für den alten Absender, pass sie an."
+    }
+  ]
+}
