@@ -16,13 +16,14 @@
       "items": [
         "Eine eigene Kontrolle vergleicht jede Auswahl mit ihrem Kommentar. Treffer werden ein zweites Mal geprüft, damit möglichst keine unnötigen Rückfragen entstehen.",
         "Formulierst du den Kommentar um und lässt die Auswahl stehen, bleibt die Rückfrage offen, solange beides nicht zusammenpasst.",
-        "Passt der neue Kommentar zur Auswahl oder änderst du die Auswahl, schließt sich die Rückfrage von selbst."
+        "Passt der neue Kommentar zur Auswahl oder änderst du die Auswahl, schließt sich die Rückfrage von selbst.",
+        "Ab Version 0.4.14 bleibt die Rückfrage auch beim Tippen offen. Verlässt du das Feld, steht am Symbol kurz „Deine Änderung wird geprüft …“. Erst danach wird die Frage grün, oder die Rückfrage bleibt."
       ]
     },
     {
       "title": "Für dich",
       "tone": "tip",
-      "text": "Nichts zu installieren, die Erweiterung bleibt bei Version 0.4.13. Direkt nach dem Tippen zeigt die Frage kurz Grün; die Rückfrage kommt beim nächsten Schritt in diesem Bogen zurück. Sagt ein Kommentar nicht, wie es ausging, fragt diese Kontrolle nicht nach."
+      "text": "Der Vergleich läuft ohne Installation. Damit die Rückfrage auch beim Tippen offen bleibt, brauchst du Version 0.4.14; den persönlichen Link dafür bekommst du per E-Mail. In älteren Versionen zeigt die Frage direkt nach dem Tippen kurz Grün, und die Rückfrage kommt beim nächsten Schritt in diesem Bogen zurück. Sagt ein Kommentar nicht, wie es ausging, fragt diese Kontrolle nicht nach."
     }
   ]
 }
