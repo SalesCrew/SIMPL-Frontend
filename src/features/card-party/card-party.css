@@ -1,0 +1,646 @@
+/* Party for card 500. Only transform and opacity move; a scene takes its animations with it when it ends. */
+/* Opacity instead of visibility: hides the app without restyling every card. */
+.cp-shredded #root .app-shell {
+  opacity: 0;
+}
+.cp-shards {
+  position: fixed;
+  inset: 0;
+  z-index: 1201;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.cp-shards.cp-gone {
+  display: none;
+}
+.cp-shard {
+  position: absolute;
+  will-change: transform;
+}
+.cp-shard * {
+  animation: none !important;
+  transition: none !important;
+}
+.cp-print,
+.cp-paper {
+  position: absolute;
+  inset: 0;
+}
+.cp-paper {
+  background: #fffdf6;
+}
+
+
+/* Stage */
+.cp-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  overflow: hidden;
+  --ray-a: #ffe27a;
+  --ray-b: #ffadc6;
+  --ray-c: #9adcf7;
+  --ray-d: #a9e5b4;
+  background: var(--ray-a);
+}
+.cp-stage.cp-hero {
+  --ray-a: #ff9d4d;
+  --ray-b: #ff7a45;
+  --ray-c: #ffbd5c;
+  --ray-d: #ff7a45;
+}
+.cp-stage.cp-memes {
+  --ray-a: #c9b4ff;
+  --ray-b: #ff9ed2;
+  --ray-c: #fff08a;
+  --ray-d: #8fe3ff;
+}
+.cp-stage.cp-everything {
+  --ray-a: #ffe94a;
+  --ray-b: #ff6fa8;
+  --ray-c: #4fd0ff;
+  --ray-d: #6fe08a;
+}
+.cp-stage.cp-solitaire {
+  background: #0a7a3c;
+}
+.cp-stage.cp-silence {
+  background: #0c0d0c;
+}
+.cp-solitaire .cp-rays,
+.cp-silence .cp-rays {
+  display: none;
+}
+.cp-rays {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  background: repeating-conic-gradient(var(--ray-a) 0 15deg, var(--ray-b) 15deg 30deg, var(--ray-a) 30deg 45deg, var(--ray-c) 45deg 60deg, var(--ray-a) 60deg 75deg, var(--ray-d) 75deg 90deg);
+  animation: cp-turn 20s linear 1 both;
+}
+.cp-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1202;
+  overflow: hidden;
+  color: #20302a;
+  outline: none;
+}
+.cp-scene p {
+  margin: 0;
+}
+.cp-act,
+.cp-cut,
+.cp-full,
+.cp-canvas {
+  position: absolute;
+  inset: 0;
+}
+.cp-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The only control: always in the same corner, always readable. */
+.cp-exit {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 5;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 21px;
+  background: #20302a;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+.cp-exit:hover {
+  background: #35493f;
+}
+.cp-exit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Sprites: one strip of poses, moved pose by pose behind a window of one frame. */
+.cp-figure {
+  display: block;
+  flex: none;
+  height: 100%;
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+}
+.cp-figure img {
+  display: block;
+  width: calc(100% * var(--frames));
+  max-width: none;
+  height: 100%;
+}
+.cp-figure.cp-moving img {
+  animation: cp-frames var(--loop, .72s) steps(var(--frames)) var(--offset, 0s) infinite;
+}
+.cp-boom {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  animation: cp-shown .8s linear var(--delay, 0s) 1;
+}
+.cp-boom img {
+  display: block;
+  width: calc(100% * var(--frames));
+  max-width: none;
+  height: 100%;
+  animation: cp-frames .8s steps(var(--frames)) var(--delay, 0s) 1 both;
+}
+
+.cp-slip {
+  position: absolute;
+  top: -48px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  opacity: 0;
+  animation: cp-fall 2s linear 1 both;
+}
+.cp-bit {
+  width: 13px;
+  height: 20px;
+  padding: 0;
+  border-radius: 2px;
+  background: var(--color-dot);
+}
+
+.cp-label {
+  position: absolute;
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: min(88vw, 900px);
+  padding: 7px 18px 9px;
+  background: #fff;
+  color: #111;
+  font-size: clamp(20px, 2.6vw, 38px);
+  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+}
+.cp-label small {
+  display: block;
+  font-size: .56em;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+}
+.cp-top {
+  top: 5%;
+}
+.cp-low {
+  top: 17%;
+}
+
+/* Disco */
+.cp-number {
+  position: absolute;
+  top: 7%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  font-size: min(34vh, 30vw);
+  line-height: 0.86;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.cp-number span {
+  animation: cp-slam 380ms cubic-bezier(.2, 1.5, .4, 1) backwards;
+}
+.cp-number span:nth-child(2) {
+  animation-delay: 110ms;
+}
+.cp-number span:nth-child(3) {
+  animation-delay: 220ms;
+}
+.cp-number i {
+  display: block;
+  font-style: normal;
+  color: #f2557f;
+  -webkit-text-stroke: 18px #fff;
+  paint-order: stroke fill;
+  animation: cp-wobble 360ms ease-in-out infinite alternate;
+}
+.cp-number span:nth-child(2) i {
+  color: #2f9fd6;
+  animation-delay: -120ms;
+}
+.cp-number span:nth-child(3) i {
+  color: #35a163;
+  animation-delay: -240ms;
+}
+.cp-act-disco .cp-label {
+  top: calc(9% + min(30vh, 27vw));
+  animation: cp-label-in 260ms ease-out 500ms backwards;
+}
+.cp-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2vh;
+  height: min(50vh, 44vw);
+  display: flex;
+  justify-content: center;
+  gap: 2vw;
+  animation: cp-up 420ms cubic-bezier(.2, 1.3, .4, 1) 300ms backwards;
+}
+.cp-band .cp-figure:nth-child(2) {
+  --loop: .84s;
+}
+.cp-band .cp-figure:nth-child(3) {
+  --loop: .6s;
+}
+
+.cp-conga {
+  position: absolute;
+  bottom: -1vh;
+  left: 0;
+  height: 27vh;
+  display: flex;
+  gap: 1vw;
+  animation: cp-parade var(--time) linear both;
+}
+.cp-conga.cp-ceiling {
+  top: -1vh;
+  bottom: auto;
+  height: 22vh;
+  animation-name: cp-parade-ceiling;
+}
+.cp-conga.cp-back {
+  animation-direction: reverse;
+}
+
+/* Cool cats don't look at explosions */
+.cp-walk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5vh;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 92%;
+  animation: cp-approach 2.8s linear both;
+}
+.cp-walk .cp-figure {
+  transform-origin: 50% 100%;
+  animation: cp-swagger 440ms ease-in-out infinite alternate;
+}
+
+/* Solitaire victory, 1995 style on purpose */
+.cp-window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(430px, calc(100vw - 48px));
+  margin: -110px 0 0 max(-215px, calc(-50vw + 24px));
+  box-sizing: border-box;
+  padding: 3px;
+  background: #c9c9c9;
+  border: 1px solid #202020;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #808080, 0 10px 30px #00000059;
+  color: #111;
+  font: 15px/1.4 Tahoma, "MS Sans Serif", Verdana, sans-serif;
+}
+.cp-window header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 4px 3px 8px;
+  background: linear-gradient(90deg, #14206f, #3f7fd0);
+  color: #fff;
+  font-weight: 700;
+}
+.cp-window-x {
+  width: 18px;
+  height: 16px;
+  background: #c9c9c9;
+  color: #111;
+  line-height: 14px;
+  text-align: center;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #606060;
+}
+.cp-window-body {
+  display: flex;
+  gap: 14px;
+  padding: 17px 14px 13px;
+}
+.cp-window-body > div {
+  flex: 1;
+  min-width: 0;
+}
+.cp-error-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d92b2b;
+  color: #fff;
+  font: 700 26px/32px Tahoma, Verdana, sans-serif;
+  text-align: center;
+}
+.cp-cause {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cp-window-actions {
+  height: 46px;
+  padding: 0 14px;
+  text-align: right;
+}
+.cp-fake-button {
+  display: inline-block;
+  min-width: 118px;
+  padding: 6px 12px;
+  border: 1px solid #202020;
+  background: #c9c9c9;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #707070;
+  text-align: center;
+}
+.cp-runaway {
+  animation: cp-flee 2.7s .35s both;
+}
+.cp-cursor {
+  position: absolute;
+  right: 66px;
+  bottom: 12px;
+  width: 24px;
+  height: 38px;
+  animation: cp-chase 2.7s .35s both;
+}
+
+/* Meme cuts */
+.cp-cut {
+  animation: cp-cut 150ms steps(3);
+}
+.cp-photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 98vh);
+  padding: 0 14px 14px;
+  box-sizing: border-box;
+  background: #fff;
+  box-shadow: 0 18px 40px #4a38103d;
+  transform: translate(-50%, -50%) rotate(-3deg);
+}
+.cp-photo figcaption {
+  padding: 14px 4px 12px;
+  font-size: clamp(24px, 3.4vw, 46px);
+  line-height: 1.1;
+  font-weight: var(--font-weight-bold);
+  color: #111;
+}
+.cp-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.cp-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  animation: cp-zoom .9s linear both;
+}
+.cp-impact {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  right: 3%;
+  text-align: center;
+  font: 400 clamp(38px, 8.4vw, 124px) / 1 Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+  -webkit-text-stroke: .12em #000;
+  paint-order: stroke fill;
+}
+.cp-impact.cp-bottom {
+  top: auto;
+  bottom: 6%;
+}
+.cp-solo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2vh;
+  height: 62vh;
+  display: flex;
+  justify-content: center;
+}
+.cp-shiver {
+  animation: cp-shiver 90ms linear infinite alternate;
+}
+
+/* Everything at once */
+.cp-act-everything {
+  animation: cp-overload 2.9s cubic-bezier(.7, 0, 1, .6) both;
+}
+.cp-spin {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 62vh;
+  margin-top: -31vh;
+  display: flex;
+  justify-content: center;
+}
+.cp-spin .cp-figure {
+  --loop: .34s;
+}
+.cp-run,
+.cp-fly {
+  position: absolute;
+  left: 0;
+  height: 24vh;
+}
+.cp-run {
+  top: 30%;
+  animation: cp-dash 1.1s linear .2s infinite both;
+}
+.cp-run-2 {
+  top: 58%;
+  height: 17vh;
+  animation-duration: .85s;
+  animation-delay: .7s;
+}
+.cp-fly {
+  top: 22%;
+  height: 34vh;
+  animation: cp-toss 1.5s linear .5s infinite both;
+}
+.cp-fly-2 {
+  top: 48%;
+  animation-duration: 2.1s;
+  animation-delay: .9s;
+  animation-direction: reverse;
+}
+
+/* And then nothing */
+.cp-stare {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #d9ddd8;
+  font-size: 22px;
+}
+.cp-stare img {
+  width: min(52vh, 74vw);
+  height: auto;
+  margin-bottom: 14px;
+  image-rendering: pixelated;
+}
+.cp-stare p {
+  animation: cp-fade 1ms .65s backwards;
+}
+.cp-stare p + p {
+  animation-delay: 1.15s;
+}
+
+/* Reduced motion: one still poster with one obvious button */
+.cp-poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 24px;
+}
+.cp-poster .cp-number,
+.cp-poster .cp-label,
+.cp-poster .cp-photo,
+.cp-poster .cp-exit {
+  position: static;
+  transform: none;
+}
+.cp-poster .cp-number {
+  font-size: min(20vh, 30vw);
+}
+.cp-poster-cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2vw;
+}
+.cp-poster .cp-photo {
+  width: min(46vh, 56vw);
+}
+.cp-poster .cp-photo figcaption {
+  font-size: clamp(16px, 2.6vh, 24px);
+}
+.cp-poster-cast .cp-figure {
+  height: min(34vh, 34vw);
+}
+.cp-exit.cp-exit-main {
+  min-height: 50px;
+  padding: 0 26px;
+  border-radius: 25px;
+  font-size: 17px;
+}
+
+/* On phones the texts need the top, so the button moves to the thumb. */
+@media (max-width: 700px) {
+  .cp-exit {
+    top: auto;
+    right: auto;
+    bottom: 22px;
+    left: 50%;
+    min-height: 46px;
+    transform: translateX(-50%);
+  }
+  .cp-poster-cast .cp-figure {
+    height: 26vw;
+  }
+  .cp-impact.cp-bottom {
+    bottom: 88px;
+  }
+}
+
+.cp-leaving {
+  pointer-events: none;
+}
+.cp-stage.cp-calm,
+.cp-scene.cp-calm {
+  animation: cp-fade 200ms ease-out;
+}
+.cp-calm * {
+  animation: none !important;
+  transition: none !important;
+}
+
+@keyframes cp-turn { to { transform: rotate(300deg); } }
+@keyframes cp-frames { to { transform: translateX(-100%); } }
+@keyframes cp-shown { from, to { opacity: 1; } }
+@keyframes cp-fall {
+  0% { opacity: 1; transform: none; }
+  100% { opacity: 1; transform: translate(var(--drift), calc(100vh + 110px)) rotate(var(--spin)); }
+}
+@keyframes cp-slam { 0% { opacity: 0; transform: scale(3.4) rotate(-24deg); } 40% { opacity: 1; } }
+@keyframes cp-wobble { from { transform: rotate(-6deg) translateY(1vh); } to { transform: rotate(6deg) translateY(-1.6vh); } }
+@keyframes cp-label-in { from { opacity: 0; transform: translateX(-50%) scale(.5); } }
+@keyframes cp-up { from { transform: translateY(110%); } }
+@keyframes cp-parade { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes cp-parade-ceiling { from { transform: translateX(-100%) rotate(180deg); } to { transform: translateX(100vw) rotate(180deg); } }
+@keyframes cp-approach { from { transform: scale(.28); } to { transform: scale(1); } }
+@keyframes cp-swagger { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+@keyframes cp-flee {
+  0%, 20% { transform: none; }
+  24%, 46% { transform: translate(-236px, -96px) rotate(-8deg); }
+  50%, 70% { transform: translate(34px, -188px) rotate(10deg); }
+  74%, 100% { transform: translate(-150px, 92px) rotate(-5deg); }
+}
+@keyframes cp-chase {
+  0% { transform: translate(150px, 130px); }
+  19%, 26% { transform: none; }
+  45%, 52% { transform: translate(-236px, -96px); }
+  69%, 76% { transform: translate(34px, -188px); }
+  95%, 100% { transform: translate(-150px, 92px); }
+}
+@keyframes cp-cut { from { transform: scale(1.3) rotate(-5deg); } }
+@keyframes cp-zoom { to { transform: scale(1.22); } }
+@keyframes cp-shiver { from { transform: translate(-4px, 1px); } to { transform: translate(4px, -2px); } }
+@keyframes cp-dash { from { transform: translateX(-40vh); } to { transform: translateX(105vw); } }
+@keyframes cp-toss { from { transform: translateX(-50vh) rotate(-60deg); } to { transform: translateX(105vw) rotate(560deg); } }
+@keyframes cp-overload { to { transform: scale(1.5) rotate(9deg); } }
+@keyframes cp-fade { from { opacity: 0; } }

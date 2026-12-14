@@ -40,6 +40,7 @@ import { NotificationBell } from "./components/NotificationBell";
 import { ChangelogButton } from "./features/changelog/ChangelogButton";
 import { CHANGELOG_TOUR } from "./features/feature-tour/acknowledgement";
 import { useFeatureTour } from "./features/feature-tour/useFeatureTour";
+import { useCardParty } from "./features/card-party/useCardParty";
 import { useCommentReads } from "./features/comment-reads/useCommentReads";
 import { InitialPassword } from "./components/InitialPassword";
 import { AccessLoading } from "./components/AccessLoading";
@@ -158,11 +159,14 @@ function Login() {
   );
 }
 const ChangelogTour = lazy(() => import("./features/feature-tour/ChangelogTour"));
+// A party that fails to load stays away quietly instead of breaking the app.
+const CardParty = lazy(() => import("./features/card-party/CardParty").then(async (party) => { await party.preloadCast(); return party; }).catch(() => ({ default: () => null })));
 export default function App() {
   const w = useWorkspace();
   // The tour check starts as soon as the account is known, in parallel with loading the board.
   const accountId = demoMode ? w.current?.id ?? null : w.passwordGate === "ready" ? w.user?.id ?? null : null;
   const changelogTour = useFeatureTour(CHANGELOG_TOUR, accountId);
+  const cardParty = useCardParty(w.state, w.current, w.mutate);
   const [deepLinkCardId, setDeepLinkCardId] = useState(initialCardDeepLink);
   const requestedView = useRef(initialAppView());
   const hasOpenedAccount = useRef(false);
@@ -333,7 +337,8 @@ export default function App() {
         </button>
       </main>
     );
-  const { current, mutate, busy } = w;
+  const { current, busy } = w;
+  const { mutate } = cardParty;
   const allState = w.state;
   const state = workspaceBoard(allState, w.activeWorkspaceId);
   const activeWorkspace = allState.workspaces.find(
@@ -1238,6 +1243,11 @@ export default function App() {
         {changelogTour.show && (
           <Suspense fallback={null}>
             <ChangelogTour onDone={changelogTour.acknowledge} />
+          </Suspense>
+        )}
+        {cardParty.party && !cardEditor && !changelogTour.show && (
+          <Suspense fallback={null}>
+            <CardParty name={cardParty.party.name} cardTitle={cardParty.party.cardTitle} onDone={cardParty.endParty} />
           </Suspense>
         )}
       </div>
