@@ -1,0 +1,156 @@
+{
+  "id": "2026-12-15-rover-wellen-artikelnummern",
+  "app": "Mars Rover",
+  "baseUrl": "http://127.0.0.1:5253",
+  "expect": "Dashboard",
+  "shots": [
+    {
+      "title": "Öffne die Welle und geh zur Position ohne Artikelnummer",
+      "text": "Unter „Vorbesteller“ öffnet der Stift die Welle, auch eine vergangene. Mit „Weiter“ kommst du zu den Positionen. „Art.-Nr. noch nicht zugeordnet“ zeigt, wo Artikelnummer und Preis fehlen; „Katalogartikel auswählen“ geht jetzt auch, wenn die Position schon Buchungen hat.",
+      "alt": "Rover-Fenster Welle bearbeiten, Schritt Displays, mit der Position B+ KW11-13 Europalette, dem Hinweis Art.-Nr. noch nicht zugeordnet und dem Knopf Katalogartikel auswählen",
+      "path": "/",
+      "actions": [
+        {
+          "click": "aside button[title=\"Vorbesteller\"]"
+        },
+        {
+          "waitFor": "role=heading[name=\"Vergangene Wellen\"]"
+        },
+        {
+          "click": "button[aria-label=\"B+ KW11-13 Europalette (synthetisch) bearbeiten\"]"
+        },
+        {
+          "waitFor": "role=button[name=\"Weiter\"s]"
+        },
+        {
+          "click": "role=button[name=\"Weiter\"s]"
+        },
+        {
+          "waitFor": "text=Art.-Nr. noch nicht zugeordnet"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "text=\"Artikelbeschreibung / Datum\"",
+            "role=button[name=\"Katalogartikel auswählen\"]"
+          ],
+          "pad": 10,
+          "label": "Position ohne Art.-Nr.",
+          "text": "„Katalogartikel auswählen“ öffnet die Quartalsliste."
+        }
+      ]
+    },
+    {
+      "title": "Wähl die Quartalsliste und den Artikel",
+      "text": "Bei bestehenden Positionen startet die Auswahl im Quartal der Welle, hier Q1 2026. Jahr und Quartal kannst du umstellen. Ein Klick auf den Artikel übernimmt Artikelnummer und Preis.",
+      "alt": "Fenster Display aus Katalog auswählen mit Jahr 2026, Quartal Q1, dem Hinweis zu bestehenden Positionen und dem Artikel SYN-EURO Synthetic Europalette 72 Kartons für 1.500 Euro",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Katalogartikel auswählen\"]"
+        },
+        {
+          "waitFor": "role=dialog[name=\"Display aus Katalog auswählen\"] >> role=button[name=/SYN-EURO/]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "role=dialog[name=\"Display aus Katalog auswählen\"] >> role=spinbutton[name=\"Jahr\"]",
+            "role=dialog[name=\"Display aus Katalog auswählen\"] >> role=combobox"
+          ],
+          "rect": {
+            "x": 280,
+            "y": 480,
+            "w": 1,
+            "h": 1
+          },
+          "pad": 5,
+          "label": "Jahr und Quartal",
+          "text": "Startet im Quartal der Welle, umstellbar."
+        },
+        {
+          "selector": "role=dialog[name=\"Display aus Katalog auswählen\"] >> role=button[name=/SYN-EURO/]",
+          "pad": 8,
+          "label": "Artikel",
+          "text": "Übernimmt Art.-Nr. und Preis."
+        }
+      ]
+    },
+    {
+      "title": "Prüf die Zeile",
+      "text": "Die bisherige Bezeichnung bleibt stehen, darunter stehen jetzt Artikelnummer und Preis. Bei mehreren Positionen ohne Artikelnummer wählst du für jede den Artikel.",
+      "alt": "Position B+ KW11-13 Europalette mit der Zeile Art.-Nr. SYN-EURO, 1500 Euro pro Display und dem Wert 1500 im Feld Wert pro Display",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=dialog[name=\"Display aus Katalog auswählen\"] >> role=button[name=/SYN-EURO/]"
+        },
+        {
+          "waitFor": "text=/Art\\.-Nr\\. SYN-EURO/"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "text=\"Artikelbeschreibung / Datum\"",
+            "text=/Art\\.-Nr\\. SYN-EURO/"
+          ],
+          "pad": 10,
+          "label": "Bezeichnung und Art.-Nr.",
+          "text": "Bezeichnung bleibt, Art.-Nr. und Preis sind neu."
+        },
+        {
+          "selectors": [
+            "text=\"Wert pro Display (€)\"",
+            "xpath=//label[contains(., 'Wert pro Display')]/following::input[1]"
+          ],
+          "pad": 5,
+          "label": "Wert pro Display",
+          "text": "Mit dem Listenpreis ausgefüllt.",
+          "rect": {
+            "x": 405,
+            "y": 630,
+            "w": 1,
+            "h": 1
+          }
+        }
+      ]
+    },
+    {
+      "title": "Klick auf „Welle aktualisieren“ und bestätige",
+      "text": "Rover fragt einmal nach: „Diese Positionen bekommen erstmals eine Artikelnummer“, mit der Liste der Positionen. Nach „OK“ meldet Rover zum Beispiel „2 bisherige Buchungen haben jetzt den Preis aus der Quartalsliste ihres Buchungsquartals.“ Positionen, die nicht verknüpft werden konnten, stehen dort mit Grund.",
+      "alt": "Letzter Schritt Verkaufstage der Welle mit den Kalenderwochen KW11 bis KW13 und dem Knopf Welle aktualisieren unten rechts",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Weiter\"s]"
+        },
+        {
+          "waitFor": "role=button[name=\"Welle aktualisieren\"]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "role=button[name=\"Welle aktualisieren\"]",
+          "pad": 5,
+          "label": "Welle aktualisieren",
+          "text": "Fragt nach und speichert."
+        }
+      ]
+    }
+  ]
+}

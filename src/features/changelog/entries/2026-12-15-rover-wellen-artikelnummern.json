@@ -1,0 +1,119 @@
+{
+  "publishedAt": "2026-12-15T12:10:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Mars Rover",
+  "title": "Mars Rover: Artikelnummer und Preis auch für Wellen-Positionen mit Buchungen",
+  "summary": "Positionen ohne Artikelnummer lassen sich jetzt auch nach den ersten Buchungen mit einem Katalogartikel verknüpfen, auch in vergangenen Wellen. Ihre Buchungen ohne Preis bekommen dabei den Preis ihres Buchungsquartals. Eine unpassende Zeile blockiert das Speichern nicht mehr.",
+  "cardId": "b88dbb2c-37ea-4ac2-9ef2-5f8d21a657f8",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Viele ältere Wellen-Positionen hatten keine Artikelnummer, ihre Buchungen standen im Export mit 0 € bzw. „Preis fehlt“. Wer so einer Position einen Katalogartikel gab, konnte die Welle nicht speichern: Positionen mit Buchungen waren gesperrt, und schon eine abgelehnte Zeile stoppte die ganze Welle. Außerdem zeigte die Artikelauswahl nur das aktuelle Quartal."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Bestehende Positionen ohne Artikelnummer lassen sich verknüpfen, auch wenn sie schon Buchungen haben. Die Auswahl startet im Quartal der Welle, Jahr und Quartal lassen sich umstellen.",
+        "Beim Speichern bekommen die bisherigen Buchungen dieser Position, die noch gar keinen Preis haben, den Preis aus der Liste ihres eigenen Buchungsquartals. Eingetragene Preise, Mengen, Märkte und Buchungsdaten bleiben unverändert; jede Preisänderung wird protokolliert.",
+        "Vor dem Speichern fragt Rover einmal nach, welche Positionen erstmals eine Artikelnummer bekommen. Danach steht in der Meldung, wie viele Buchungen jetzt einen Preis haben.",
+        "Passt eine Position nicht (andere Artikelnummer, andere VE, Artikel in mehreren Bereichen, schon verknüpft), behält sie ihre bisherige Angabe und steht mit Grund in der Meldung. Der Rest der Welle wird trotzdem gespeichert."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Öffne die Wellen, die im Export „Preis fehlt“ zeigen, wähle bei jeder Position mit „Art.-Nr. noch nicht zugeordnet“ den passenden Artikel und speichere. Was nicht verknüpft werden konnte, nennt die Meldung danach mit Grund."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-15-rover-wellen-artikelnummern/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Rover-Fenster Welle bearbeiten, Schritt Displays, mit der Position B+ KW11-13 Europalette, dem Hinweis Art.-Nr. noch nicht zugeordnet und dem Knopf Katalogartikel auswählen",
+      "title": "Öffne die Welle und geh zur Position ohne Artikelnummer",
+      "text": "Unter „Vorbesteller“ öffnet der Stift die Welle, auch eine vergangene. Mit „Weiter“ kommst du zu den Positionen. „Art.-Nr. noch nicht zugeordnet“ zeigt, wo Artikelnummer und Preis fehlen; „Katalogartikel auswählen“ geht jetzt auch, wenn die Position schon Buchungen hat.",
+      "annotations": [
+        {
+          "label": "Position ohne Art.-Nr.",
+          "text": "„Katalogartikel auswählen“ öffnet die Quartalsliste."
+        }
+      ],
+      "focus": {
+        "x": 0.284,
+        "y": 0.2961,
+        "w": 0.2174,
+        "h": 0.2229
+      }
+    },
+    {
+      "image": "/changelog/2026-12-15-rover-wellen-artikelnummern/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Fenster Display aus Katalog auswählen mit Jahr 2026, Quartal Q1, dem Hinweis zu bestehenden Positionen und dem Artikel SYN-EURO Synthetic Europalette 72 Kartons für 1.500 Euro",
+      "title": "Wähl die Quartalsliste und den Artikel",
+      "text": "Bei bestehenden Positionen startet die Auswahl im Quartal der Welle, hier Q1 2026. Jahr und Quartal kannst du umstellen. Ein Klick auf den Artikel übernimmt Artikelnummer und Preis.",
+      "annotations": [
+        {
+          "label": "Jahr und Quartal",
+          "text": "Startet im Quartal der Welle, umstellbar."
+        },
+        {
+          "label": "Artikel",
+          "text": "Übernimmt Art.-Nr. und Preis."
+        }
+      ],
+      "focus": {
+        "x": 0.191,
+        "y": 0.5208,
+        "w": 0.6104,
+        "h": 0.1639
+      }
+    },
+    {
+      "image": "/changelog/2026-12-15-rover-wellen-artikelnummern/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Position B+ KW11-13 Europalette mit der Zeile Art.-Nr. SYN-EURO, 1500 Euro pro Display und dem Wert 1500 im Feld Wert pro Display",
+      "title": "Prüf die Zeile",
+      "text": "Die bisherige Bezeichnung bleibt stehen, darunter stehen jetzt Artikelnummer und Preis. Bei mehreren Positionen ohne Artikelnummer wählst du für jede den Artikel.",
+      "annotations": [
+        {
+          "label": "Bezeichnung und Art.-Nr.",
+          "text": "Bezeichnung bleibt, Art.-Nr. und Preis sind neu."
+        },
+        {
+          "label": "Wert pro Display",
+          "text": "Mit dem Listenpreis ausgefüllt."
+        }
+      ],
+      "focus": {
+        "x": 0.2778,
+        "y": 0.2961,
+        "w": 0.4347,
+        "h": 0.4323
+      }
+    },
+    {
+      "image": "/changelog/2026-12-15-rover-wellen-artikelnummern/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Letzter Schritt Verkaufstage der Welle mit den Kalenderwochen KW11 bis KW13 und dem Knopf Welle aktualisieren unten rechts",
+      "title": "Klick auf „Welle aktualisieren“ und bestätige",
+      "text": "Rover fragt einmal nach: „Diese Positionen bekommen erstmals eine Artikelnummer“, mit der Liste der Positionen. Nach „OK“ meldet Rover zum Beispiel „2 bisherige Buchungen haben jetzt den Preis aus der Quartalsliste ihres Buchungsquartals.“ Positionen, die nicht verknüpft werden konnten, stehen dort mit Grund.",
+      "annotations": [
+        {
+          "label": "Welle aktualisieren",
+          "text": "Fragt nach und speichert."
+        }
+      ],
+      "focus": {
+        "x": 0.5869,
+        "y": 0.8528,
+        "w": 0.1401,
+        "h": 0.0533
+      }
+    }
+  ]
+}
