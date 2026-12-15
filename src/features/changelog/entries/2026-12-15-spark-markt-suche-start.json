@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-15T11:44:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Jeder Markt aus der Marktsuche lässt sich jetzt auch starten",
+  "summary": "Manche GLs fanden in der Marktsuche Märkte, deren Besuch sich dann nicht starten ließ. Suche und Start prüfen jetzt dieselbe Marktliste: Was du findest, kannst du auch starten.",
+  "cardId": "106c3266-cbaa-4c6d-a438-1377493b9bea",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "GLs mit eigener Marktliste, etwa Billa-GLs, sahen in der Suche alle Märkte aus dieser Liste, auch solche, die nicht zu Billa gehören. Beim Starten wurden diese Märkte aber abgelehnt, und die App zeigte „Marktbesuch konnte nicht vorbereitet werden“."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Marktsuche und Besuchsstart prüfen jetzt dieselbe Marktliste.",
+        "Hat ein GL eine eigene Marktliste, gilt sie auch beim Start, auch für Märkte, die nicht zu Billa gehören.",
+        "Ohne eigene Marktliste bleibt alles wie bisher, und für alle anderen GLs ändert sich nichts."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Erscheint ein Markt in der Suche, kannst du den Besuch jetzt auch starten. Klappt es trotzdem nicht, melde dich mit dem Namen des Markts."
+    }
+  ]
+}
