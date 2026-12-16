@@ -1,0 +1,75 @@
+{
+  "publishedAt": "2026-12-16T10:56:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Nespresso",
+  "title": "Nespresso: Kalenderwochen mit Jahr, von jetzt bis Ende 2027",
+  "summary": "Die KW-Auswahl im Einsatzplan beginnt bei der laufenden Woche und reicht bis Ende 2027. Jede Woche trägt ihr Jahr, die Nummern stimmen mit dem Kalender überein, und die Woche über Silvester zeigt alle ihre Einsätze.",
+  "cardId": "d239b1ec-7396-4a29-9958-021e2c31f118",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die KW-Auswahl beginnt bei der laufenden Woche und reicht bis Ende 2027, bei späteren Einsätzen auch darüber hinaus.",
+        "Jede Woche hat ihr Jahr im Namen, zum Beispiel „KW 53/2026“ oder „KW 1/2027“. Die „Auslastung“ verwendet dieselben Wochen.",
+        "Die Nummern folgen jetzt dem Kalender. 2026 war die Zählung um eins verschoben: Die Woche vom 14. bis 20.12. hieß bisher KW 50 und heißt jetzt KW 51/2026. Für 2027 bleiben die Nummern gleich.",
+        "Die Woche vom 28.12. bis 3.1. war bisher immer leer. Jetzt zeigt sie alle ihre Einsätze."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Hast du dir für 2026 eine KW-Nummer notiert, zähl eins dazu."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-16-nespresso-kalenderwochen-2027/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Geöffnete KW-Auswahl im Einsatzplan: KW 51/2026, KW 52/2026, KW 53/2026 und die ersten Wochen von 2027 mit Datumsbereich",
+      "title": "Öffne „Datum“ und dann „Kalenderwochen“",
+      "text": "Die Liste beginnt bei der laufenden Woche, vergangene Wochen von 2026 sind ausgeblendet. Danach folgen alle Wochen bis KW 52/2027, jede mit Jahr und Datum.",
+      "annotations": [
+        {
+          "label": "Diese Woche",
+          "text": "Die Liste beginnt bei der laufenden Woche."
+        },
+        {
+          "label": "Mit Jahr",
+          "text": "Ab hier geht es mit 2027 weiter."
+        }
+      ],
+      "focus": {
+        "x": 0.5024,
+        "y": 0.3211,
+        "w": 0.2097,
+        "h": 0.1622
+      }
+    },
+    {
+      "image": "/changelog/2026-12-16-nespresso-kalenderwochen-2027/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan gefiltert auf KW 53/2026 mit drei Testeinsätzen am 29.12., 30.12. und 2.1.",
+      "title": "Wähl die Woche über Silvester",
+      "text": "KW 53/2026 reicht vom 28.12.2026 bis 3.1.2027 und zeigt jetzt alle Einsätze dieser Woche, auch die im Jänner.",
+      "annotations": [
+        {
+          "label": "Gewählte Woche",
+          "text": "Der Filter zeigt Woche und Jahr."
+        },
+        {
+          "label": "Im Jänner",
+          "text": "Der 2.1.2027 gehört noch zu dieser Woche."
+        }
+      ],
+      "focus": {
+        "x": 0.075,
+        "y": 0.2136,
+        "w": 0.6728,
+        "h": 0.4519
+      }
+    }
+  ]
+}

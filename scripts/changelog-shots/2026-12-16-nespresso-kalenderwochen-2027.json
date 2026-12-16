@@ -1,0 +1,82 @@
+{
+  "id": "2026-12-16-nespresso-kalenderwochen-2027",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34282",
+  "startPath": "http://127.0.0.1:34281/_fixture/login?as=admin&to=/admin/einsatzplan",
+  "expect": "Einsätze verteilen",
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-8",
+    "div.fixed.top-0.left-0 img"
+  ],
+  "shots": [
+    {
+      "title": "Öffne „Datum“ und dann „Kalenderwochen“",
+      "text": "Die Liste beginnt bei der laufenden Woche, vergangene Wochen von 2026 sind ausgeblendet. Danach folgen alle Wochen bis KW 52/2027, jede mit Jahr und Datum.",
+      "alt": "Geöffnete KW-Auswahl im Einsatzplan: KW 51/2026, KW 52/2026, KW 53/2026 und die ersten Wochen von 2027 mit Datumsbereich",
+      "path": "/admin/einsatzplan",
+      "actions": [
+        {
+          "waitFor": "text=2026-12-17"
+        },
+        {
+          "click": "button:has-text(\"Datum\")"
+        },
+        {
+          "click": "button:has-text(\"Kalenderwochen\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button:has-text(\"KW 51/2026 (\")",
+          "pad": 3,
+          "label": "Diese Woche",
+          "text": "Die Liste beginnt bei der laufenden Woche."
+        },
+        {
+          "selector": "button:has-text(\"KW 1/2027 (\")",
+          "pad": 3,
+          "label": "Mit Jahr",
+          "text": "Ab hier geht es mit 2027 weiter."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Wähl die Woche über Silvester",
+      "text": "KW 53/2026 reicht vom 28.12.2026 bis 3.1.2027 und zeigt jetzt alle Einsätze dieser Woche, auch die im Jänner.",
+      "alt": "Einsatzplan gefiltert auf KW 53/2026 mit drei Testeinsätzen am 29.12., 30.12. und 2.1.",
+      "actions": [
+        {
+          "click": "button:has-text(\"KW 53/2026 (\")"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "click": "h3:has-text(\"Einsatzplan\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button:has-text(\"KW 53/2026\"):not(:has-text(\"(\")):visible",
+          "pad": 4,
+          "label": "Gewählte Woche",
+          "text": "Der Filter zeigt Woche und Jahr."
+        },
+        {
+          "selector": "[data-einsatz-id]:has-text(\"2027-01-02\")",
+          "pad": 4,
+          "label": "Im Jänner",
+          "text": "Der 2.1.2027 gehört noch zu dieser Woche."
+        }
+      ]
+    }
+  ]
+}

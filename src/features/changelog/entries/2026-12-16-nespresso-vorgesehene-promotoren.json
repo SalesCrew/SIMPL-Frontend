@@ -1,0 +1,70 @@
+{
+  "publishedAt": "2026-12-16T10:57:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Nespresso",
+  "title": "Nespresso: Vorgesehene Promotoren direkt in der Einsatzliste",
+  "summary": "Offene Einsätze zeigen in der Liste jetzt in Orange, wer dafür vorgesehen ist: eingeladen, schon zugesagt oder laut Excel-Plan. Du musst dafür nicht mehr jeden Einsatz einzeln öffnen.",
+  "cardId": "e0ae96c4-53f9-4021-affd-cd5b5766ea16",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Offene Einsätze ohne Promotor zeigen in Orange die vorgesehenen Namen, darunter „vorgesehen · eingeladen“, „vorgesehen · zugesagt“ oder „vorgesehen · aus Import“.",
+        "Sind mehrere Personen vorgesehen, stehen alle Namen nebeneinander.",
+        "Sobald ein Promotor eingeteilt ist, steht wie gewohnt sein Name in Schwarz."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Nichts zu tun. Zusagen bestätigst du wie bisher unter „Rückmeldungen“."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-16-nespresso-vorgesehene-promotoren/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan mit Testdaten in KW 1/2027: Anna Berger vorgesehen und eingeladen, Ben Huber vorgesehen mit Zusage",
+      "title": "Wähl eine Woche im Einsatzplan",
+      "text": "Bei offenen Einsätzen steht statt „Noch kein Promotor“ in Orange, wer vorgesehen ist. Darunter steht, woher das kommt: „eingeladen“ oder „zugesagt“.",
+      "annotations": [
+        {
+          "label": "Eingeladen",
+          "text": "Anna hat die Anfrage, aber noch nicht geantwortet."
+        },
+        {
+          "label": "Zugesagt",
+          "text": "Ben hat zugesagt, deine Bestätigung fehlt noch."
+        }
+      ],
+      "focus": {
+        "x": 0.0854,
+        "y": 0.3444,
+        "w": 0.1025,
+        "h": 0.4022
+      }
+    },
+    {
+      "image": "/changelog/2026-12-16-nespresso-vorgesehene-promotoren/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan mit Filter „Nicht zugeordnet“: Lena Brunner vorgesehen aus Import bei Einsätzen im Dezember",
+      "title": "Namen aus dem Excel-Plan",
+      "text": "„aus Import“ heißt: Der Name stand so im Excel-Plan, in der App ist die Person aber noch nicht eingeteilt. Zusammen mit „Nicht zugeordnet“ siehst du alle leeren Einsätze samt vorgesehenen Namen.",
+      "annotations": [
+        {
+          "label": "Aus Import",
+          "text": "Steht im Excel-Plan, ist aber noch nicht eingeteilt."
+        }
+      ],
+      "focus": {
+        "x": 0.0854,
+        "y": 0.4511,
+        "w": 0.1025,
+        "h": 0.1178
+      }
+    }
+  ]
+}

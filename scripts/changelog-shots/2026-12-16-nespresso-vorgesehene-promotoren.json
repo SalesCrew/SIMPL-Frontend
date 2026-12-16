@@ -1,0 +1,85 @@
+{
+  "id": "2026-12-16-nespresso-vorgesehene-promotoren",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34282",
+  "startPath": "http://127.0.0.1:34281/_fixture/login?as=admin&to=/admin/einsatzplan",
+  "expect": "Einsätze verteilen",
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-8",
+    "div.fixed.top-0.left-0 img"
+  ],
+  "shots": [
+    {
+      "title": "Wähl eine Woche im Einsatzplan",
+      "text": "Bei offenen Einsätzen steht statt „Noch kein Promotor“ in Orange, wer vorgesehen ist. Darunter steht, woher das kommt: „eingeladen“ oder „zugesagt“.",
+      "alt": "Einsatzplan mit Testdaten in KW 1/2027: Anna Berger vorgesehen und eingeladen, Ben Huber vorgesehen mit Zusage",
+      "path": "/admin/einsatzplan",
+      "actions": [
+        {
+          "waitFor": "text=2026-12-17"
+        },
+        {
+          "click": "button:has-text(\"Datum\")"
+        },
+        {
+          "click": "button:has-text(\"Kalenderwochen\")"
+        },
+        {
+          "wait": 500
+        },
+        {
+          "click": "button:has-text(\"KW 1/2027 (\")"
+        },
+        {
+          "press": "Escape"
+        },
+        {
+          "click": "h3:has-text(\"Einsatzplan\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[data-einsatz-id]:has-text(\"vorgesehen · eingeladen\") div:has(> div[title=\"Vorab zugeteilt, noch nicht bestätigt\"])",
+          "pad": 6,
+          "label": "Eingeladen",
+          "text": "Anna hat die Anfrage, aber noch nicht geantwortet."
+        },
+        {
+          "selector": "[data-einsatz-id]:has-text(\"vorgesehen · zugesagt\") div:has(> div[title=\"Vorab zugeteilt, noch nicht bestätigt\"])",
+          "pad": 6,
+          "label": "Zugesagt",
+          "text": "Ben hat zugesagt, deine Bestätigung fehlt noch."
+        }
+      ]
+    },
+    {
+      "title": "Namen aus dem Excel-Plan",
+      "text": "„aus Import“ heißt: Der Name stand so im Excel-Plan, in der App ist die Person aber noch nicht eingeteilt. Zusammen mit „Nicht zugeordnet“ siehst du alle leeren Einsätze samt vorgesehenen Namen.",
+      "alt": "Einsatzplan mit Filter „Nicht zugeordnet“: Lena Brunner vorgesehen aus Import bei Einsätzen im Dezember",
+      "path": "/admin/einsatzplan",
+      "actions": [
+        {
+          "waitFor": "text=2026-12-17"
+        },
+        {
+          "click": "button[title^=\"Nur leere Einsätze\"]"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[data-einsatz-id]:has-text(\"vorgesehen · aus Import\") div:has(> div[title=\"Vorab zugeteilt, noch nicht bestätigt\"])",
+          "pad": 6,
+          "label": "Aus Import",
+          "text": "Steht im Excel-Plan, ist aber noch nicht eingeteilt."
+        }
+      ]
+    }
+  ]
+}

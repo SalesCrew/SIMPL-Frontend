@@ -1,0 +1,73 @@
+{
+  "id": "2026-12-16-nespresso-nicht-zugeordnet",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34282",
+  "startPath": "http://127.0.0.1:34281/_fixture/login?as=admin&to=/admin/einsatzplan",
+  "expect": "Einsätze verteilen",
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-8",
+    "div.fixed.top-0.left-0 img"
+  ],
+  "shots": [
+    {
+      "title": "Klick auf „Nicht zugeordnet“",
+      "text": "Oben im Einsatzplan filtert „Nicht zugeordnet“ alle offenen Einsätze ohne Promotor. In der Liste steht dann bei jedem Einsatz „Noch kein Promotor“ oder, in Orange, wer dafür vorgesehen ist.",
+      "alt": "Einsatzplan mit Testdaten, Filter „Nicht zugeordnet“ aktiv: offene Einsätze ohne Promotor, teils mit vorgesehenem Namen in Orange",
+      "path": "/admin/einsatzplan",
+      "actions": [
+        {
+          "waitFor": "text=2026-12-17"
+        },
+        {
+          "click": "button[title^=\"Nur leere Einsätze\"]"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button[title^=\"Nur leere Einsätze\"]",
+          "pad": 4,
+          "label": "Filter",
+          "text": "Nur offene Einsätze ohne Promotor."
+        },
+        {
+          "selector": "[data-einsatz-id]:has-text(\"Noch kein Promotor\")",
+          "pad": 4,
+          "label": "Leerer Einsatz",
+          "text": "Hier ist noch niemand eingeteilt."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Wechsle in den Kalender",
+      "text": "Der Filter bleibt beim Wechsel in die Kalenderansicht aktiv. Jeder Tag zählt dann nur seine leeren Einsätze.",
+      "alt": "Kalenderansicht des Einsatzplans mit Filter „Nicht zugeordnet“: Tageskarten ab 17.12.2026 mit je einem offenen Einsatz",
+      "actions": [
+        {
+          "click": "button:has(svg.lucide-layout-grid)"
+        },
+        {
+          "wait": 1200
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button:has(svg.lucide-layout-list)",
+          "shape": "circle",
+          "label": "Ansicht",
+          "text": "Wechselt zwischen Liste und Kalender."
+        },
+        {
+          "selector": "div.grid.grid-cols-4 > div:has-text(\"17.12.2026\")",
+          "pad": 4,
+          "label": "Pro Tag",
+          "text": "Am 17.12. ist ein Einsatz noch leer."
+        }
+      ]
+    }
+  ]
+}

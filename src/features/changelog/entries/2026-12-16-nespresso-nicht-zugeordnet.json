@@ -1,0 +1,78 @@
+{
+  "publishedAt": "2026-12-16T10:55:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: „Nicht zugeordnet“ zeigt jetzt die leeren Einsätze",
+  "summary": "Im Einsatzplan filtert „Nicht zugeordnet“ jetzt alle offenen Einsätze, für die noch kein Promotor eingeteilt ist. Das klappt in der Liste und im Kalender, so siehst du sofort, was noch zu verplanen ist.",
+  "cardId": "ca3bd588-da07-4199-92df-d6e15b637c5e",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Der Filter hat nach Einsätzen ohne verknüpften Markt gesucht und nur in der Listenansicht gewirkt. Leere Einsätze hat er deshalb nicht gefunden."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "„Nicht zugeordnet“ zeigt nur Einsätze mit Status „Offen“, für die noch kein Promotor eingeteilt ist.",
+        "Der Filter gilt in der Liste und in der Kalenderansicht, die Zahlen über der Liste zählen mit.",
+        "Du kannst ihn mit Region, KW, Markt und den anderen Filtern kombinieren."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Klick auf „Nicht zugeordnet“, wähl bei Bedarf eine KW und verplane die Einsätze der Reihe nach. Wer schon vorgesehen ist, steht in Orange direkt beim Einsatz."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-16-nespresso-nicht-zugeordnet/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan mit Testdaten, Filter „Nicht zugeordnet“ aktiv: offene Einsätze ohne Promotor, teils mit vorgesehenem Namen in Orange",
+      "title": "Klick auf „Nicht zugeordnet“",
+      "text": "Oben im Einsatzplan filtert „Nicht zugeordnet“ alle offenen Einsätze ohne Promotor. In der Liste steht dann bei jedem Einsatz „Noch kein Promotor“ oder, in Orange, wer dafür vorgesehen ist.",
+      "annotations": [
+        {
+          "label": "Filter",
+          "text": "Nur offene Einsätze ohne Promotor."
+        },
+        {
+          "label": "Leerer Einsatz",
+          "text": "Hier ist noch niemand eingeteilt."
+        }
+      ],
+      "focus": {
+        "x": 0.075,
+        "y": 0.2136,
+        "w": 0.65,
+        "h": 0.2208
+      }
+    },
+    {
+      "image": "/changelog/2026-12-16-nespresso-nicht-zugeordnet/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Kalenderansicht des Einsatzplans mit Filter „Nicht zugeordnet“: Tageskarten ab 17.12.2026 mit je einem offenen Einsatz",
+      "title": "Wechsle in den Kalender",
+      "text": "Der Filter bleibt beim Wechsel in die Kalenderansicht aktiv. Jeder Tag zählt dann nur seine leeren Einsätze.",
+      "annotations": [
+        {
+          "label": "Ansicht",
+          "text": "Wechselt zwischen Liste und Kalender."
+        },
+        {
+          "label": "Pro Tag",
+          "text": "Am 17.12. ist ein Einsatz noch leer."
+        }
+      ],
+      "focus": {
+        "x": 0.075,
+        "y": 0.1645,
+        "w": 0.6548,
+        "h": 0.4477
+      }
+    }
+  ]
+}
