@@ -1,0 +1,76 @@
+{
+  "id": "2026-12-16-nespresso-marktliste",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34282",
+  "startPath": "http://127.0.0.1:34281/_fixture/marktliste?linked=1&to=/admin/einsatzplan",
+  "expect": "Einsätze verteilen",
+  "hide": [
+    "nextjs-portal",
+    "button.fixed.bottom-20.right-8",
+    "div.fixed.top-0.left-0 img"
+  ],
+  "shots": [
+    {
+      "title": "Öffne „Market“",
+      "text": "Oben im Einsatzplan listet der Filter „Market“ jeden Markt nur noch einmal, mit seinem Namen aus „Märkte“. Unterschiedliche Schreibweisen aus den Importen stehen nicht mehr als eigene Einträge da.",
+      "alt": "Einsatzplan mit Testdaten, Filter „Market“ geöffnet: ein Eintrag pro Markt, z. B. MediaMarkt Salzburg Alpenstraße und MediaMarkt SCS Water Plaza",
+      "path": "/admin/einsatzplan",
+      "actions": [
+        {
+          "waitFor": "[data-einsatz-id]"
+        },
+        {
+          "wait": 800
+        },
+        {
+          "click": "button:has-text(\"Market\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "div.absolute.w-80:has(button:has-text(\"Alle Markets\"))",
+          "pad": 4,
+          "label": "Ein Eintrag pro Markt",
+          "text": "Benannt wie in „Märkte“."
+        },
+        {
+          "selector": "button:has-text(\"MediaMarkt Salzburg Alpenstraße\")",
+          "pad": 2,
+          "label": "Alpenstraße",
+          "text": "Früher zweimal, mit „ss“ und mit „ß“."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Wähl einen Markt",
+      "text": "Ein Klick zeigt alle Einsätze dieses Markts, auch die, deren Ortsname im Import anders geschrieben war.",
+      "alt": "Einsatzplan mit Testdaten, Filter auf MediaMarkt Salzburg Alpenstraße: vier Einsätze, zwei mit „Alpenstraße“ und zwei mit „Alpenstrasse“ im Ortsnamen",
+      "actions": [
+        {
+          "click": "button:has-text(\"MediaMarkt Salzburg Alpenstraße\")"
+        },
+        {
+          "wait": 800
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "button:has-text(\"MediaMarkt Salzburg Alpenstraße\")",
+          "pad": 3,
+          "label": "Gewählter Markt",
+          "text": "Der Filter zeigt den Markt."
+        },
+        {
+          "selector": "[data-einsatz-id]:has-text(\"Alpenstrasse\")",
+          "pad": 3,
+          "label": "Andere Schreibweise",
+          "text": "Auch „Alpenstrasse“ ist dabei."
+        }
+      ]
+    }
+  ]
+}

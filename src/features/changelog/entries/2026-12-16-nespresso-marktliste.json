@@ -1,0 +1,79 @@
+{
+  "publishedAt": "2026-12-16T12:30:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: Der Filter „Market“ zeigt jeden Markt nur noch einmal",
+  "summary": "Im Einsatzplan steht jeder Markt im Filter „Market“ nur noch einmal, mit seinem Namen aus „Märkte“. Ein Klick zeigt alle Einsätze dieses Markts, egal wie er im Import geschrieben war.",
+  "cardId": "f19b91e7-3392-4646-a2c2-90ae3141ec9c",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Die Liste hat jede Schreibweise aus den Einsatzplan-Importen einzeln gezeigt, zum Beispiel „… 5020 - Alpenstrasse“ und „… 5020 - Alpenstraße“ oder „MediaMarkt SCS Water Plaza“ und „… 2334 - SCS Water Plaza“. Wer eine davon gewählt hat, hat die Einsätze der anderen Schreibweise nicht gesehen."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Pro Markt gibt es genau einen Eintrag, benannt wie in „Märkte“, zum Beispiel „MediaMarkt Salzburg Alpenstraße“. Die Liste hat jetzt 61 statt 71 Einträge.",
+        "Die Einsätze von Juli bis Dezember 2026 sind jetzt ihrem Markt zugeordnet, wie schon die Einsätze 2027. Drei falsch zugeordnete Einsätze (St. Pölten, Krems, Metro Graz) sind korrigiert.",
+        "Einsätze mit „7110“ im Ortsnamen gehören jetzt zu MediaMarkt Parndorf (7111).",
+        "Orte ohne eigenen Markt in „Märkte“, etwa die Elektrofachhandelstage oder Metro, stehen weiter mit ihrem Namen in der Liste."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Wähl unter „Market“ den Markt aus der Liste, dann siehst du alle seine Einsätze. Falls „7110“ nicht Parndorf ist, gib kurz Bescheid."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-16-nespresso-marktliste/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan mit Testdaten, Filter „Market“ geöffnet: ein Eintrag pro Markt, z. B. MediaMarkt Salzburg Alpenstraße und MediaMarkt SCS Water Plaza",
+      "title": "Öffne „Market“",
+      "text": "Oben im Einsatzplan listet der Filter „Market“ jeden Markt nur noch einmal, mit seinem Namen aus „Märkte“. Unterschiedliche Schreibweisen aus den Importen stehen nicht mehr als eigene Einträge da.",
+      "annotations": [
+        {
+          "label": "Ein Eintrag pro Markt",
+          "text": "Benannt wie in „Märkte“."
+        },
+        {
+          "label": "Alpenstraße",
+          "text": "Früher zweimal, mit „ss“ und mit „ß“."
+        }
+      ],
+      "focus": {
+        "x": 0.4442,
+        "y": 0.2522,
+        "w": 0.2278,
+        "h": 0.2533
+      }
+    },
+    {
+      "image": "/changelog/2026-12-16-nespresso-marktliste/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan mit Testdaten, Filter auf MediaMarkt Salzburg Alpenstraße: vier Einsätze, zwei mit „Alpenstraße“ und zwei mit „Alpenstrasse“ im Ortsnamen",
+      "title": "Wähl einen Markt",
+      "text": "Ein Klick zeigt alle Einsätze dieses Markts, auch die, deren Ortsname im Import anders geschrieben war.",
+      "annotations": [
+        {
+          "label": "Gewählter Markt",
+          "text": "Der Filter zeigt den Markt."
+        },
+        {
+          "label": "Andere Schreibweise",
+          "text": "Auch „Alpenstrasse“ ist dabei."
+        }
+      ],
+      "focus": {
+        "x": 0.0757,
+        "y": 0.2147,
+        "w": 0.6486,
+        "h": 0.3608
+      }
+    }
+  ]
+}
