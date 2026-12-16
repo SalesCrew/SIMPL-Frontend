@@ -1,0 +1,27 @@
+{
+  "publishedAt": "2026-12-16T10:20:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: Login klappt mit der neuen E-Mail-Adresse aus dem Profil",
+  "summary": "Ein Promotor konnte sich nicht mehr anmelden, weil er im Profil eine neue E-Mail-Adresse eingetragen hatte. Damit ändert sich auch seine Login-Adresse. Mit der neuen Adresse klappt der Login wieder.",
+  "cardId": "61ceb36a-79c7-49dd-9749-3b69b11916ed",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Der Promotor hat am 12. Dezember in seinem Profil eine neue E-Mail-Adresse eingetragen. Die App ändert damit auch die Adresse, mit der er sich anmeldet. Er hat es danach weiter mit der alten Adresse versucht, deshalb ging der Login nicht."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "In der App ändert sich nichts, es war kein Fehler.",
+        "Das Konto war nie gesperrt, und das Passwort ist gleich geblieben."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Kann sich ein Promotor nicht mehr anmelden, frag nach, ob er im Profil seine E-Mail geändert hat. Angemeldet wird immer mit der Adresse, die zuletzt im Profil steht. Passt das Passwort nicht, schickt „Passwort vergessen“ einen Link an genau diese Adresse."
+    }
+  ]
+}
