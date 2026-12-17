@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-17T14:22:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Mars Rover",
+  "title": "Mars Rover: Dreamies-Buchungen der Perfect-Store-Welle haben jetzt ihren Preis",
+  "summary": "Im Export der Perfect Store Distributions-Welle stand bei „Dreamies Snacks mit Huhn“ „Preis fehlt“. Die fünf Buchungen haben jetzt den Quartalspreis Q4 2026: 10,32 € pro VE.",
+  "cardId": "2da236d5-6124-4a6b-acc5-35a2df527125",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Eine Buchung übernimmt ihren Preis in dem Moment, in dem sie gespeichert wird. Die fünf Dreamies-Buchungen kamen vom 16. bis 19. November herein, als der Artikel in der Welle noch nicht mit dem Quartalskatalog verknüpft war und keinen Wellenpreis hatte. Deshalb blieben sie ohne Preis. Die anderen Artikel der Welle waren schon vorher gebucht und wurden bei der Preisprüfung am 12. November bepreist. Die Artikelnummer kam erst danach dazu, und damals wurden bestehende Buchungen dabei noch nicht nachträglich bepreist."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die fünf Dreamies-Buchungen haben den Preis aus Q4 2026: 10,32 € pro VE, also 1,72 € pro Stück, zusammen 51,60 €.",
+        "Im Export steht bei ihnen jetzt „Quartalspreis gespeichert“ statt „Preis fehlt“.",
+        "Alle anderen Buchungen und die Welle selbst bleiben unverändert."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Lege Artikel am besten schon vor den ersten Buchungen über die Artikelnummer aus dem Quartalskatalog an. Verknüpfst du einen Artikel erst später, bekommen seine bisherigen Buchungen seit 15. Dezember automatisch den Preis ihres Buchungsquartals. Was eine Buchung beim Speichern nicht hatte, zeigt der Export sonst als „Preis fehlt“."
+    }
+  ]
+}
