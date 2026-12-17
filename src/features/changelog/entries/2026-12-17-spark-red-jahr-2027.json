@@ -1,0 +1,123 @@
+{
+  "publishedAt": "2026-12-17T15:07:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Das neue RED-Jahr lässt sich wieder anlegen",
+  "summary": "2027 ließ sich nicht anlegen, weil 2026 noch einen 13. RED-Monat im Jänner 2027 hatte. 2026 endet jetzt am 03.01.2027, und der Kalender zeigt bei Überschneidungen, ab wann ein Jahr frühestens starten kann.",
+  "cardId": "b41e5221-a2a7-48a2-a168-92ab40739406",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Das RED-Jahr 2026 hatte 13 RED-Monate. Der 13. lief vom 04.01. bis 31.01.2027, genau dort, wo RED 01 von 2027 beginnt. Deshalb kam beim Anlegen nur „RED-Jahr konnte nicht erstellt werden.“"
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "2026 hat jetzt 12 RED-Monate. RED 12 reicht bis Sonntag, 03.01.2027, ab Montag, 04.01.2027 kann 2027 beginnen. RED 01 bis RED 12 von 2026 und alles, was darauf aufbaut, bleiben unverändert.",
+        "Überschneidet sich ein neues Jahr mit einem bestehenden, steht sofort da, mit welchem RED-Monat und ab wann das Jahr frühestens starten kann. „Erstellen“ ist dann gesperrt.",
+        "Ein neues Jahr ist mit 12 RED-Monaten und dem Start am Montag nach dem Vorjahr vorausgefüllt, für 2027 also ab 04.01.2027.",
+        "Auch andere Gründe, warum ein Jahr nicht gespeichert wird, siehst du jetzt, zum Beispiel „Dieses RED-Jahr existiert bereits.“"
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Leg 2027 vor dem 04.01.2027 an und klick danach beim neuen Jahr auf „Aktivieren“. Sonst gibt es ab dem 04.01.2027 keinen RED-Monat."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-17-spark-red-jahr-2027/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "RED-Monat Kalender in Coke Spark mit dem Jahr 2026 (12 RED-Monate) und markiertem Knopf „+“",
+      "title": "Öffne den RED-Monat Kalender",
+      "text": "Klick oben auf den aktuellen RED-Monat und dann auf „+“, um ein neues Jahr anzulegen.",
+      "annotations": [
+        {
+          "label": "Neues Jahr",
+          "text": "Öffnet das Formular für das nächste RED-Jahr."
+        },
+        {
+          "label": "2026",
+          "text": "Hat jetzt 12 RED-Monate, 2027 kann am 04.01.2027 beginnen."
+        }
+      ],
+      "focus": {
+        "x": 0.2576,
+        "y": 0.163,
+        "w": 0.4894,
+        "h": 0.1826
+      }
+    },
+    {
+      "image": "/changelog/2026-12-17-spark-red-jahr-2027/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Formular für 2027 mit Start 04.01.2027, Rhythmus 4/4/5, 12 Perioden und der Vorschau der RED-Monate",
+      "title": "Prüf die Vorschläge und klick „Erstellen“",
+      "text": "Start und Anzahl der RED-Monate sind schon passend vorausgefüllt: 2027 beginnt am Montag nach dem Ende von 2026 und hat 12 RED-Monate.",
+      "annotations": [
+        {
+          "label": "Vorschlag",
+          "text": "Der Montag nach dem Ende von 2026, dazu 12 RED-Monate."
+        },
+        {
+          "label": "Erstellen",
+          "text": "Legt 2027 als Entwurf an."
+        }
+      ],
+      "focus": {
+        "x": 0.3264,
+        "y": 0.1944,
+        "w": 0.416,
+        "h": 0.0678
+      }
+    },
+    {
+      "image": "/changelog/2026-12-17-spark-red-jahr-2027/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Rote Meldung „Überschneidet sich mit RED 12 / 2026 … frühestens am 04.01.2027“ und ausgegrauter Knopf „Erstellen“",
+      "title": "Bei Überschneidung siehst du den Grund",
+      "text": "Wählst du einen Start, der in ein bestehendes Jahr fällt, steht sofort da, mit welchem RED-Monat es sich überschneidet und ab wann das Jahr frühestens starten kann. „Erstellen“ bleibt so lange gesperrt.",
+      "annotations": [
+        {
+          "label": "Grund",
+          "text": "Nennt den RED-Monat und den frühesten Start."
+        },
+        {
+          "label": "Gesperrt",
+          "text": "Erst wieder aktiv, wenn sich nichts mehr überschneidet."
+        }
+      ],
+      "focus": {
+        "x": 0.2514,
+        "y": 0.1689,
+        "w": 0.4972,
+        "h": 0.1111
+      }
+    },
+    {
+      "image": "/changelog/2026-12-17-spark-red-jahr-2027/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Jahresliste mit 2027 als Entwurf und markiertem Knopf „Aktivieren“",
+      "title": "Klick beim neuen Jahr auf „Aktivieren“",
+      "text": "Ein neues Jahr ist zuerst ein Entwurf. Aktiviere es vor seinem ersten Tag, damit die App ab dann die neuen RED-Monate verwendet.",
+      "annotations": [
+        {
+          "label": "Aktivieren",
+          "text": "Macht den Entwurf 2027 zum gültigen RED-Jahr."
+        }
+      ],
+      "focus": {
+        "x": 0.2576,
+        "y": 0.24,
+        "w": 0.1569,
+        "h": 0.1178
+      }
+    }
+  ]
+}
