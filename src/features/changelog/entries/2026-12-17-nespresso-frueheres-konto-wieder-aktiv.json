@@ -1,0 +1,27 @@
+{
+  "publishedAt": "2026-12-17T10:05:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: Erneut angenommen, das frühere Promotor-Konto ist wieder aktiv",
+  "summary": "Bei einer Promotorin hieß es, die E-Mail gebe es schon, obwohl sie nirgends in der Liste stand. Ihr früheres Konto war gelöscht. Die Bewerbung wurde noch einmal angenommen, das Konto ist seit 16. Dezember wieder aktiv.",
+  "cardId": "6cdd7802-277f-4000-a455-48d9bd89943c",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Die Promotorin war im Oktober schon einmal im Team und wurde danach gelöscht. Konto und E-Mail bleiben dabei im Hintergrund erhalten. Bei ihrer neuen Bewerbung am 14. Dezember scheiterte „Erstellen“ deshalb mit der Meldung, die E-Mail sei schon registriert. Der Fehler wurde noch am selben Tag behoben, ihre Bewerbung war danach aber noch nicht wieder angenommen worden."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Bewerbung wurde am 16. Dezember noch einmal angenommen. Das frühere Konto ist wieder aktiv, mit neuem Passwort.",
+        "In der App wurde dafür nichts mehr geändert. Es war derselbe Fall wie in „Nespresso: Gelöschte Promotoren kannst du wieder annehmen“ vom 14. Dezember."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Kommt bei „Erstellen“ die Meldung, dass es die E-Mail schon gibt, lade die Seite neu und nimm die Bewerbung unter „Bewerber“ noch einmal an, mit derselben E-Mail. War die Person früher gelöscht, wird ihr Konto wieder aktiv. Steht ein Name in der Meldung, gibt es schon ein aktives Konto mit dieser E-Mail."
+    }
+  ]
+}
