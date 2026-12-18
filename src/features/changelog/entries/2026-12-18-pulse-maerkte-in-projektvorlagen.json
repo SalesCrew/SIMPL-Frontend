@@ -1,0 +1,118 @@
+{
+  "publishedAt": "2026-12-18T11:45:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Ein Kunde, viele Märkte – die Marktadresse steht in der Projektvorlage",
+  "summary": "Du legst OBI nur einmal als Kunden an und je Markt eine Projektvorlage. Die Vorlage hat Adresse, UID und Debitor des Markts, und jede Rechnung daraus geht an diesen Markt.",
+  "cardId": "d8eb4d93-4fff-4b9b-8618-b600b5194508",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Ein Kunde pro Unternehmen reicht. Märkte brauchen keinen eigenen Kundeneintrag.",
+        "Im Reiter „Rechnungsdaten“ einer Projektvorlage überschreibst du Adresse, UID, Debitor und Zahlungsziel für den Markt. „Angepasst“ zeigt, dass die Vorlage vom Kunden abweicht; „Aus Kundenstamm übernehmen“ setzt sie zurück.",
+        "Rechnungen und Stammdaten nutzen dieselbe Kundenliste. Live gilt das, sobald die Stammdaten mit echten Daten laufen; bis dahin arbeiten sie mit Testdaten."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Für einen neuen Markt legst du beim bestehenden Kunden eine Projektvorlage an, keinen neuen Kunden."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-18-pulse-maerkte-in-projektvorlagen/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Dialog Neue Projektvorlage mit Kunde OBI und Vorlagenname OBI Wien Stadlau",
+      "title": "Leg je Markt eine Projektvorlage an",
+      "text": "Unter „Projektvorlagen“ → „Neue Vorlage“ wählst du OBI als Kunden und gibst der Vorlage den Namen des Markts. Den Kunden OBI gibt es dabei nur einmal.",
+      "annotations": [
+        {
+          "label": "Kunde",
+          "text": "OBI, für alle Märkte derselbe Kunde."
+        },
+        {
+          "label": "Markt",
+          "text": "Der Name des Markts, z. B. „OBI Wien Stadlau“."
+        }
+      ],
+      "focus": {
+        "x": 0.4792,
+        "y": 0.1211,
+        "w": 0.5028,
+        "h": 0.0869
+      }
+    },
+    {
+      "image": "/changelog/2026-12-18-pulse-maerkte-in-projektvorlagen/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Reiter Rechnungsdaten der Projektvorlage mit Hinweis Angepasst und Marktadresse",
+      "title": "Trag die Adresse des Markts ein",
+      "text": "Im Reiter „Rechnungsdaten“ stehen zuerst die Daten von OBI. Überschreib sie mit Adresse, UID und Debitor des Markts. Das gilt nur für diese Vorlage, der Kunde OBI bleibt unverändert. Danach „Vorlage speichern“.",
+      "annotations": [
+        {
+          "label": "Angepasst",
+          "text": "Die Vorlage weicht vom Kunden ab."
+        },
+        {
+          "label": "Marktadresse",
+          "text": "Steht auf jeder Rechnung aus dieser Vorlage."
+        }
+      ],
+      "focus": {
+        "x": 0.4792,
+        "y": 0.4538,
+        "w": 0.5028,
+        "h": 0.4114
+      }
+    },
+    {
+      "image": "/changelog/2026-12-18-pulse-maerkte-in-projektvorlagen/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Dialog Neue Rechnung mit Kunde OBI und offener Vorlagenauswahl mit zwei OBI-Vorlagen",
+      "title": "Wähl den Markt bei der Rechnung",
+      "text": "Bei „Neue Rechnung“ wählst du OBI und dann die Vorlage des Markts. Unter OBI stehen alle Märkte zur Auswahl.",
+      "annotations": [
+        {
+          "label": "Kunde",
+          "text": "Einmal OBI."
+        },
+        {
+          "label": "Märkte",
+          "text": "Eine Vorlage je Markt."
+        }
+      ],
+      "focus": {
+        "x": 0.3361,
+        "y": 0.2956,
+        "w": 0.3278,
+        "h": 0.2528
+      }
+    },
+    {
+      "image": "/changelog/2026-12-18-pulse-maerkte-in-projektvorlagen/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE-Testumgebung, Rechnungsentwurf OBI Wien Stadlau mit Rechnungsempfänger Marktstraße 7, 1220 Wien, aus Projektvorlage",
+      "title": "Die Rechnung geht an den Markt",
+      "text": "Der Entwurf übernimmt die Marktadresse aus der Vorlage als Rechnungsempfänger.",
+      "annotations": [
+        {
+          "label": "Empfänger",
+          "text": "Marktadresse, „Aus Projektvorlage“."
+        }
+      ],
+      "focus": {
+        "x": 0.2,
+        "y": 0.3537,
+        "w": 0.2542,
+        "h": 0.2347
+      }
+    }
+  ]
+}

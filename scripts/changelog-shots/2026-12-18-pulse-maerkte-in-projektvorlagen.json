@@ -1,0 +1,196 @@
+{
+  "id": "2026-12-18-pulse-maerkte-in-projektvorlagen",
+  "app": "PULSE",
+  "baseUrl": "http://127.0.0.1:5192",
+  "startPath": "/?company=merch",
+  "expect": "Stammdaten",
+  "hide": [
+    ".toast"
+  ],
+  "shots": [
+    {
+      "title": "Leg je Markt eine Projektvorlage an",
+      "text": "Unter „Projektvorlagen“ → „Neue Vorlage“ wählst du OBI als Kunden und gibst der Vorlage den Namen des Markts. Den Kunden OBI gibt es dabei nur einmal.",
+      "alt": "PULSE-Testumgebung, Dialog Neue Projektvorlage mit Kunde OBI und Vorlagenname OBI Wien Stadlau",
+      "path": "/?view=templates&company=merch",
+      "actions": [
+        {
+          "click": "button:has-text(\"Neue Vorlage\")"
+        },
+        {
+          "waitFor": ".project-modal"
+        },
+        {
+          "click": "role=combobox[name=\"Vorlagenkunde\"]"
+        },
+        {
+          "click": "role=option[name=\"OBI Bau- und Heimwerkermärkte GmbH\"]"
+        },
+        {
+          "fill": [
+            ".project-modal label.field:has(> span:text-is(\"Name der Vorlage *\")) input",
+            "OBI Wien Stadlau"
+          ]
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".project-modal label.field:has(> span:text-is(\"Kunde\"))",
+          "pad": 10,
+          "label": "Kunde",
+          "text": "OBI, für alle Märkte derselbe Kunde."
+        },
+        {
+          "selector": ".project-modal label.field:has(> span:text-is(\"Name der Vorlage *\"))",
+          "pad": 10,
+          "label": "Markt",
+          "text": "Der Name des Markts, z. B. „OBI Wien Stadlau“."
+        }
+      ]
+    },
+    {
+      "title": "Trag die Adresse des Markts ein",
+      "text": "Im Reiter „Rechnungsdaten“ stehen zuerst die Daten von OBI. Überschreib sie mit Adresse, UID und Debitor des Markts. Das gilt nur für diese Vorlage, der Kunde OBI bleibt unverändert. Danach „Vorlage speichern“.",
+      "alt": "PULSE-Testumgebung, Reiter Rechnungsdaten der Projektvorlage mit Hinweis Angepasst und Marktadresse",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=tab[name=/Rechnungsdaten/]"
+        },
+        {
+          "fill": [
+            ".project-modal label.field:has(> span:text-is(\"Straße und Hausnummer *\")) input",
+            "Marktstraße 7"
+          ]
+        },
+        {
+          "fill": [
+            ".project-modal label.field:has(> span:text-is(\"PLZ *\")) input",
+            "1220"
+          ]
+        },
+        {
+          "fill": [
+            ".project-modal label.field:has(> span:text-is(\"Ort *\")) input",
+            "Wien"
+          ]
+        },
+        {
+          "scrollIntoView": ".project-modal label.field:has(> span:text-is(\"Ort *\"))"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".data-adjusted",
+          "pad": 5,
+          "label": "Angepasst",
+          "text": "Die Vorlage weicht vom Kunden ab."
+        },
+        {
+          "selectors": [
+            ".project-modal label.field:has(> span:text-is(\"Straße und Hausnummer *\"))",
+            ".project-modal label.field:has(> span:text-is(\"Ort *\"))"
+          ],
+          "pad": 10,
+          "label": "Marktadresse",
+          "text": "Steht auf jeder Rechnung aus dieser Vorlage."
+        }
+      ]
+    },
+    {
+      "title": "Wähl den Markt bei der Rechnung",
+      "text": "Bei „Neue Rechnung“ wählst du OBI und dann die Vorlage des Markts. Unter OBI stehen alle Märkte zur Auswahl.",
+      "alt": "PULSE-Testumgebung, Dialog Neue Rechnung mit Kunde OBI und offener Vorlagenauswahl mit zwei OBI-Vorlagen",
+      "actions": [
+        {
+          "click": ".project-modal button:has-text(\"Vorlage speichern\")"
+        },
+        {
+          "wait": 1200
+        },
+        {
+          "click": "button.nav-item:has-text(\"Rechnungen\")"
+        },
+        {
+          "waitFor": ".page-summary"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "button:has-text(\"Neue Rechnung\")"
+        },
+        {
+          "waitFor": "role=combobox[name=\"Kunde\"]"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "click": "role=combobox[name=\"Kunde\"]"
+        },
+        {
+          "click": "role=option[name=\"OBI Bau- und Heimwerkermärkte GmbH\"]"
+        },
+        {
+          "click": "role=combobox[name=\"Projektvorlage\"]"
+        },
+        {
+          "waitFor": "role=option[name=\"OBI Wien Stadlau\"]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "[role=dialog] label.field:has(button[role=combobox][aria-label=\"Kunde\"])",
+          "pad": 10,
+          "label": "Kunde",
+          "text": "Einmal OBI."
+        },
+        {
+          "selector": "[role=listbox]",
+          "pad": 2,
+          "label": "Märkte",
+          "text": "Eine Vorlage je Markt."
+        }
+      ],
+      "continue": true
+    },
+    {
+      "title": "Die Rechnung geht an den Markt",
+      "text": "Der Entwurf übernimmt die Marktadresse aus der Vorlage als Rechnungsempfänger.",
+      "alt": "PULSE-Testumgebung, Rechnungsentwurf OBI Wien Stadlau mit Rechnungsempfänger Marktstraße 7, 1220 Wien, aus Projektvorlage",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=option[name=\"OBI Wien Stadlau\"]"
+        },
+        {
+          "click": "button:has-text(\"Entwurf anlegen\")"
+        },
+        {
+          "waitFor": ".recipient"
+        },
+        {
+          "wait": 3500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".recipient",
+          "pad": 4,
+          "label": "Empfänger",
+          "text": "Marktadresse, „Aus Projektvorlage“."
+        }
+      ]
+    }
+  ]
+}
