@@ -1,6 +1,7 @@
 import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Sparkles, Star, Sunrise, Type } from "lucide-react";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { LETTER } from "./letter";
+import { SimplSignature } from "./SimplSignature";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
 import type { StoryPage } from "./Player";
 import type { Award, AwardIcon, Project, ProjectStage, Side, WrappedStats } from "./types";
@@ -316,6 +317,16 @@ export function buildPages(s: WrappedStats): StoryPage[] {
           <Say as="h2" className="wr-say-big" delay={0.3} text="Frohe **Weihnachten**" />
           <Say className="wr-xmas-sub" delay={0.9} text="und einen guten **Rutsch!**" />
           <CardTree />
+        </div>
+      ),
+    },
+    {
+      // The signature: the SIMPL logo builds itself once, like the end of a commercial, then the outro.
+      key: "sign", scene: "sign", duration: 5200, label: `SIMPL Wrapped ${s.year}.`,
+      render: () => (
+        <div className="wr-p wr-center wr-brand">
+          <SimplSignature delay={0.5} label="SIMPL" />
+          <Rise className="wr-brand-sub" delay={2.75}>Wrapped {s.year}</Rise>
         </div>
       ),
     },

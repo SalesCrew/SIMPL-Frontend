@@ -875,6 +875,19 @@
 
 /* ---------- Christmas ---------- */
 .wr-xmas > :not(.wr-snow) { position: relative; }
+
+/* ---------- Signature: the SIMPL logo alone, centred, a quiet line once it rests ---------- */
+.wr-brand { align-items: center; gap: 6cqw; padding-bottom: 4cqw; }
+.wr-brand .simpl-signature { --sig-width: 62cqw; }
+.wr-brand-sub {
+  font-size: max(11px, 2.9cqw);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #ffffff80;
+  /* The tracking adds space after the last letter too; this keeps the word optically centred. */
+  margin-right: -0.34em;
+}
 .wr-xmas-sub { margin-top: 1cqw; font-size: 7.4cqw; }
 .wr-snow { position: absolute; inset: calc(-78px - 3cqh) -7cqw -7cqw; overflow: hidden; pointer-events: none; }
 .wr-snow i {

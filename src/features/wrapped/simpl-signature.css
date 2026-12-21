@@ -1,0 +1,69 @@
+/* SIMPL signature: the brand sting for the end of a story.
+   The logo appears with its middle card pulled out. The card slides into its slot, and its momentum
+   carries the logo aside while the name follows it in. About 2.3 seconds, then it rests on the standard logo.
+
+   Base styles are the final frame; each animation only says where a part comes from (fill both).
+   So with animations off (reduced motion, `animation: none`) the finished logo simply stands there,
+   and an ancestor's `animation-play-state: paused` freezes it mid-move. All timing lives here, none in JS.
+
+   Lengths inside the keyframes are SVG user units (the mark is drawn on a 500 unit grid), so the motion
+   scales with the logo at any size. Only transform and opacity are animated. */
+.simpl-signature {
+  --sig-strong: #45c28f; /* the two outer blocks */
+  --sig-soft: #8fe0b9;   /* the card in the middle */
+  --sig-ink: #fff;       /* the name */
+  --sig-delay: 0s;       /* wait before the first move; needs a unit */
+  display: inline-block;
+  width: var(--sig-width, 9em);
+  line-height: 0;
+  vertical-align: middle;
+}
+/* The standard logo colours, for light backgrounds. */
+.simpl-signature[data-on="light"] {
+  --sig-strong: #2c4734;
+  --sig-soft: #b5caa1;
+  --sig-ink: #263d31;
+}
+.simpl-signature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The box is the finished logo. On its way in, the name reaches up to a sixth of the width past the
+     right edge, so keep that much room free there (nothing ever leaves on the other three sides). */
+  overflow: visible;
+}
+
+/* 0.00s  The three blocks arrive together, the card still pulled out of its slot: the logo, one move from done. */
+.sig-mark {
+  fill: var(--sig-strong);
+  transform-origin: 246.2px 250.1px;
+  animation: sig-mark 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay) both;
+}
+/* 0.45s  The card sets off along the slot and speeds up all the way (t squared). It docks at 1.05s, at full speed. */
+.sig-card {
+  fill: var(--sig-soft);
+  animation: sig-card 0.6s cubic-bezier(0.333, 0, 0.667, 0.333) calc(var(--sig-delay) + 0.45s) both;
+}
+/* 1.05s  The key beat. The whole logo takes over exactly the speed the card arrives with and coasts to rest
+          (cubic out). The two moves are tuned to each other: 2 * 340 / 0.6s = 3 * 465 / 1.23s. */
+.sig-lockup {
+  animation: sig-push 1.23s cubic-bezier(0.333, 1, 0.667, 1) calc(var(--sig-delay) + 1.05s) both;
+}
+/* 1.11s  The name rides along: one letter after the other, each closing up from behind. */
+.sig-name { fill: var(--sig-ink); }
+.sig-letter {
+  animation: sig-letter 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sig-delay) + 1.11s + var(--sig-i, 0) * 0.07s) both;
+}
+.sig-letter:nth-child(2) { --sig-i: 1; }
+.sig-letter:nth-child(3) { --sig-i: 2; }
+.sig-letter:nth-child(4) { --sig-i: 3; }
+.sig-letter:nth-child(5) { --sig-i: 4; }
+
+@keyframes sig-mark { from { opacity: 0; transform: scale(0.9); } }
+@keyframes sig-card { from { transform: translate(323.8px, 103.6px); } } /* 340 units back along the slot, which runs at 17.7 degrees */
+@keyframes sig-push { from { transform: translateX(465px); } } /* puts the pulled-apart mark in the middle of the box */
+@keyframes sig-letter { from { opacity: 0; transform: translateX(56px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .simpl-signature * { animation: none !important; }
+}

@@ -4,7 +4,7 @@
  */
 export type SceneKey =
   | "cover" | "total" | "months" | "people" | "week" | "clock" | "read" | "done"
-  | "records" | "word" | "text" | "talk" | "awards" | "awards2" | "origin" | "letter" | "xmas" | "outro" | "projects";
+  | "records" | "word" | "text" | "talk" | "awards" | "awards2" | "origin" | "letter" | "xmas" | "sign" | "outro" | "projects";
 
 type Field = { color: string; x: string; y: string; scale: number };
 export type Scene = { bg: string; fields: [Field, Field, Field] };
@@ -29,5 +29,7 @@ export const SCENES: Record<SceneKey, Scene> = {
   letter: { bg: "#150b10", fields: [f("#a46171", "-30%", "-36%", 1.1), f("#f0cf7a", "42%", "34%", 0.45), f("#33765b", "-12%", "74%", 0.95)] },
   projects: { bg: "#0a1a22", fields: [f("#3a6ea5", "-32%", "-38%", 1.05), f("#45c28f", "40%", "62%", 0.95), f("#e0b85c", "46%", "-16%", 0.4)] },
   xmas: { bg: "#06140e", fields: [f("#a8323e", "-34%", "-38%", 0.95), f("#f0cf7a", "40%", "-6%", 0.42), f("#2f8a63", "-6%", "70%", 1.15)] },
+  /** The brand sting: quiet, almost black green, so only the logo moves. */
+  sign: { bg: "#03100b", fields: [f("#1d5a42", "-28%", "-34%", 0.9), f("#1f6b4c", "40%", "50%", 0.4), f("#0f3d2b", "8%", "70%", 1.05)] },
   outro: { bg: "#0d2b1f", fields: [f("#3f9a6e", "-34%", "-40%", 1.15), f("#e0b85c", "46%", "-22%", 0.55), f("#a46171", "-30%", "80%", 0.8)] },
 };

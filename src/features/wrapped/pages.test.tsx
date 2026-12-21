@@ -39,7 +39,7 @@ describe("SIMPL Wrapped", () => {
     const pages = render(stats);
     expect(pages.map((p) => p.key)).toEqual([
       "cover", "total", "months", "projects", "people", "week", "clock", "read", "done", "records",
-      "word", "text", "talk", "awards-0", "origin", "letter", "xmas", "outro",
+      "word", "text", "talk", "awards-0", "origin", "letter", "xmas", "sign", "outro",
     ]);
     const text = (key: string) => pages.find((p) => p.key === key)!.html;
     expect(text("months")).toContain("April");
@@ -56,6 +56,8 @@ describe("SIMPL Wrapped", () => {
     expect(text("outro")).toContain("Projekte");
     expect(text("xmas")).toContain("Weihnachten");
     expect(text("xmas")).toContain("Rutsch!");
+    expect(text("sign")).toContain('aria-label="SIMPL"'); // the logo sting, between Christmas and the outro
+    expect(text("sign")).toContain("Wrapped 2030");
     expect(text("awards-0")).toContain("lucide-sparkles"); // the spark icon renders, not an empty circle
     for (const p of pages) {
       expect(p.label.length).toBeGreaterThan(10);
