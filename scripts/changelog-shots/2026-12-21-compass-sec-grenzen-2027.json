@@ -1,0 +1,110 @@
+{
+  "id": "2026-12-21-compass-sec-grenzen-2027",
+  "app": "Samsung Compass",
+  "baseUrl": "http://127.0.0.1:4324",
+  "startPath": "/phone-local?frame=1&view=rules",
+  "expect": "Abschluss September 2026",
+  "hide": [
+    "nextjs-portal"
+  ],
+  "shots": [
+    {
+      "title": "Die Info kündigt die neuen Grenzen an",
+      "text": "Tipp bei „Punkte & SEC-Level“ auf das ⓘ. Bis Dezember 2026 stehen dort die bisherigen Grenzen und darunter der Hinweis „Neu ab Jänner 2027“.\n\nAb dem Jänner-Abschluss 2027 zeigt die Info die neuen Grenzen und erinnert an die alten.",
+      "alt": "Zwei SEC-Handyansichten mit Demo-Daten: links die Info zu Jahrespunkten für September 2026 mit SEC 0–20, SEC+ 21–31, SEC Pro ab 32 und dem Hinweis Neu ab Jänner 2027, rechts für Jänner 2027 mit SEC 0–19, SEC+ 20–29, SEC Pro ab 30",
+      "path": "/phone-local?frame=1&view=rules",
+      "actions": [
+        {
+          "waitFor": "iframe[data-phone=\"1\"]"
+        },
+        {
+          "wait": 7000
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 311,
+            "y": 557,
+            "w": 331,
+            "h": 130
+          },
+          "pad": 4,
+          "label": "Bis Dezember 2026",
+          "text": "SEC 0–20, SEC+ 21–31, SEC Pro ab 32."
+        },
+        {
+          "rect": {
+            "x": 311,
+            "y": 697,
+            "w": 331,
+            "h": 113
+          },
+          "pad": 4,
+          "label": "Hinweis",
+          "text": "Kündigt die Grenzen ab Jänner 2027 an."
+        },
+        {
+          "rect": {
+            "x": 797,
+            "y": 557,
+            "w": 331,
+            "h": 130
+          },
+          "pad": 4,
+          "label": "Ab Jänner 2027",
+          "text": "SEC 0–19, SEC+ 20–29, SEC Pro ab 30."
+        }
+      ]
+    },
+    {
+      "title": "Gleiche Punkte, anderer Monat",
+      "text": "Die Punkte-Karte rechnet mit den Grenzen des gewählten Monats. Im Beispiel mit Demo-Daten sind 30 Punkte im September 2026 SEC+ und im Jänner 2027 SEC Pro.",
+      "alt": "Zwei SEC-Handyansichten mit Demo-Daten: links Punkte & SEC-Level für September 2026 mit 30 von 36 Punkten und SEC+, rechts für Jänner 2027 mit 30 von 36 Punkten und SEC Pro, darunter die Leiste SEC 19, SEC+ 20, SEC Pro 30",
+      "path": "/phone-local?frame=1&view=card",
+      "actions": [
+        {
+          "waitFor": "iframe[data-phone=\"1\"]"
+        },
+        {
+          "wait": 7000
+        }
+      ],
+      "annotations": [
+        {
+          "rect": {
+            "x": 382,
+            "y": 352,
+            "w": 176,
+            "h": 176
+          },
+          "pad": 3,
+          "label": "September 2026",
+          "text": "30 Punkte ergeben SEC+."
+        },
+        {
+          "rect": {
+            "x": 868,
+            "y": 352,
+            "w": 176,
+            "h": 176
+          },
+          "pad": 3,
+          "label": "Jänner 2027",
+          "text": "Dieselben 30 Punkte ergeben SEC Pro."
+        },
+        {
+          "rect": {
+            "x": 815,
+            "y": 540,
+            "w": 296,
+            "h": 40
+          },
+          "pad": 5,
+          "label": "Leiste",
+          "text": "Zeigt die Grenzen des gewählten Monats."
+        }
+      ]
+    }
+  ]
+}
