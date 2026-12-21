@@ -1,0 +1,99 @@
+{
+  "publishedAt": "2026-12-21T15:38:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Kühlerkampagne findet Märkte auch über die Equip.-Nr.",
+  "summary": "Hat ein Markt nach einem Pächterwechsel eine neue Stammnr, findet der Kampagnen-Assistent ihn jetzt über die Equip.-Nr. des Kühlers. Kühler an inaktiven Märkten bleiben bewusst offen.",
+  "cardId": "803f2ef8-1c17-4c6b-bbd6-9ee910370e23",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Findet die Stammnr genau einen Markt, gilt weiterhin dieser Markt. Die Equip.-Nr. hilft nur, wenn die Stammnr keinen oder keinen eindeutigen Markt findet.",
+        "Zeilen ohne Stammnr, aber mit Equip.-Nr., werden nicht mehr übersprungen.",
+        "Inaktive Märkte werden nie automatisch zugeordnet. Solche Zeilen bleiben offen, damit du sie selbst zuordnest oder ignorierst.",
+        "Beim Erweitern einer bestehenden Kampagne zählt weiterhin nur die Stammnr."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Trag beim nächsten Import der Kühlerinventur einfach zusätzlich die Spalte mit der Equip.-Nr. ein. Sonst ändert sich für dich nichts."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-21-spark-kuehler-equip-nr/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Schritt „Märkte“ einer neuen Kühlerinventur-Kampagne mit Testdaten: Excel-Vorschau und Spaltenzuweisung mit Stammnr A, Mitarbeiter E und Equip.-Nr. D",
+      "title": "Trag die Spalte mit der Equip.-Nr. ein",
+      "text": "Leg unter „FB Management“ mit „Neue Kampagne“ eine „Kühlerinventur“ an und lade im Schritt „Märkte“ deine Excel-Liste hoch. In der Spaltenzuweisung gibt es jetzt das Feld „Equip.-Nr.“. Trag dort den Buchstaben der Spalte „internal_id = Equip. Nr.“ ein.\n\nDas Feld ist freiwillig. Ohne Equip.-Nr. sucht Coke Spark die Märkte wie bisher nur über die Stammnr.",
+      "annotations": [
+        {
+          "label": "Equip.-Nr.",
+          "text": "Neues, freiwilliges Feld: Buchstabe der Spalte mit der Equip.-Nr."
+        },
+        {
+          "label": "Spalte D",
+          "text": "In der Kühlerinventur-Liste heißt sie „internal_id = Equip. Nr.“."
+        }
+      ],
+      "focus": {
+        "x": 0.4792,
+        "y": 0.2672,
+        "w": 0.4708,
+        "h": 0.268
+      }
+    },
+    {
+      "image": "/changelog/2026-12-21-spark-kuehler-equip-nr/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Ergebnis des Imports mit Testdaten: Match 4, davon über Equip.-Nr. 3, und zwei offene Zeilen",
+      "title": "Prüf, was über die Equip.-Nr. gefunden wurde",
+      "text": "Nach „Importieren“ sucht Coke Spark für jede Zeile ohne passenden Markt den Markt, an dem der Kühler hängt. Oben steht, wie viele Märkte so dazugekommen sind.\n\nHängt der Kühler an einem inaktiven Markt oder ist die Nummer unbekannt, bleibt die Zeile offen. Ordne sie dann im Feld daneben selbst zu oder ignoriere sie.",
+      "annotations": [
+        {
+          "label": "Über Equip.-Nr.",
+          "text": "Die letzte Zahl zeigt, wie viele Märkte über den Kühler gefunden wurden."
+        },
+        {
+          "label": "Bleibt offen",
+          "text": "Kühler an inaktivem Markt oder unbekannte Nummer: selbst zuordnen oder ignorieren."
+        }
+      ],
+      "focus": {
+        "x": 0.2465,
+        "y": 0.1244,
+        "w": 0.7111,
+        "h": 0.2761
+      }
+    },
+    {
+      "image": "/changelog/2026-12-21-spark-kuehler-equip-nr/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Übersicht einer neuen Kühlerinventur-Kampagne mit Testdaten: Matcher Ergebnis mit 4 zugeordneten Märkten, davon 3 über Equip.-Nr.",
+      "title": "Erstell die Kampagne",
+      "text": "In der Übersicht siehst du unter „Matcher Ergebnis“ noch einmal, wie viele Märkte über die Equip.-Nr. dazugekommen sind. „Kampagne erstellen“ wird erst aktiv, wenn die Suche fertig ist und keine Zeile mehr offen ist.",
+      "annotations": [
+        {
+          "label": "Ergebnis",
+          "text": "Zugeordnete Märkte, davon über die Equip.-Nr."
+        },
+        {
+          "label": "Erstellen",
+          "text": "Aktiv, sobald alles zugeordnet ist."
+        }
+      ],
+      "focus": {
+        "x": 0.2222,
+        "y": 0.8044,
+        "w": 0.7611,
+        "h": 0.17
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@
 // product ("app" in the spec) the start page ("/" or the spec's "startPath") must show the spec's "expect" text.
 // Spec format: docs/CHANGELOG_ENTRIES.md → "Screenshot spec".
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 
@@ -36,6 +36,7 @@ const viewport = spec.viewport ?? { width: 1440, height: 900 };
 const scale = spec.scale ?? 2;
 const quality = spec.quality ?? 84;
 const MARKER = 13; // number badge radius in CSS px
+const MARKER_CORNERS = ["top-left", "top-right", "bottom-left", "bottom-right"];
 
 const outDir = join(root, "public", "changelog", id);
 const browser = await chromium.launch({ channel: process.env.CHANGELOG_CHROME_CHANNEL ?? "chrome", headless: true });
@@ -112,7 +113,17 @@ async function run(page, action) {
   if (action.waitFor) return page.locator(action.waitFor).first().waitFor({ state: "visible" });
   if (action.wait) return page.waitForTimeout(action.wait);
   if (action.scrollIntoView) return page.locator(action.scrollIntoView).first().scrollIntoViewIfNeeded();
+  if (action.upload) return page.locator(action.upload[0]).first().setInputFiles(fixtureFile(action.upload[1]));
   throw new Error(`Unknown action ${JSON.stringify(action)}`);
+}
+
+/** Upload files must be synthetic test files kept in scripts/changelog-shots/fixtures/. */
+function fixtureFile(name) {
+  const fixtures = join(root, "scripts", "changelog-shots", "fixtures");
+  const file = resolve(fixtures, String(name ?? ""));
+  if (!file.startsWith(fixtures + sep) || !existsSync(file))
+    throw new Error(`Upload files must exist in scripts/changelog-shots/fixtures/, not "${name}".`);
+  return file;
 }
 
 /** Union of the selected elements (or a CSS-pixel rect), padded, in CSS pixels. */
@@ -148,7 +159,9 @@ async function measure(page, annotation) {
   const top = Math.max(inset, y);
   const right = Math.min(viewport.width - inset, x + w);
   const bottom = Math.min(viewport.height - inset, y + h);
-  return { shape, x: left, y: top, w: right - left, h: bottom - top, label: annotation.label, text: annotation.text };
+  const corner = annotation.marker;
+  if (corner && !MARKER_CORNERS.includes(corner)) throw new Error(`"marker" must be one of ${MARKER_CORNERS.join(", ")}`);
+  return { shape, x: left, y: top, w: right - left, h: bottom - top, label: annotation.label, text: annotation.text, corner };
 }
 
 /** Puts each number on its marking (box: a corner, circle: a point on the ellipse) without overlapping. */
@@ -170,6 +183,8 @@ function placeMarkers(marks) {
             { x, y: y + h },
             { x: x + w, y: y + h },
           ];
+    // "marker": "top-right" etc. moves the number to that corner of a box when the default corner would cover text.
+    if (mark.shape !== "circle" && mark.corner) candidates.unshift(candidates.splice(MARKER_CORNERS.indexOf(mark.corner), 1)[0]);
     const options = candidates.map((point) => ({ x: clampX(point.x), y: clampY(point.y) }));
     const free = options.find((point) => placed.every((other) => Math.hypot(point.x - other.x, point.y - other.y) >= MARKER * 2 + 6));
     mark.marker = free ?? options[0];

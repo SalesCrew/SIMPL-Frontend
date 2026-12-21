@@ -69,7 +69,7 @@ node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write
       "title": "…", "text": "…", "alt": "…",
       "path": "/",                            // optional; each shot starts from a fresh demo …
       "continue": true,                       // … unless it continues the previous shot's page
-      "actions": [                            // click | hover | fill:[sel,value] | press | waitFor | wait | scrollIntoView
+      "actions": [                            // click | hover | fill:[sel,value] | press | waitFor | wait | scrollIntoView | upload:[sel,file]
         { "click": "role=heading[name=\"Dashboard – Mitbewerb\"] >> role=button" },
         { "waitFor": ".urgent-popover" }
       ],
@@ -77,13 +77,14 @@ node scripts/changelog-shot.mjs scripts/changelog-shots/<id>.json --write
         { "selector": ".urgent-quick-actions", "label": "…", "text": "…" },
         { "selector": ".urgent-tag-trigger", "shape": "circle", "pad": 6, "label": "…" },
         { "selectors": [".a", ".b"], "label": "…" },          // union of several elements
-        { "rect": { "x": 100, "y": 80, "w": 300, "h": 120 }, "label": "…" } // CSS px
+        { "rect": { "x": 100, "y": 80, "w": 300, "h": 120 }, "label": "…" }, // CSS px
+        { "selector": ".summary-line", "marker": "top-right", "label": "…" } // number in another box corner (top-left default) when it would cover text
       ]
     }
   ]
 }
 ```
 
-Selectors are Playwright selectors (CSS, `role=…`, `>> nth=0`). Circles enclose the element's corners plus padding; use them only for small, roughly square controls (icons, buttons, badges) — a circle around a wide element becomes a flat ellipse that spills over its neighbours, so use a box there.
+`upload` sets a file on a file input; the file must be a synthetic test file in `scripts/changelog-shots/fixtures/` (never real customer data). Selectors are Playwright selectors (CSS, `role=…`, `>> nth=0`). Circles enclose the element's corners plus padding; use them only for small, roughly square controls (icons, buttons, badges) — a circle around a wide element becomes a flat ellipse that spills over its neighbours, so use a box there.
 
 The demo's cards are fictional (ids `c1` … `c13`), so real `cardId`s never match there. To show a card megaphone in demo screenshots, link a demo card to the entry in `src/features/changelog/demo-links.ts` (demo only; the live app uses `cardId`).
