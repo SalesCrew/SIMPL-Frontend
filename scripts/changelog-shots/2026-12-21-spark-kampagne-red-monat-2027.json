@@ -1,0 +1,158 @@
+{
+  "id": "2026-12-21-spark-kampagne-red-monat-2027",
+  "app": "Coke Spark",
+  "baseUrl": "http://127.0.0.1:3037",
+  "expect": "Welcome back",
+  "hide": [
+    "nextjs-portal"
+  ],
+  "shots": [
+    {
+      "title": "Wähl beim Zeitraum „Red-Monat“",
+      "text": "Leg unter „FB Management“ mit „Neue Kampagne“ eine Kampagne an, wähl den Typ und geh zu „Details“. Unter „Zeitraum“ zeigt „Red-Monat“ jetzt auch die RED-Monate des nächsten Jahres, getrennt nach RED-Jahr.",
+      "alt": "Schritt „Details“ einer neuen Flex-Kampagne mit Testdaten: Red-Monat-Liste mit RED-Jahr 2026 (RED 12) und RED-Jahr 2027 (ab RED 01)",
+      "path": "/",
+      "actions": [
+        {
+          "waitFor": "input[type=email]"
+        },
+        {
+          "fill": [
+            "input[type=email]",
+            "admin@preview.invalid"
+          ]
+        },
+        {
+          "fill": [
+            "input[autocomplete=current-password]",
+            "vorschau"
+          ]
+        },
+        {
+          "click": "button[type=submit]"
+        },
+        {
+          "waitFor": "a[href=\"/admin/fbmanagement\"]"
+        },
+        {
+          "click": "a[href=\"/admin/fbmanagement\"]"
+        },
+        {
+          "waitFor": "button:has-text(\"Neue Kampagne\")"
+        },
+        {
+          "click": "button:has-text(\"Neue Kampagne\")"
+        },
+        {
+          "waitFor": "text=\"Flexbesuch\""
+        },
+        {
+          "click": "text=\"Flexbesuch\""
+        },
+        {
+          "click": "role=button[name=\"Weiter\"]"
+        },
+        {
+          "waitFor": "role=button[name=\"Red-Monat\"]"
+        },
+        {
+          "click": "role=button[name=\"Red-Monat\"]"
+        },
+        {
+          "waitFor": "text=RED-Jahr 2027"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "role=button[name=\"Red-Monat\"]",
+          "pad": 4,
+          "label": "Red-Monat",
+          "text": "Zeitraum über einen RED-Monat wählen."
+        },
+        {
+          "selectors": [
+            ".redMonthList span:has-text(\"RED-Jahr 2027\")",
+            ".redMonthList button:has-text(\"RED 01\")"
+          ],
+          "pad": 8,
+          "label": "RED-Jahr 2027",
+          "text": "Die RED-Monate des nächsten Jahres stehen direkt unter dem laufenden."
+        }
+      ]
+    },
+    {
+      "title": "Klick den RED-Monat 2027",
+      "text": "Gib der Kampagne einen Namen und klick den gewünschten RED-Monat. Die Kampagne übernimmt seine Daten, RED 01/2027 also 04.01. bis 29.01.2027.",
+      "alt": "Schritt „Details“ mit dem Namen „Flex RED 01 2027“ und ausgewähltem RED 01 im RED-Jahr 2027",
+      "continue": true,
+      "actions": [
+        {
+          "fill": [
+            "input[placeholder=\"z. B. Standardbesuch KW14\"]",
+            "Flex RED 01 2027"
+          ]
+        },
+        {
+          "click": ".redMonthList button:has-text(\"RED 01\")"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "pad": 8,
+          "label": "RED 01 / 2027",
+          "text": "Setzt den Zeitraum auf 04.01. bis 29.01.2027.",
+          "selectors": [
+            ".redMonthList span:has-text(\"RED-Jahr 2027\")",
+            ".redMonthList button:has-text(\"RED 01\")"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Prüf die Übersicht und erstell die Kampagne",
+      "text": "Nach „Märkte“ zeigt die Übersicht Start und Ende. Nach „Kampagne erstellen“ steht die Kampagne bis zum Start auf „Geplant“ und ist am 04.01.2027 bei den GMs automatisch aktiv.",
+      "alt": "Übersicht der Test-Kampagne mit Startdatum 04.01.2027, Enddatum 29.01.2027 und dem Knopf „Kampagne erstellen“",
+      "continue": true,
+      "actions": [
+        {
+          "click": "role=button[name=\"Weiter\"]"
+        },
+        {
+          "waitFor": "text=Märkte automatisch zuweisen"
+        },
+        {
+          "click": "role=button[name=\"Weiter\"]"
+        },
+        {
+          "waitFor": "text=Kampagne prüfen"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "text=Startdatum",
+            "text=29.01.2027"
+          ],
+          "pad": 12,
+          "label": "Zeitraum",
+          "text": "Start und Ende aus dem gewählten RED-Monat."
+        },
+        {
+          "selector": "role=button[name=\"Kampagne erstellen\"]",
+          "pad": 4,
+          "label": "Erstellen",
+          "text": "Speichert die Kampagne als „Geplant“, sie startet am Startdatum von selbst."
+        }
+      ]
+    }
+  ]
+}

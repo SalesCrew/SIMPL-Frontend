@@ -1,0 +1,98 @@
+{
+  "publishedAt": "2026-12-21T12:05:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Kampagnen für die RED-Monate 2027 lassen sich anlegen",
+  "summary": "Beim Anlegen einer Kampagne zeigt „Red-Monat“ jetzt auch die RED-Monate des nächsten Jahres. Eine Kampagne für RED 01/2027 steht bis zum Start auf „Geplant“ und startet am 04.01.2027 von selbst.",
+  "cardId": "5e9fc847-619b-42ff-97e4-32a3be4210c0",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Unter „Red-Monat“ standen nur die RED-Monate des laufenden Kalenderjahres. Im Dezember war deshalb kein RED-Monat 2027 auswählbar. Außerdem wurde RED 12/2026 auf den 31.12. gekürzt, obwohl er bis 01.01.2027 läuft."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Liste zeigt die RED-Monate ab dem laufenden bis Ende nächstes Jahr, getrennt nach „RED-Jahr 2026“ und „RED-Jahr 2027“. Bereits beendete RED-Monate stehen nicht mehr drin.",
+        "Jeder RED-Monat übernimmt seine echten Daten, RED 12/2026 also bis 01.01.2027.",
+        "Ist das nächste RED-Jahr noch nicht aktiviert, steht unter der Liste ein Hinweis, statt dass die Monate einfach fehlen."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du kannst die Kampagnen für 2027 schon jetzt anlegen. Sie bleiben bis zu ihrem Startdatum auf „Geplant“ und sind ab dann bei den GMs automatisch aktiv. Das RED-Jahr 2027 ist bereits aktiviert."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-21-spark-kampagne-red-monat-2027/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Schritt „Details“ einer neuen Flex-Kampagne mit Testdaten: Red-Monat-Liste mit RED-Jahr 2026 (RED 12) und RED-Jahr 2027 (ab RED 01)",
+      "title": "Wähl beim Zeitraum „Red-Monat“",
+      "text": "Leg unter „FB Management“ mit „Neue Kampagne“ eine Kampagne an, wähl den Typ und geh zu „Details“. Unter „Zeitraum“ zeigt „Red-Monat“ jetzt auch die RED-Monate des nächsten Jahres, getrennt nach RED-Jahr.",
+      "annotations": [
+        {
+          "label": "Red-Monat",
+          "text": "Zeitraum über einen RED-Monat wählen."
+        },
+        {
+          "label": "RED-Jahr 2027",
+          "text": "Die RED-Monate des nächsten Jahres stehen direkt unter dem laufenden."
+        }
+      ],
+      "focus": {
+        "x": 0.2451,
+        "y": 0.3956,
+        "w": 0.7139,
+        "h": 0.2356
+      }
+    },
+    {
+      "image": "/changelog/2026-12-21-spark-kampagne-red-monat-2027/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Schritt „Details“ mit dem Namen „Flex RED 01 2027“ und ausgewähltem RED 01 im RED-Jahr 2027",
+      "title": "Klick den RED-Monat 2027",
+      "text": "Gib der Kampagne einen Namen und klick den gewünschten RED-Monat. Die Kampagne übernimmt seine Daten, RED 01/2027 also 04.01. bis 29.01.2027.",
+      "annotations": [
+        {
+          "label": "RED 01 / 2027",
+          "text": "Setzt den Zeitraum auf 04.01. bis 29.01.2027."
+        }
+      ],
+      "focus": {
+        "x": 0.2451,
+        "y": 0.5544,
+        "w": 0.7139,
+        "h": 0.1028
+      }
+    },
+    {
+      "image": "/changelog/2026-12-21-spark-kampagne-red-monat-2027/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Übersicht der Test-Kampagne mit Startdatum 04.01.2027, Enddatum 29.01.2027 und dem Knopf „Kampagne erstellen“",
+      "title": "Prüf die Übersicht und erstell die Kampagne",
+      "text": "Nach „Märkte“ zeigt die Übersicht Start und Ende. Nach „Kampagne erstellen“ steht die Kampagne bis zum Start auf „Geplant“ und ist am 04.01.2027 bei den GMs automatisch aktiv.",
+      "annotations": [
+        {
+          "label": "Zeitraum",
+          "text": "Start und Ende aus dem gewählten RED-Monat."
+        },
+        {
+          "label": "Erstellen",
+          "text": "Speichert die Kampagne als „Geplant“, sie startet am Startdatum von selbst."
+        }
+      ],
+      "focus": {
+        "x": 0.2556,
+        "y": 0.2961,
+        "w": 0.7278,
+        "h": 0.6728
+      }
+    }
+  ]
+}
