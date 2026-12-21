@@ -102,23 +102,24 @@ describe("SIMPL Wrapped", () => {
     expect(html).not.toContain("0 Karten");
   });
 
-  it("breaks an app a quarter of which is further along into two pieces on two stages", () => {
+  it("breaks an app into a half and two quarters on three stages", () => {
     const merged = withProjects({ ...stats, projects: [{ name: "Alpha", cards: 3 }, { name: "Beta", cards: 2 }, { name: "Gamma", cards: 1 }] }, {
       projects: {
-        Alpha: { stage: "arbeit", split: { stage: "produktion", corner: "tl" }, logo: "data:image/svg+xml,%3Csvg%20fill='%23123456'%3E%3C/svg%3E" },
-        Beta: { stage: "produktion", split: { stage: "produktion" } },
-        Gamma: { stage: "test", split: { stage: "irgendwo" } },
+        Alpha: { stage: "arbeit", split: { half: "r", quarters: ["test", "produktion"] }, logo: "data:image/svg+xml,%3Csvg%20fill='%23123456'%3E%3C/svg%3E" },
+        Beta: { stage: "produktion", split: { half: "r", quarters: ["produktion"] } },
+        Gamma: { stage: "test", split: { quarters: ["test", "irgendwo"] } },
       },
     });
-    expect(merged.projects?.map((p) => p.split)).toEqual([{ stage: "produktion", corner: "tl" }, undefined, undefined]);
+    expect(merged.projects?.map((p) => p.split)).toEqual([{ half: "r", quarters: ["test", "produktion"] }, undefined, undefined]);
     const page = buildPages(merged).find((p) => p.key === "projects")!;
-    expect(page.label).toContain("Alpha In Arbeit, ein Viertel davon schon In Produktion");
+    expect(page.label).toContain("Alpha zur Hälfte In Arbeit, ein Viertel In Testphase, ein Viertel In Produktion");
     const html = renderToStaticMarkup(<>{page.render({ restart: () => {}, close: () => {} })}</>);
-    expect(html.match(/wr-app piece (big|small)/g)).toEqual(["wr-app piece big", "wr-app piece small"]);
+    expect(html.match(/wr-app piece \w+/g)).toEqual(["wr-app piece half", "wr-app piece first", "wr-app piece second"]);
     expect(html).toContain("split-whole");
     expect(html).toContain("--c:#123456");
     const plain = html.replace(/<[^>]+>/g, "");
-    expect(plain).toContain("In Arbeit¾");
+    expect(plain).toContain("In Arbeit½");
+    expect(plain).toContain("In Testphase1¼");
     expect(plain).toContain("In Produktion1¼");
     expect(plain).toContain("1¼ laufen schon in Produktion.");
   });

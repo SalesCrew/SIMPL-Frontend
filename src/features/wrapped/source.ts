@@ -1,6 +1,6 @@
 import { demoMode, supabase } from "../../data";
 import { canRequestPersonalAnalytics } from "../personal-analytics/access";
-import type { Corner, Project, ProjectStage, WrappedStats } from "./types";
+import type { Project, ProjectStage, Side, WrappedStats } from "./types";
 
 export const WRAPPED_YEAR = 2026;
 /** Stamp in feature_tour_acknowledgements once someone has reached the last page. */
@@ -37,14 +37,14 @@ export async function loadWrappedStats(workspaceId: string | null, year = WRAPPE
 }
 
 const STAGES: ProjectStage[] = ["planung", "arbeit", "test", "produktion"];
-const CORNERS: Corner[] = ["tl", "tr", "bl", "br"];
+const SIDES: Side[] = ["l", "r", "t", "b"];
 const SAFE_LOGO = /^(data:image\/(svg\+xml|png|webp|jpeg)[;,]|\/images\/[\w.-]+$)/;
 
 /**
  * Projects come with counts from the compiled numbers; display name, stage and logo are kept apart
  * (`assets`), so recompiling the numbers never touches them. Apps without their own SIMPL project
  * can be listed in `assets` alone (they need a stage) and show up without a card count.
- * `split: { stage, corner }` marks an app a quarter of which is already in a later stage.
+ * `split: { half, quarters }` breaks an app's logo into a half (stays in its stage) and two quarters for other stages.
  * Anything malformed is dropped.
  */
 export function withProjects(stats: WrappedStats, assets: unknown): WrappedStats {
@@ -68,8 +68,10 @@ export function withProjects(stats: WrappedStats, assets: unknown): WrappedStats
     const kind = pick("kind");
     const fill = "fill" in more ? more.fill : raw.fill;
     const rawSplit = "split" in more ? more.split : raw.split;
-    const split = isObj(rawSplit) ? rawSplit : undefined;
-    const splitTo = split && STAGES.includes(split.stage as ProjectStage) && split.stage !== (STAGES.includes(stage as ProjectStage) ? stage : "arbeit") ? (split.stage as ProjectStage) : undefined;
+    const split = isObj(rawSplit) ? rawSplit : {};
+    const quarters = Array.isArray(split.quarters) && split.quarters.length === 2 && split.quarters.every((q) => STAGES.includes(q as ProjectStage))
+      ? (split.quarters as [ProjectStage, ProjectStage])
+      : undefined;
     projects.push({
       name: raw.name,
       cards: raw.cards,
@@ -78,7 +80,7 @@ export function withProjects(stats: WrappedStats, assets: unknown): WrappedStats
       logo: isStr(logo) && SAFE_LOGO.test(logo) ? logo : undefined,
       ...(kind === "tool" ? { kind: "tool" as const } : {}),
       ...(fill === true && isStr(logo) && SAFE_LOGO.test(logo) ? { fill: true } : {}),
-      ...(splitTo ? { split: { stage: splitTo, corner: CORNERS.includes(split!.corner as Corner) ? (split!.corner as Corner) : "tr" } } : {}),
+      ...(quarters ? { split: { half: SIDES.includes(split.half as Side) ? (split.half as Side) : "r", quarters } } : {}),
     });
   }
   return { ...stats, projects };

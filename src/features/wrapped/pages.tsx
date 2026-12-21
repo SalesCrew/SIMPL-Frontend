@@ -3,7 +3,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { LETTER } from "./letter";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
 import type { StoryPage } from "./Player";
-import type { Award, AwardIcon, Corner, Project, ProjectStage, WrappedStats } from "./types";
+import type { Award, AwardIcon, Project, ProjectStage, Side, WrappedStats } from "./types";
 
 const MONTH = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const MONTH_SHORT = ["Jän", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -42,7 +42,7 @@ export function buildPages(s: WrappedStats): StoryPage[] {
   const apps = s.projects ?? [];
   const mains = apps.filter((a) => a.kind !== "tool");
   const tools = apps.filter((a) => a.kind === "tool");
-  /** How much runs in production: a broken-off quarter counts as ¼, the rest of that app as ¾. */
+  /** How much runs in production: a broken-off quarter counts as ¼, a half as ½. */
   const live = stageAmount(tilesOf(apps), "produktion");
   const breaks = apps.some((a) => a.split);
   const move = moveAt(apps);
@@ -96,7 +96,7 @@ export function buildPages(s: WrappedStats): StoryPage[] {
     ...(apps.length >= 2 ? [{
       key: "projects", scene: "projects" as const, duration: (tools.length ? 12500 : 11000) + (breaks ? 2200 : 0),
       label: `${projectsText(mains.length)}${tools.length ? ` und ${tools.length} kleine Tools` : ""} dieses Jahr: ${apps
-        .map((a) => `${a.label ?? a.name} ${STAGE_LABEL[a.stage ?? "arbeit"]}${a.split ? `, ein Viertel davon schon ${STAGE_LABEL[a.split.stage]}` : ""}`)
+        .map((a) => `${a.label ?? a.name} ${a.split ? `zur Hälfte ${STAGE_LABEL[a.stage ?? "arbeit"]}, ${a.split.quarters.map((q) => `ein Viertel ${STAGE_LABEL[q]}`).join(", ")}` : STAGE_LABEL[a.stage ?? "arbeit"]}`)
         .join(", ")}.`,
       render: () => (
         <div className="wr-p wr-projects">
@@ -540,12 +540,13 @@ function gridSpots(mains: Project[], tools: Project[]) {
   return { spots, tag };
 }
 
-/** What sits on the roadmap: one tile per app, or two pieces for an app that breaks. */
-type RoadTile = { app: Project; stage: ProjectStage; piece?: "big" | "small" };
+/** A piece of a broken logo: its clip shape, its bounding box in percent of the tile [left, right, top, bottom] and its share of the app. */
+type Piece = { key: string; clip: string; box: [number, number, number, number]; share: number };
+/** What sits on the roadmap: one tile per app, or the pieces of an app that breaks. */
+type RoadTile = { app: Project; stage: ProjectStage; piece?: Piece };
 const TILE = 11.5;
-/** Apps per stage; the two pieces of a broken app count as ¾ and ¼. */
-const stageAmount = (tiles: RoadTile[], stage: ProjectStage) =>
-  tiles.filter((t) => t.stage === stage).reduce((sum, t) => sum + (t.piece === "small" ? 0.25 : t.piece === "big" ? 0.75 : 1), 0);
+/** Apps per stage; the pieces of a broken app count with their share (½, ¼). */
+const stageAmount = (tiles: RoadTile[], stage: ProjectStage) => tiles.filter((t) => t.stage === stage).reduce((sum, t) => sum + (t.piece?.share ?? 1), 0);
 /** 9.25 → "9¼", 0.75 → "¾". */
 const amountText = (n: number) => {
   const whole = Math.floor(n + 1e-9);
@@ -554,10 +555,12 @@ const amountText = (n: number) => {
 };
 const tilesOf = (apps: Project[]): RoadTile[] =>
   apps.flatMap((app): RoadTile[] =>
-    app.split ? [{ app, stage: app.stage ?? "arbeit", piece: "big" }, { app, stage: app.split.stage, piece: "small" }] : [{ app, stage: app.stage ?? "arbeit" }],
+    app.split
+      ? breakShapes(app.split.half).pieces.map((piece, k) => ({ app, stage: k === 0 ? app.stage ?? "arbeit" : app.split!.quarters[k - 1], piece }))
+      : [{ app, stage: app.stage ?? "arbeit" }],
   );
 
-/** Roadmap: per stage the projects first, then the tools; a full line wraps below. */
+/** Roadmap: per stage the projects first, then pieces of broken apps, then the tools; a full line wraps below. */
 function roadSpots(tiles: RoadTile[]) {
   const spots = new Map<RoadTile, Spot>();
   for (const stage of STAGES) {
@@ -566,10 +569,12 @@ function roadSpots(tiles: RoadTile[]) {
     let y = 6.6;
     let lineH = 0;
     let lineMain = false;
-    for (const t of [...here.filter((h) => h.app.kind !== "tool"), ...here.filter((h) => h.app.kind === "tool")]) {
+    const rank = (t: RoadTile) => (t.app.kind === "tool" ? 2 : t.piece ? 1 : 0);
+    for (const t of [...here].sort((a, b) => rank(a) - rank(b))) {
       const tool = t.app.kind === "tool";
-      const w = tool ? 7.6 : t.piece === "small" ? TILE * SHARD_W : TILE;
-      const h = t.piece === "small" ? TILE * SHARD_H : w;
+      const box = t.piece?.box;
+      const w = tool ? 7.6 : box ? (TILE * (box[1] - box[0])) / 100 : TILE;
+      const h = box ? (TILE * (box[3] - box[2])) / 100 : w;
       if (x > 11 && x + w > 86) {
         y += lineH + 1.8;
         x = 11;
@@ -585,24 +590,36 @@ function roadSpots(tiles: RoadTile[]) {
   return spots;
 }
 
-/** The crack through a breaking logo, drawn for the top left quarter, from the top edge to the left edge (percent of the tile). */
-const CRACK: [number, number][] = [[46, 0], [43.5, 9], [47, 18], [43, 27], [46.5, 36], [43.5, 44], [46, 50], [38, 55], [31, 47], [23, 55], [15, 48], [7, 54], [0, 50]];
-/** How far the broken-off quarter reaches across and down the tile (the crack is jagged, so not exactly half). */
-const SHARD_W = Math.max(...CRACK.map(([x]) => x)) / 100;
-const SHARD_H = Math.max(...CRACK.map(([, y]) => y)) / 100;
-/** Clip shapes of the two pieces and the crack line, mirrored to the corner that breaks off. */
-function breakShapes(corner: Corner) {
-  const fx = (x: number) => (corner[1] === "r" ? 100 - x : x);
-  const fy = (y: number) => (corner[0] === "b" ? 100 - y : y);
-  const crack = CRACK.map(([x, y]) => [fx(x), fy(y)]);
-  const poly = (pts: number[][]) => `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
+/**
+ * The cracks through a breaking logo, in percent of the tile, drawn for a half on the right:
+ * one from the top edge to the bottom edge, and one from its middle to the left edge.
+ */
+const CRACK_DOWN: number[][] = [[46, 0], [43.5, 9], [47, 18], [43, 27], [46.5, 36], [43.5, 44], [46, 50], [43.5, 58], [47, 67], [43, 76], [46.5, 85], [44, 93], [46, 100]];
+const CRACK_SIDE: number[][] = [[46, 50], [38, 55], [31, 47], [23, 55], [15, 48], [7, 54], [0, 50]];
+/** Turns the drawing (half on the right) to the side that stays together. */
+const TURN: Record<Side, (p: number[]) => number[]> = {
+  r: ([x, y]) => [x, y],
+  l: ([x, y]) => [100 - x, y],
+  b: ([x, y]) => [y, x],
+  t: ([x, y]) => [y, 100 - x],
+};
+/** The three pieces (half, first quarter, second quarter) and the two crack lines for a half on `side`. */
+function breakShapes(side: Side) {
+  const turn = (pts: number[][]) => pts.map(TURN[side]);
+  const piece = (key: string, pts: number[][], share: number): Piece => {
+    const at = turn(pts);
+    const xs = at.map(([x]) => x);
+    const ys = at.map(([, y]) => y);
+    return { key, share, clip: `polygon(${at.map(([x, y]) => `${x}% ${y}%`).join(", ")})`, box: [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)] };
+  };
+  const line = (pts: number[][]) => turn(pts).map(([x, y]) => `${x},${y}`).join(" ");
   return {
-    small: poly([[fx(0), fy(0)], ...crack]),
-    big: poly([[fx(100), fy(0)], [fx(100), fy(100)], [fx(0), fy(100)], ...[...crack].reverse()]),
-    line: crack.map(([x, y]) => `${x},${y}`).join(" "),
-    /** Direction the small piece flies off in when it breaks. */
-    dx: corner[1] === "r" ? 1 : -1,
-    dy: corner[0] === "b" ? 1 : -1,
+    pieces: [
+      piece("half", [[100, 0], [100, 100], ...[...CRACK_DOWN].reverse()], 0.5),
+      piece("first", [[0, 0], ...CRACK_DOWN.slice(0, 7), ...CRACK_SIDE.slice(1)], 0.25),
+      piece("second", [...[...CRACK_SIDE].reverse(), ...CRACK_DOWN.slice(7), [0, 100]], 0.25),
+    ],
+    lines: [line(CRACK_DOWN), line(CRACK_SIDE)],
   };
 }
 /** Colours of an SVG logo, so the shards that fly off have the logo's colours; white for other logos. */
@@ -672,11 +689,11 @@ function Roadmap({ apps }: { apps: Project[] }) {
 
 /**
  * An app that is partly further along: while the others fly to the roadmap it rises into the foreground,
- * shakes, cracks and breaks. The big piece flies to its own stage, the broken-off quarter to the later one.
- * Rest state (and reduced motion): just the two pieces on the roadmap.
+ * shakes, cracks and breaks. The half flies to the app's own stage, each quarter to its own stage.
+ * Rest state (and reduced motion): just the pieces on the roadmap.
  */
 function Breaking({ app, grid, pieces, pop, m }: { app: Project; grid: Spot; pieces: [RoadTile, Spot][]; pop: number; m: number }) {
-  const shape = breakShapes(app.split!.corner);
+  const [down, side] = breakShapes(app.split!.half).lines;
   const colors = logoColors(app.logo);
   const front = { "--cx": MID - FRONT / 2, "--cw": FRONT, "--m": `${m}s` };
   const icon = (clip?: string) => (
@@ -691,29 +708,34 @@ function Breaking({ app, grid, pieces, pop, m }: { app: Project; grid: Spot; pie
         <span className="wr-split-shake">
           {icon()}
           <svg className="wr-split-crack" viewBox="0 0 100 100" aria-hidden="true">
-            <polyline className="glow" points={shape.line} pathLength={1} />
-            <polyline className="line" points={shape.line} pathLength={1} />
+            <polyline className="glow" points={down} pathLength={1} />
+            <polyline className="glow late" points={side} pathLength={1} />
+            <polyline className="line" points={down} pathLength={1} />
+            <polyline className="line late" points={side} pathLength={1} />
           </svg>
         </span>
         <span className="wr-app-cap"><b>{app.label ?? app.name}</b>{app.cards > 0 && <small>{num(app.cards)} Karten</small>}</span>
       </div>
       {pieces.map(([t, r]) => {
-        const small = t.piece === "small";
-        const away = small ? 4.2 : -1.3;
+        const { key, clip, box, share } = t.piece!;
+        // Each piece flies off away from the middle of the tile; the quarters further and with more spin.
+        const nx = (box[0] + box[1]) / 2 - 50;
+        const ny = (box[2] + box[3]) / 2 - 50;
+        const len = Math.hypot(nx, ny) || 1;
+        const away = share < 0.5 ? 4.2 : 2.2;
+        const spin = (Math.sign(-nx * ny) || Math.sign(nx) || 1) * (share < 0.5 ? 14 : 4);
         return (
           <div
-            key={t.piece}
-            className={`wr-app piece ${t.piece}`}
+            key={key}
+            className={`wr-app piece ${key}`}
             aria-hidden="true"
             style={css({
               ...front,
-              "--x": small && shape.dx > 0 ? r.x - TILE * (1 - SHARD_W) : r.x,
-              "--y": small && shape.dy > 0 ? r.y - TILE * (1 - SHARD_H) : r.y,
-              "--w": TILE, "--row": STAGES.indexOf(t.stage),
-              "--sx": shape.dx * away, "--sy": shape.dy * away, "--sr": `${shape.dx * (small ? 15 : -5)}deg`,
+              "--x": r.x - (TILE * box[0]) / 100, "--y": r.y - (TILE * box[2]) / 100, "--w": TILE, "--row": STAGES.indexOf(t.stage),
+              "--sx": (nx / len) * away, "--sy": (ny / len) * away, "--sr": `${spin}deg`,
             })}
           >
-            {icon(small ? shape.small : shape.big)}
+            {icon(clip)}
           </div>
         );
       })}
