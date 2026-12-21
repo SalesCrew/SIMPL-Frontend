@@ -44,4 +44,22 @@ export interface WrappedStats {
   };
   /** Award pages, each with up to four awards. */
   awards: Award[][];
+  /** The apps the workspace worked on this year, with where each one stands now. */
+  projects?: Project[];
 }
+
+export type ProjectStage = "planung" | "arbeit" | "test" | "produktion";
+export type Project = {
+  /** Project name on the board. */
+  name: string;
+  cards: number;
+  /** Display name, if it differs from the board. */
+  label?: string;
+  stage?: ProjectStage;
+  /** A data: image or a same-origin /images/ path. */
+  logo?: string;
+  /** The logo is a full tile itself and fills the icon edge to edge. */
+  fill?: boolean;
+  /** "tool": a small helper app without its own board project, drawn smaller. */
+  kind?: "tool";
+};

@@ -3,8 +3,8 @@
  * soft colour fields travel to their new place, so a page change reads as one continuous move.
  */
 export type SceneKey =
-  | "cover" | "total" | "months" | "people" | "week" | "weekend" | "clock" | "read" | "done"
-  | "records" | "word" | "text" | "talk" | "awards" | "awards2" | "origin" | "letter" | "outro";
+  | "cover" | "total" | "months" | "people" | "week" | "clock" | "read" | "done"
+  | "records" | "word" | "text" | "talk" | "awards" | "awards2" | "origin" | "letter" | "xmas" | "outro" | "projects";
 
 type Field = { color: string; x: string; y: string; scale: number };
 export type Scene = { bg: string; fields: [Field, Field, Field] };
@@ -16,7 +16,6 @@ export const SCENES: Record<SceneKey, Scene> = {
   months: { bg: "#071a12", fields: [f("#33765b", "-38%", "-20%", 1.05), f("#d2ac76", "46%", "-42%", 0.6), f("#123f2e", "20%", "62%", 1.1)] },
   people: { bg: "#0d170f", fields: [f("#8cac79", "40%", "-34%", 1), f("#d2ac76", "-46%", "22%", 0.7), f("#33765b", "6%", "70%", 0.9)] },
   week: { bg: "#06171a", fields: [f("#3f8f7a", "-34%", "-34%", 1.1), f("#8ba9cf", "46%", "18%", 0.7), f("#0e3a30", "-8%", "72%", 0.9)] },
-  weekend: { bg: "#100c1a", fields: [f("#84639c", "-30%", "-30%", 1), f("#b095c4", "44%", "26%", 0.6), f("#1d5a42", "-16%", "70%", 0.9)] },
   clock: { bg: "#06111a", fields: [f("#506f98", "36%", "-40%", 1.1), f("#8ba9cf", "-44%", "30%", 0.6), f("#33765b", "30%", "64%", 0.8)] },
   read: { bg: "#05190f", fields: [f("#33765b", "-34%", "-12%", 1.1), f("#45c28f", "44%", "-44%", 0.7), f("#0e3a2a", "22%", "62%", 1.1)] },
   done: { bg: "#04140d", fields: [f("#8cac79", "44%", "-30%", 0.9), f("#33765b", "-46%", "26%", 1.15), f("#c5dbb8", "8%", "72%", 0.5)] },
@@ -28,5 +27,7 @@ export const SCENES: Record<SceneKey, Scene> = {
   awards2: { bg: "#0f0a17", fields: [f("#84639c", "34%", "-34%", 1), f("#d8c4e8", "-44%", "28%", 0.5), f("#33765b", "20%", "70%", 0.9)] },
   origin: { bg: "#04140d", fields: [f("#33765b", "30%", "-42%", 1.25), f("#8cac79", "-44%", "10%", 0.7), f("#c5dbb8", "30%", "64%", 0.5)] },
   letter: { bg: "#150b10", fields: [f("#a46171", "-30%", "-36%", 1.1), f("#f0cf7a", "42%", "34%", 0.45), f("#33765b", "-12%", "74%", 0.95)] },
-  outro: { bg: "#245c45", fields: [f("#8cac79", "-32%", "-36%", 1.1), f("#123f2e", "42%", "46%", 1.25), f("#c5dbb8", "-36%", "72%", 0.45)] },
+  projects: { bg: "#0a1a22", fields: [f("#3a6ea5", "-32%", "-38%", 1.05), f("#45c28f", "40%", "62%", 0.95), f("#e0b85c", "46%", "-16%", 0.4)] },
+  xmas: { bg: "#06140e", fields: [f("#a8323e", "-34%", "-38%", 0.95), f("#f0cf7a", "40%", "-6%", 0.42), f("#2f8a63", "-6%", "70%", 1.15)] },
+  outro: { bg: "#0d2b1f", fields: [f("#3f9a6e", "-34%", "-40%", 1.15), f("#e0b85c", "46%", "-22%", 0.55), f("#a46171", "-30%", "80%", 0.8)] },
 };

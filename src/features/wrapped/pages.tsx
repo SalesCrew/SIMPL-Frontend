@@ -1,9 +1,9 @@
-import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, Scissors, ScrollText, Snail, Sunrise, Type } from "lucide-react";
+import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Star, Sunrise, Type } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { LETTER } from "./letter";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
 import type { StoryPage } from "./Player";
-import type { Award, AwardIcon, WrappedStats } from "./types";
+import type { Award, AwardIcon, Project, ProjectStage, WrappedStats } from "./types";
 
 const MONTH = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const MONTH_SHORT = ["Jän", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -15,7 +15,7 @@ const dayLong = (iso: string) => `${Number(iso.slice(8, 10))}. ${MONTH[monthOf(i
 const dayShort = (iso: string) => `${Number(iso.slice(8, 10))}. ${MONTH_SHORT[monthOf(iso)]}`;
 const argmax = (values: number[]) => values.reduce((best, v, i) => (v > values[best] ? i : best), 0);
 const css = (vars: Record<string, string | number>) => vars as CSSProperties;
-/** "einer Stunde", "3 Stunden" – rounded the way people say it. */
+/** "einer Stunde", "3 Stunden": rounded the way people say it. */
 const hoursText = (hours: number) => (hours < 1.25 ? "einer Stunde" : `${Math.round(hours)} Stunden`);
 const hoursShort = (hours: number) => (hours < 1.25 ? "1 h" : `${Math.round(hours)} h`);
 const DAY_MS = 86_400_000;
@@ -32,7 +32,6 @@ export function buildPages(s: WrappedStats): StoryPage[] {
   const lowMonth = s.months.reduce((a, b) => (b.created < a.created ? b : a));
   const busyDay = argmax(s.weekdays.created);
   const doneDay = argmax(s.weekdays.done);
-  const weekend = s.weekdays.created[5] + s.weekdays.created[6];
   const peakHour = argmax(s.hours.created);
   const chars = s.text.descriptions + s.text.comments;
   const bookPages = Math.round(chars / 1800);
@@ -40,6 +39,11 @@ export function buildPages(s: WrappedStats): StoryPage[] {
   const first = s.milestones[0];
   const perWeek = Math.round(s.done / Math.max(1, daysBetween(s.since, s.asOf) / 7));
   const rec = s.records;
+  const apps = s.projects ?? [];
+  const mains = apps.filter((a) => a.kind !== "tool");
+  const tools = apps.filter((a) => a.kind === "tool");
+  const live = apps.filter((a) => a.stage === "produktion").length;
+  const move = moveAt(apps);
 
   const pages: StoryPage[] = [
     {
@@ -87,6 +91,18 @@ export function buildPages(s: WrappedStats): StoryPage[] {
         );
       },
     },
+    ...(apps.length >= 2 ? [{
+      key: "projects", scene: "projects" as const, duration: tools.length ? 12500 : 11000,
+      label: `${projectsText(mains.length)}${tools.length ? ` und ${tools.length} kleine Tools` : ""} dieses Jahr: ${apps.map((a) => `${a.label ?? a.name} ${STAGE_LABEL[a.stage ?? "arbeit"]}`).join(", ")}.`,
+      render: () => (
+        <div className="wr-p wr-projects">
+          <Rise className="wr-eyebrow">Unsere Projekte</Rise>
+          <Say as="h2" text={`Dieses Jahr: **${projectsText(mains.length)}.**`} />
+          <Roadmap apps={apps} />
+          {live > 0 && <Rise className="wr-chip" delay={move + 1.5}><b>{live}</b> {live === 1 ? "läuft" : "laufen"} schon in Produktion.</Rise>}
+        </div>
+      ),
+    }] : []),
     {
       key: "people", scene: "people", duration: 8500, label: `${top.name} hat die meisten Karten angelegt: ${top.n}.`,
       render: () => {
@@ -148,20 +164,6 @@ export function buildPages(s: WrappedStats): StoryPage[] {
           </div>
         );
       },
-    },
-    {
-      key: "weekend", scene: "weekend", label: weekend === 0 ? "Am Wochenende wurde keine einzige Karte angelegt." : `Am Wochenende kamen ${weekend} Karten.`,
-      render: () => (
-        <div className="wr-p wr-center wr-weekend">
-          <Rise className="wr-eyebrow">Karten am Wochenende</Rise>
-          <div className="wr-zero"><Count to={weekend} delay={0.4} duration={0.8} /></div>
-          <Say text={weekend === 0 ? "**Null.** Das Wochenende war **heilig.**" : `Nur **${weekend}.** Das Wochenende war **fast** heilig.`} delay={0.9} />
-          <div className="wr-sleep" aria-hidden="true">
-            {["Sa", "So"].map((d, i) => <span key={d} style={at(1.6 + i * 0.2)}>{d}<i>z</i><i>z</i><i>z</i></span>)}
-          </div>
-          <Rise className="wr-note" delay={2.4}>{num(s.cards - weekend)} von {num(s.cards)} Karten kamen unter der Woche.</Rise>
-        </div>
-      ),
     },
     {
       key: "clock", scene: "clock", label: `Um ${peakHour} Uhr kommen die meisten Karten. Die späteste wurde um ${s.latestDone} erledigt.`,
@@ -253,7 +255,7 @@ export function buildPages(s: WrappedStats): StoryPage[] {
     },
     ...s.awards.map((group, k): StoryPage => ({
       key: `awards-${k}`, scene: k % 2 ? "awards2" : "awards", duration: 9000,
-      label: `Awards: ${group.map((a) => `${a.title} – ${a.name}`).join(", ")}.`,
+      label: `Awards: ${group.map((a) => `${a.title}: ${a.name}`).join(", ")}.`,
       render: () => (
         <div className="wr-p">
           <Rise className="wr-eyebrow">Die Awards {s.awards.length > 1 ? `· ${k + 1}/${s.awards.length}` : ""}</Rise>
@@ -302,25 +304,54 @@ export function buildPages(s: WrappedStats): StoryPage[] {
       },
     },
     {
+      key: "xmas", scene: "xmas", duration: 8000, label: "Frohe Weihnachten und einen guten Rutsch!",
+      render: () => (
+        <div className="wr-p wr-xmas">
+          <Snow />
+          <Rise className="wr-eyebrow">Bevor das Jahr zu Ende geht</Rise>
+          <Say as="h2" className="wr-say-big" delay={0.3} text="Frohe **Weihnachten**" />
+          <Say className="wr-xmas-sub" delay={0.9} text="und einen guten **Rutsch!**" />
+          <CardTree />
+        </div>
+      ),
+    },
+    {
       key: "outro", scene: "outro", label: `Danke, Team. Auf ${s.year + 1}.`,
       render: ({ restart, close }) => (
         <div className="wr-p wr-center wr-outro">
+          <Fireworks />
+          <Rise className="wr-eyebrow">SIMPL Wrapped {s.year}</Rise>
           <Say as="h2" className="wr-say-big" text={`Danke, Team. Auf **${s.year + 1}.**`} />
-          <div className="wr-summary" style={at(0.9)}>
-            <header><span>SIMPL Wrapped</span><b>{s.year}</b></header>
-            <dl>
-              <div><dt>Karten</dt><dd>{num(s.cards)}</dd></div>
-              <div><dt>Fertig</dt><dd>{num(s.done)}</dd></div>
-              <div><dt>Gelesen nach</dt><dd>{hoursShort(s.read.medianMinutes / 60)}</dd></div>
-              <div><dt>Erledigt nach</dt><dd>{hoursShort(s.speed.medianHours)}</dd></div>
-              <div><dt>Top</dt><dd>{top.name}</dd></div>
-              <div><dt>Wort</dt><dd>{word.w}</dd></div>
-              <div><dt>Rekordmonat</dt><dd>{MONTH[monthOf(peakMonth.m)]}</dd></div>
-              <div><dt>Wochenende</dt><dd>{weekend}</dd></div>
-            </dl>
+          <div className="wr-bento">
+            <div className="wr-tile wide green" style={css({ "--d": "0.9s", "--r": "-2deg" })}>
+              <div className="wr-tile-main">
+                <span>Karten angelegt</span>
+                <b>{num(s.cards)}</b>
+                <small>{num(s.done)} davon erledigt</small>
+              </div>
+              <span className="wr-ring" style={css({ "--d": "0.9s", "--off": 1 - s.done / s.cards })}>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" /><circle cx="50" cy="50" r="44" pathLength={1} /></svg>
+                <b>{Math.floor((s.done / s.cards) * 100)} %</b>
+              </span>
+            </div>
+            <Tile tone="blue" delay={1.05} tilt={3} label="Gelesen nach" value={hoursShort(s.read.medianMinutes / 60)} note="im Schnitt" />
+            <Tile tone="purple" delay={1.15} tilt={-3} label="Erledigt nach" value={hoursShort(s.speed.medianHours)} note="im Schnitt" />
+            <Tile tone="orange" delay={1.25} tilt={-2} label="Meiste Karten" value={top.name} note={`${num(top.n)} Karten`} />
+            <Tile tone="rose" delay={1.35} tilt={2} label="Wort des Jahres" value={word.w} note={`${num(word.n)} mal im Titel`} />
+            <div className="wr-tile wide gold" style={css({ "--d": "1.45s", "--r": "2deg" })}>
+              <div className="wr-tile-main">
+                <span>Rekordmonat</span>
+                <b>{MONTH[monthOf(peakMonth.m)]}</b>
+                <small>{num(peakMonth.created)} neue Karten</small>
+              </div>
+              <div className="wr-tile-side">
+                <span>{apps.length >= 2 ? "Projekte" : "Kommentare"}</span>
+                <b>{num(apps.length >= 2 ? mains.length : s.comments)}</b>
+              </div>
+            </div>
           </div>
-          <Rise className="wr-actions" delay={1.6}>
-            <button type="button" className="wr-btn" onClick={restart}>Nochmal</button>
+          <Rise className="wr-actions" delay={1.9}>
+            <button type="button" className="wr-btn" onClick={restart}><RotateCcw aria-hidden="true" />Nochmal</button>
             <button type="button" className="wr-btn wr-btn-main" onClick={close}>Zurück zum Board</button>
           </Rise>
         </div>
@@ -474,6 +505,165 @@ function RecordCard({ tone, icon, kind, title, by, date, value, delay, run }: {
       <p className="wr-rec-title">„{title}“</p>
       <span className="wr-rec-by">angelegt von {by} · {dayShort(date)}</span>
       <span className="wr-rec-track" aria-hidden="true"><i /><span className="wr-rec-runner">{icon}</span></span>
+    </div>
+  );
+}
+
+const STAGES: ProjectStage[] = ["planung", "arbeit", "test", "produktion"];
+const STAGE_LABEL: Record<ProjectStage, string> = { planung: "In Planung", arbeit: "In Arbeit", test: "In Testphase", produktion: "In Produktion" };
+/** Seconds into the projects page when the apps leave their grid for the roadmap: after the last one popped in. */
+const moveAt = (apps: Project[]) => (apps.some((a) => a.kind === "tool") ? 4.6 : 3.8);
+const projectsText = (n: number) => (n === 1 ? "1 Projekt" : `${n} Projekte`);
+
+type Spot = { x: number; y: number; w: number; f?: number };
+/** Horizontal centre of the content box, in cqw. */
+const MID = 43;
+
+/** Grid before the move: projects big with captions, the small tools in smaller rows below them. */
+function gridSpots(mains: Project[], tools: Project[]) {
+  const spots = new Map<Project, Spot>();
+  const cols = mains.length <= 4 ? 2 : mains.length <= 6 ? 3 : 4;
+  const [w, pitch, rowH, f] = cols === 2 ? [26, 34, 41, 3.8] : cols === 3 ? [22, 28, 37, 3.4] : [17.5, 22, 31, 2.9];
+  const place = (list: Project[], n: number, top: number, size: [number, number, number, number]) =>
+    list.forEach((a, i) => {
+      const row = Math.floor(i / n);
+      const inRow = Math.min(n, list.length - row * n);
+      spots.set(a, { x: MID - size[0] / 2 + (i % n - (inRow - 1) / 2) * size[1], y: top + row * size[2], w: size[0], f: size[3] });
+    });
+  place(mains, cols, 1, [w, pitch, rowH, f]);
+  const tag = 1 + Math.ceil(mains.length / cols) * rowH;
+  place(tools, tools.length <= 5 ? tools.length : Math.ceil(tools.length / 2), tag + 6, [12, 17, 19, 2.3]);
+  return { spots, tag };
+}
+
+/** Roadmap: per stage the projects first, then the tools; a full line wraps below. */
+function roadSpots(apps: Project[]) {
+  const spots = new Map<Project, Spot>();
+  for (const stage of STAGES) {
+    const here = apps.filter((a) => (a.stage ?? "arbeit") === stage);
+    let x = 11;
+    let y = 6.6;
+    let lineH = 0;
+    let lineMain = false;
+    for (const a of [...here.filter((h) => h.kind !== "tool"), ...here.filter((h) => h.kind === "tool")]) {
+      const tool = a.kind === "tool";
+      const w = tool ? 7.6 : 11.5;
+      if (x > 11 && x + w > 86) {
+        y += lineH + 1.8;
+        x = 11;
+        lineH = 0;
+        lineMain = false;
+      }
+      lineMain ||= !tool;
+      spots.set(a, { x, y: y + (tool && lineMain ? (11.5 - w) / 2 : 0), w });
+      lineH = Math.max(lineH, lineMain ? 11.5 : w);
+      x += w + (tool ? 1.8 : 2.2);
+    }
+  }
+  return spots;
+}
+
+/**
+ * First the apps pop in as a grid of icons, then each one flies to its stage on the roadmap.
+ * Small tools are smaller in both. Positions are CSS variables: the grid spot is the start of the move,
+ * the roadmap spot is the rest state.
+ */
+function Roadmap({ apps }: { apps: Project[] }) {
+  const mains = apps.filter((a) => a.kind !== "tool");
+  const tools = apps.filter((a) => a.kind === "tool");
+  const move = moveAt(apps);
+  const grid = gridSpots(mains, tools);
+  const road = roadSpots(apps);
+  const popAt = (i: number) => (i < mains.length ? 1.1 + i * 0.16 : 1.35 + mains.length * 0.16 + (i - mains.length) * 0.08);
+  return (
+    <div className="wr-road">
+      <i className="wr-road-line" style={at(move + 0.15)} />
+      {STAGES.map((stage, r) => {
+        const count = apps.filter((a) => (a.stage ?? "arbeit") === stage).length;
+        return (
+          <div key={stage} className={`wr-road-stage ${stage}${count ? "" : " empty"}`} style={css({ "--row": r, "--d": `${move + 0.3 + r * 0.12}s` })}>
+            <i /><span>{STAGE_LABEL[stage]}</span>{count > 0 && <b>{count}</b>}
+          </div>
+        );
+      })}
+      {tools.length > 0 && (
+        <span className="wr-tools-tag" style={css({ "--gy": grid.tag, "--d": `${popAt(mains.length) - 0.15}s`, "--m": `${move}s` })}>
+          Dazu {tools.length === 1 ? "ein kleines Tool" : `${tools.length} kleine Tools`}
+        </span>
+      )}
+      {[...mains, ...tools].map((app, i) => {
+        const g = grid.spots.get(app)!;
+        const r = road.get(app)!;
+        return (
+          <div
+            key={app.name}
+            className={`wr-app${app.kind === "tool" ? " tool" : ""}`}
+            style={css({
+              "--gx": g.x, "--gy": g.y, "--gw": g.w, "--gf": g.f ?? 2.6,
+              "--x": r.x, "--y": r.y, "--w": r.w, "--row": STAGES.indexOf(app.stage ?? "arbeit"),
+              "--d": `${popAt(i)}s`, "--m": `${move + i * (i < mains.length ? 0.07 : 0.04)}s`,
+            })}
+          >
+            <span className={`wr-app-icon${app.fill ? " fill" : ""}`}>{app.logo ? <img src={app.logo} alt="" draggable={false} /> : <b>{(app.label ?? app.name)[0]}</b>}</span>
+            <span className="wr-app-cap"><b>{app.label ?? app.name}</b>{app.cards > 0 && <small>{num(app.cards)} Karten</small>}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Tile({ tone, label, value, note, delay, tilt }: { tone: string; label: string; value: string; note: string; delay: number; tilt: number }) {
+  return (
+    <div className={`wr-tile ${tone}`} style={css({ "--d": `${delay}s`, "--r": `${tilt}deg` })}>
+      <span>{label}</span>
+      <b>{value}</b>
+      <small>{note}</small>
+    </div>
+  );
+}
+
+/** New Year's fireworks behind the last page: bursts that go off one after another, again and again. */
+function Fireworks() {
+  const bursts: [number, number, string, number][] = [[18, 12, "#f0cf7a", 0.4], [80, 8, "#f2a7b5", 1.3], [56, 22, "#c5dbb8", 2.1], [10, 34, "#8ba9cf", 2.8], [88, 30, "#f0cf7a", 3.5]];
+  return (
+    <div className="wr-fireworks" aria-hidden="true">
+      {bursts.map(([x, y, c, d], b) => (
+        <span key={b} className="wr-burst" style={css({ "--x": `${x}%`, "--y": `${y}%`, "--s": 0.75 + seeded(b + 40) * 0.5 })}>
+          {Array.from({ length: 14 }, (_, i) => <i key={i} style={css({ "--a": `${(i / 14) * 360}deg`, "--c": c, "--d": `${d}s` })} />)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** A Christmas tree stacked from little SIMPL cards, built from the trunk up, with a star on top. */
+function CardTree() {
+  const rows = [1, 2, 3, 4];
+  const tones = ["rose", "orange", "blue", "purple", "green"];
+  let n = 0;
+  return (
+    <div className="wr-tree" aria-hidden="true">
+      <span className="wr-tree-star" style={at(2.9)}><Star /></span>
+      {rows.map((count, r) => (
+        <div key={r} className="wr-tree-row">
+          {Array.from({ length: count }, (_, i) => {
+            const k = n++;
+            return <span key={i} className={`wr-tree-card ${tones[k % tones.length]}`} style={at(2.4 - r * 0.32 + i * 0.05)}><i /><b /></span>;
+          })}
+        </div>
+      ))}
+      <span className="wr-tree-trunk" style={at(1.1)} />
+    </div>
+  );
+}
+
+function Snow() {
+  return (
+    <div className="wr-snow" aria-hidden="true">
+      {Array.from({ length: 44 }, (_, i) => (
+        <i key={i} style={css({ "--x": `${seeded(i + 80) * 100}%`, "--y": `${seeded(i + 130) * 100}cqh`, "--s": `${0.6 + seeded(i + 90) * 1.4}cqw`, "--d": `${-seeded(i + 100) * 9}s`, "--t": `${7 + seeded(i + 110) * 6}s`, "--o": 0.35 + seeded(i + 120) * 0.55 })} />
+      ))}
     </div>
   );
 }

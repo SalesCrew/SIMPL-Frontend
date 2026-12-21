@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Pause, Play, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { explode } from "./boom";
 import { useMotionOff } from "./motion";
 import { SCENES, type SceneKey } from "./scenes";
 
@@ -14,6 +15,8 @@ export type StoryPage = {
 };
 
 const HOLD_MS = 220;
+const FULL: CSSProperties = { transform: "scaleX(1)" };
+const EMPTY: CSSProperties = { transform: "scaleX(0)" };
 const LEAVE_MS = 380;
 
 /**
@@ -22,13 +25,24 @@ const LEAVE_MS = 380;
  */
 const isControl = (target: EventTarget | null) => target instanceof Element && !!target.closest("button, a");
 
-export function StoryPlayer({ pages, chip, title, onClose }: { pages: StoryPage[]; chip: string; title: string; onClose: () => void }) {
+export function StoryPlayer({ pages, chip, title, closable = true, onEnd, onClose }: {
+  pages: StoryPage[];
+  chip: string;
+  title: string;
+  /** False on the first viewing: no close button until the last page. */
+  closable?: boolean;
+  /** Called when the last page is reached. */
+  onEnd?: () => void;
+  onClose: () => void;
+}) {
   const off = useMotionOff();
   const [view, setView] = useState({ index: 0, dir: 0, run: 0 });
   const [leaving, setLeaving] = useState<{ index: number; id: string; dir: number } | null>(null);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const bar = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const booming = useRef(false);
   const press = useRef<{ x: number; held: boolean } | null>(null);
   const hold = useRef<number | undefined>(undefined);
   const leaveTimer = useRef<number | undefined>(undefined);
@@ -59,6 +73,18 @@ export function StoryPlayer({ pages, chip, title, onClose }: { pages: StoryPage[
   }, [last, off, pages]);
 
   const restart = useCallback(() => go(0), [go]);
+  // „Zurück zum Board“: the window explodes first (not with reduced motion), then closes.
+  const leave = useCallback(async () => {
+    if (booming.current) return;
+    booming.current = true;
+    if (!off && stage.current) await explode(stage.current).catch(() => undefined);
+    onClose();
+  }, [off, onClose]);
+  const onEndRef = useRef(onEnd);
+  onEndRef.current = onEnd;
+  useEffect(() => {
+    if (view.index === last) onEndRef.current?.();
+  }, [view.index, last]);
   useEffect(() => () => { window.clearTimeout(leaveTimer.current); window.clearTimeout(hold.current); }, []);
 
   // Page timer on animation frames: it stops while held or paused and in background tabs.
@@ -104,7 +130,7 @@ export function StoryPlayer({ pages, chip, title, onClose }: { pages: StoryPage[
   // Keys work wherever focus sits inside the open dialog, also after tapping the story itself.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || booming.current) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(viewRef.current.index + 1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(viewRef.current.index - 1); }
       else if (e.key === " " && !isControl(e.target)) { e.preventDefault(); setPaused((v) => !v); }
@@ -114,13 +140,14 @@ export function StoryPlayer({ pages, chip, title, onClose }: { pages: StoryPage[
   }, [go]);
 
   const scene = SCENES[page.scene];
-  const api = { restart, close: onClose };
+  const api = { restart, close: () => void leave() };
   const shown = leaving && leaving.index !== view.index ? [leaving.index, view.index] : [view.index];
 
   return (
     <div className="wr-shell">
       <button type="button" className="wr-side wr-side-prev" aria-label="Vorherige Seite" disabled={view.index === 0} onClick={() => go(view.index - 1)}><ChevronLeft size={22} /></button>
       <div
+        ref={stage}
         className="wr-stage"
         data-paused={paused || undefined}
         data-motion={off ? "off" : undefined}
@@ -140,7 +167,10 @@ export function StoryPlayer({ pages, chip, title, onClose }: { pages: StoryPage[
           <div className="wr-progress" aria-hidden="true">
             {pages.map((p, i) => (
               <span key={p.key} className={i < view.index ? "done" : undefined}>
-                <i ref={i === view.index ? bar : undefined} style={i === view.index && !timed ? { transform: "scaleX(1)" } : undefined} />
+                <i
+                  ref={i === view.index ? bar : undefined}
+                  style={i < view.index || (i === view.index && !timed) ? FULL : i > view.index ? EMPTY : undefined}
+                />
               </span>
             ))}
           </div>
@@ -150,7 +180,7 @@ export function StoryPlayer({ pages, chip, title, onClose }: { pages: StoryPage[
             <button type="button" className="wr-round" aria-label={paused ? "Weiter abspielen" : "Anhalten"} onClick={() => setPaused((v) => !v)} hidden={!timed}>
               {paused ? <Play size={15} fill="currentColor" /> : <Pause size={15} fill="currentColor" />}
             </button>
-            <button type="button" className="wr-round" aria-label="Schließen" onClick={onClose}><X size={17} /></button>
+            {closable && <button type="button" className="wr-round" aria-label="Schließen" onClick={onClose}><X size={17} /></button>}
           </div>
         </header>
 

@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { PERSONAL_ANALYTICS_OWNER_ID } from "../personal-analytics/access";
 import { buildPages } from "./pages";
-import { canSeeWrapped } from "./source";
+import { StoryPlayer } from "./Player";
+import { canPreviewWrapped, isWrappedStats, withProjects, WRAPPED_STARTS_AT } from "./source";
 import type { WrappedStats } from "./types";
 
 // Made-up numbers: the real snapshot stays out of the public repository.
@@ -24,37 +25,103 @@ const stats: WrappedStats = {
     slowest: { title: "Großes Umbauprojekt", by: "Dan", days: 90, date: "2030-03-05", done: "2030-06-03" },
   },
   awards: [[{ icon: "heart", tone: "rose", title: "Nett", name: "Ada", value: "3", note: "mal bitte" }]],
+  projects: [
+    { name: "Alpha", cards: 30, label: "Alpha App", stage: "produktion", logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" },
+    { name: "Beta", cards: 12, stage: "test" },
+    { name: "Gamma", cards: 4, stage: "planung" },
+  ],
 };
 
 const render = (s: WrappedStats) => buildPages(s).map((p) => ({ key: p.key, label: p.label, html: renderToStaticMarkup(<>{p.render({ restart: () => {}, close: () => {} })}</>) }));
 
 describe("SIMPL Wrapped", () => {
-  it("renders every page from the numbers, with the letter right before the end", () => {
+  it("renders every page from the numbers, with the letter and Christmas right before the end", () => {
     const pages = render(stats);
     expect(pages.map((p) => p.key)).toEqual([
-      "cover", "total", "months", "people", "week", "weekend", "clock", "read", "done", "records",
-      "word", "text", "talk", "awards-0", "origin", "letter", "outro",
+      "cover", "total", "months", "projects", "people", "week", "clock", "read", "done", "records",
+      "word", "text", "talk", "awards-0", "origin", "letter", "xmas", "outro",
     ]);
     const text = (key: string) => pages.find((p) => p.key === key)!.html;
     expect(text("months")).toContain("April");
     expect(text("people")).toContain("Ada");
-    expect(text("weekend")).toContain("fast");
     expect(pages.find((p) => p.key === "read")!.label).toContain("3 Stunden");
     expect(text("records")).toContain("1:35");
     expect(text("records")).toContain("Gut Ding braucht Weile.");
     expect(text("letter")).toContain("120 Karten");
     expect(text("done")).toContain("≈ 3"); // 110 cards in 41.6 weeks
-    for (const p of pages) expect(p.label.length).toBeGreaterThan(10);
+    expect(pages.find((p) => p.key === "projects")!.label).toContain("3 Projekte dieses Jahr");
+    expect(text("projects")).toContain("Alpha App");
+    expect(text("projects")).toContain("In Testphase");
+    expect(text("projects")).toContain("schon in Produktion");
+    expect(text("outro")).toContain("Projekte");
+    expect(text("xmas")).toContain("Weihnachten");
+    expect(text("xmas")).toContain("Rutsch!");
+    for (const p of pages) {
+      expect(p.label.length).toBeGreaterThan(10);
+      // No dashes anywhere the team reads or hears.
+      expect(p.html + p.label).not.toMatch(/[–—]/);
+    }
   });
 
-  it("leaves out the records page when there are no records", () => {
-    const keys = buildPages({ ...stats, records: undefined }).map((p) => p.key);
+  it("leaves out the records and projects pages when that data is missing", () => {
+    const keys = buildPages({ ...stats, records: undefined, projects: undefined }).map((p) => p.key);
     expect(keys).not.toContain("records");
+    expect(keys).not.toContain("projects");
   });
 
-  it("is only for Kilian for now", () => {
-    expect(canSeeWrapped(PERSONAL_ANALYTICS_OWNER_ID)).toBe(true);
-    expect(canSeeWrapped("8bed383e-0000-0000-0000-000000000000")).toBe(false);
-    expect(canSeeWrapped("")).toBe(false);
+  it("adds names, stages and logos to the projects and drops anything unsafe", () => {
+    const merged = withProjects({ ...stats, projects: [{ name: "Alpha", cards: 3 }, { name: "Beta", cards: 2 }, { name: 5, cards: 1 } as never] }, {
+      projects: {
+        Alpha: { label: "Alpha App", stage: "test", logo: "https://tracker.example/logo.png" },
+        Beta: { stage: "fertig", logo: "/images/simple-mark.png" },
+      },
+    });
+    expect(merged.projects).toEqual([
+      { name: "Alpha", cards: 3, label: "Alpha App", stage: "test", logo: undefined },
+      { name: "Beta", cards: 2, label: undefined, stage: undefined, logo: "/images/simple-mark.png" },
+    ]);
+  });
+
+  it("adds apps that only live in the extras, after the counted ones and in their order", () => {
+    const merged = withProjects({ ...stats, projects: [{ name: "Alpha", cards: 3 }] }, {
+      projects: {
+        Zed: { label: "Zed Tool", stage: "test", order: 2, kind: "tool", logo: "/images/zed.png", fill: true },
+        Yon: { stage: "arbeit", order: 1, kind: "app", fill: true, logo: "javascript:alert(1)" },
+        Nope: { label: "Ohne Phase" },
+      },
+    });
+    expect(merged.projects?.map((p) => [p.name, p.cards, p.stage])).toEqual([["Alpha", 3, undefined], ["Yon", 0, "arbeit"], ["Zed", 0, "test"]]);
+    expect(merged.projects?.map((p) => [p.name, p.kind, p.fill, p.logo])).toEqual([
+      ["Alpha", undefined, undefined, undefined],
+      ["Yon", undefined, undefined, undefined],
+      ["Zed", "tool", true, "/images/zed.png"],
+    ]);
+    const html = renderToStaticMarkup(<>{buildPages(merged).find((p) => p.key === "projects")!.render({ restart: () => {}, close: () => {} })}</>);
+    expect(html).toContain("Zed Tool");
+    expect(html).not.toContain("0 Karten");
+  });
+
+  it("starts for everyone on 22 December 2026 at 17:00 in Vienna, Kilian can look earlier", () => {
+    expect(new Date(WRAPPED_STARTS_AT).toISOString()).toBe("2026-12-22T16:00:00.000Z");
+    expect(canPreviewWrapped(PERSONAL_ANALYTICS_OWNER_ID)).toBe(true);
+    expect(canPreviewWrapped("8bed383e-0000-0000-0000-000000000000")).toBe(false);
+    expect(canPreviewWrapped("")).toBe(false);
+  });
+
+  it("only accepts complete numbers from the database", () => {
+    expect(isWrappedStats(stats)).toBe(true);
+    expect(isWrappedStats(null)).toBe(false);
+    expect(isWrappedStats({ ...stats, cards: 0 })).toBe(false);
+    expect(isWrappedStats({ ...stats, hours: { created: [1, 2], done: [] } })).toBe(false);
+    expect(isWrappedStats({ ...stats, discussed: undefined })).toBe(false);
+  });
+
+  it("hides the close button on the first viewing and keeps upcoming bars empty", () => {
+    const pages = buildPages(stats);
+    const first = renderToStaticMarkup(<StoryPlayer pages={pages} chip="SIMPL" title="x" closable={false} onClose={() => {}} />);
+    const again = renderToStaticMarkup(<StoryPlayer pages={pages} chip="SIMPL" title="x" onClose={() => {}} />);
+    expect(first).not.toContain('aria-label="Schließen"');
+    expect(again).toContain('aria-label="Schließen"');
+    expect(first.match(/scaleX\(0\)/g)).toHaveLength(pages.length - 1);
   });
 });

@@ -628,7 +628,7 @@ export default function App() {
                 <kbd>⌘ K</kbd>
                 {view === "docs" && <DocsSearchPopover query={search} />}
               </div>}
-              <WrappedButton userId={current.id} />
+              <WrappedButton accountId={accountId} workspaces={allState?.workspaces} blocked={changelogTour.show || Boolean(cardEditor)} />
               <NotificationBell
                 unreadCount={unread.length}
                 open={showNews}
