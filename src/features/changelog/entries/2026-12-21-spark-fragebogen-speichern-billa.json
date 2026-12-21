@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-21T14:28:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Billa-, Kühler- und MHD-Fragebögen lassen sich wieder speichern",
+  "summary": "Im Fragebogen-Editor bei Billa, Kühlerinventur und MHD hat „Speichern“ nichts gemacht. Jetzt wird wieder gespeichert, und wenn etwas schiefgeht, steht der Grund rot im Editor.",
+  "cardId": "c5310e12-5e51-4b85-825c-c142f6f86e50",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Seit Anfang November prüft Coke Spark beim Speichern, ob jemand anderes den Fragebogen inzwischen geändert hat. Der Billa-, Kühler- und MHD-Editor haben dafür nicht mitgeschickt, welchen Stand du geöffnet hattest. Deshalb wurde dort jeder Speicherversuch abgelehnt, ohne dass eine Meldung erschien."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "„Speichern“ funktioniert im Billa-, Kühler- und MHD-Fragebogen wieder, auch bei duplizierten Fragebögen.",
+        "Klappt das Speichern nicht, zum Beispiel weil jemand anderes den Fragebogen inzwischen gespeichert hat, steht der Grund rot oben im Editor. Deine Eingaben bleiben erhalten.",
+        "Sind zugeordnete Module noch nicht geladen, ist „Speichern“ gesperrt und ein Hinweis erscheint. So gehen keine Module verloren."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Lade Coke Spark einmal neu, dann kannst du die Fragebögen wieder bearbeiten. Änderungen, die vorher nicht gespeichert wurden, musst du noch einmal eintragen."
+    }
+  ]
+}
