@@ -102,6 +102,27 @@ describe("SIMPL Wrapped", () => {
     expect(html).not.toContain("0 Karten");
   });
 
+  it("breaks an app a quarter of which is further along into two pieces on two stages", () => {
+    const merged = withProjects({ ...stats, projects: [{ name: "Alpha", cards: 3 }, { name: "Beta", cards: 2 }, { name: "Gamma", cards: 1 }] }, {
+      projects: {
+        Alpha: { stage: "arbeit", split: { stage: "produktion", corner: "tl" }, logo: "data:image/svg+xml,%3Csvg%20fill='%23123456'%3E%3C/svg%3E" },
+        Beta: { stage: "produktion", split: { stage: "produktion" } },
+        Gamma: { stage: "test", split: { stage: "irgendwo" } },
+      },
+    });
+    expect(merged.projects?.map((p) => p.split)).toEqual([{ stage: "produktion", corner: "tl" }, undefined, undefined]);
+    const page = buildPages(merged).find((p) => p.key === "projects")!;
+    expect(page.label).toContain("Alpha In Arbeit, ein Viertel davon schon In Produktion");
+    const html = renderToStaticMarkup(<>{page.render({ restart: () => {}, close: () => {} })}</>);
+    expect(html.match(/wr-app piece (big|small)/g)).toEqual(["wr-app piece big", "wr-app piece small"]);
+    expect(html).toContain("split-whole");
+    expect(html).toContain("--c:#123456");
+    const plain = html.replace(/<[^>]+>/g, "");
+    expect(plain).toContain("In Arbeit¾");
+    expect(plain).toContain("In Produktion1¼");
+    expect(plain).toContain("1¼ laufen schon in Produktion.");
+  });
+
   it("starts for everyone on 22 December 2026 at 17:00 in Vienna, Kilian can look earlier", () => {
     expect(new Date(WRAPPED_STARTS_AT).toISOString()).toBe("2026-12-22T16:00:00.000Z");
     expect(canPreviewWrapped(PERSONAL_ANALYTICS_OWNER_ID)).toBe(true);

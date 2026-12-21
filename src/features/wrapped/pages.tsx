@@ -1,9 +1,9 @@
 import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Sparkles, Star, Sunrise, Type } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { LETTER } from "./letter";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
 import type { StoryPage } from "./Player";
-import type { Award, AwardIcon, Project, ProjectStage, WrappedStats } from "./types";
+import type { Award, AwardIcon, Corner, Project, ProjectStage, WrappedStats } from "./types";
 
 const MONTH = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const MONTH_SHORT = ["Jän", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
@@ -42,7 +42,9 @@ export function buildPages(s: WrappedStats): StoryPage[] {
   const apps = s.projects ?? [];
   const mains = apps.filter((a) => a.kind !== "tool");
   const tools = apps.filter((a) => a.kind === "tool");
-  const live = apps.filter((a) => a.stage === "produktion").length;
+  /** How much runs in production: a broken-off quarter counts as ¼, the rest of that app as ¾. */
+  const live = stageAmount(tilesOf(apps), "produktion");
+  const breaks = apps.some((a) => a.split);
   const move = moveAt(apps);
 
   const pages: StoryPage[] = [
@@ -92,14 +94,16 @@ export function buildPages(s: WrappedStats): StoryPage[] {
       },
     },
     ...(apps.length >= 2 ? [{
-      key: "projects", scene: "projects" as const, duration: tools.length ? 12500 : 11000,
-      label: `${projectsText(mains.length)}${tools.length ? ` und ${tools.length} kleine Tools` : ""} dieses Jahr: ${apps.map((a) => `${a.label ?? a.name} ${STAGE_LABEL[a.stage ?? "arbeit"]}`).join(", ")}.`,
+      key: "projects", scene: "projects" as const, duration: (tools.length ? 12500 : 11000) + (breaks ? 2200 : 0),
+      label: `${projectsText(mains.length)}${tools.length ? ` und ${tools.length} kleine Tools` : ""} dieses Jahr: ${apps
+        .map((a) => `${a.label ?? a.name} ${STAGE_LABEL[a.stage ?? "arbeit"]}${a.split ? `, ein Viertel davon schon ${STAGE_LABEL[a.split.stage]}` : ""}`)
+        .join(", ")}.`,
       render: () => (
         <div className="wr-p wr-projects">
           <Rise className="wr-eyebrow">Unsere Projekte</Rise>
           <Say as="h2" text={`Dieses Jahr: **${projectsText(mains.length)}.**`} />
           <Roadmap apps={apps} />
-          {live > 0 && <Rise className="wr-chip" delay={move + 1.5}><b>{live}</b> {live === 1 ? "läuft" : "laufen"} schon in Produktion.</Rise>}
+          {live > 0 && <Rise className="wr-chip" delay={move + (breaks ? 3.7 : 1.5)}><b>{amountText(live)}</b> {live <= 1 ? "läuft" : "laufen"} schon in Produktion.</Rise>}
         </div>
       ),
     }] : []),
@@ -536,18 +540,36 @@ function gridSpots(mains: Project[], tools: Project[]) {
   return { spots, tag };
 }
 
+/** What sits on the roadmap: one tile per app, or two pieces for an app that breaks. */
+type RoadTile = { app: Project; stage: ProjectStage; piece?: "big" | "small" };
+const TILE = 11.5;
+/** Apps per stage; the two pieces of a broken app count as ¾ and ¼. */
+const stageAmount = (tiles: RoadTile[], stage: ProjectStage) =>
+  tiles.filter((t) => t.stage === stage).reduce((sum, t) => sum + (t.piece === "small" ? 0.25 : t.piece === "big" ? 0.75 : 1), 0);
+/** 9.25 → "9¼", 0.75 → "¾". */
+const amountText = (n: number) => {
+  const whole = Math.floor(n + 1e-9);
+  const quarter = Math.round((n - whole) * 4);
+  return `${whole > 0 || !quarter ? whole : ""}${["", "¼", "½", "¾"][quarter]}`;
+};
+const tilesOf = (apps: Project[]): RoadTile[] =>
+  apps.flatMap((app): RoadTile[] =>
+    app.split ? [{ app, stage: app.stage ?? "arbeit", piece: "big" }, { app, stage: app.split.stage, piece: "small" }] : [{ app, stage: app.stage ?? "arbeit" }],
+  );
+
 /** Roadmap: per stage the projects first, then the tools; a full line wraps below. */
-function roadSpots(apps: Project[]) {
-  const spots = new Map<Project, Spot>();
+function roadSpots(tiles: RoadTile[]) {
+  const spots = new Map<RoadTile, Spot>();
   for (const stage of STAGES) {
-    const here = apps.filter((a) => (a.stage ?? "arbeit") === stage);
+    const here = tiles.filter((t) => t.stage === stage);
     let x = 11;
     let y = 6.6;
     let lineH = 0;
     let lineMain = false;
-    for (const a of [...here.filter((h) => h.kind !== "tool"), ...here.filter((h) => h.kind === "tool")]) {
-      const tool = a.kind === "tool";
-      const w = tool ? 7.6 : 11.5;
+    for (const t of [...here.filter((h) => h.app.kind !== "tool"), ...here.filter((h) => h.app.kind === "tool")]) {
+      const tool = t.app.kind === "tool";
+      const w = tool ? 7.6 : t.piece === "small" ? TILE * SHARD_W : TILE;
+      const h = t.piece === "small" ? TILE * SHARD_H : w;
       if (x > 11 && x + w > 86) {
         y += lineH + 1.8;
         x = 11;
@@ -555,13 +577,45 @@ function roadSpots(apps: Project[]) {
         lineMain = false;
       }
       lineMain ||= !tool;
-      spots.set(a, { x, y: y + (tool && lineMain ? (11.5 - w) / 2 : 0), w });
-      lineH = Math.max(lineH, lineMain ? 11.5 : w);
+      spots.set(t, { x, y: y + (h < TILE && lineMain ? (TILE - h) / 2 : 0), w });
+      lineH = Math.max(lineH, lineMain ? TILE : w);
       x += w + (tool ? 1.8 : 2.2);
     }
   }
   return spots;
 }
+
+/** The crack through a breaking logo, drawn for the top left quarter, from the top edge to the left edge (percent of the tile). */
+const CRACK: [number, number][] = [[46, 0], [43.5, 9], [47, 18], [43, 27], [46.5, 36], [43.5, 44], [46, 50], [38, 55], [31, 47], [23, 55], [15, 48], [7, 54], [0, 50]];
+/** How far the broken-off quarter reaches across and down the tile (the crack is jagged, so not exactly half). */
+const SHARD_W = Math.max(...CRACK.map(([x]) => x)) / 100;
+const SHARD_H = Math.max(...CRACK.map(([, y]) => y)) / 100;
+/** Clip shapes of the two pieces and the crack line, mirrored to the corner that breaks off. */
+function breakShapes(corner: Corner) {
+  const fx = (x: number) => (corner[1] === "r" ? 100 - x : x);
+  const fy = (y: number) => (corner[0] === "b" ? 100 - y : y);
+  const crack = CRACK.map(([x, y]) => [fx(x), fy(y)]);
+  const poly = (pts: number[][]) => `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(", ")})`;
+  return {
+    small: poly([[fx(0), fy(0)], ...crack]),
+    big: poly([[fx(100), fy(0)], [fx(100), fy(100)], [fx(0), fy(100)], ...[...crack].reverse()]),
+    line: crack.map(([x, y]) => `${x},${y}`).join(" "),
+    /** Direction the small piece flies off in when it breaks. */
+    dx: corner[1] === "r" ? 1 : -1,
+    dy: corner[0] === "b" ? 1 : -1,
+  };
+}
+/** Colours of an SVG logo, so the shards that fly off have the logo's colours; white for other logos. */
+function logoColors(logo?: string) {
+  if (!logo?.startsWith("data:image/svg+xml")) return [];
+  try {
+    return [...new Set(decodeURIComponent(logo).match(/#[0-9a-f]{6}\b/gi) ?? [])].slice(0, 3);
+  } catch {
+    return [];
+  }
+}
+/** Size of a breaking app while it hangs in the foreground, in cqw. */
+const FRONT = 32;
 
 /**
  * First the apps pop in as a grid of icons, then each one flies to its stage on the roadmap.
@@ -573,16 +627,17 @@ function Roadmap({ apps }: { apps: Project[] }) {
   const tools = apps.filter((a) => a.kind === "tool");
   const move = moveAt(apps);
   const grid = gridSpots(mains, tools);
-  const road = roadSpots(apps);
+  const tiles = tilesOf(apps);
+  const road = roadSpots(tiles);
   const popAt = (i: number) => (i < mains.length ? 1.1 + i * 0.16 : 1.35 + mains.length * 0.16 + (i - mains.length) * 0.08);
   return (
     <div className="wr-road">
       <i className="wr-road-line" style={at(move + 0.15)} />
       {STAGES.map((stage, r) => {
-        const count = apps.filter((a) => (a.stage ?? "arbeit") === stage).length;
+        const count = stageAmount(tiles, stage);
         return (
           <div key={stage} className={`wr-road-stage ${stage}${count ? "" : " empty"}`} style={css({ "--row": r, "--d": `${move + 0.3 + r * 0.12}s` })}>
-            <i /><span>{STAGE_LABEL[stage]}</span>{count > 0 && <b>{count}</b>}
+            <i /><span>{STAGE_LABEL[stage]}</span>{count > 0 && <b>{amountText(count)}</b>}
           </div>
         );
       })}
@@ -593,7 +648,9 @@ function Roadmap({ apps }: { apps: Project[] }) {
       )}
       {[...mains, ...tools].map((app, i) => {
         const g = grid.spots.get(app)!;
-        const r = road.get(app)!;
+        const m = move + i * (i < mains.length ? 0.07 : 0.04);
+        if (app.split) return <Breaking key={app.name} app={app} grid={g} pieces={tiles.filter((t) => t.app === app).map((t) => [t, road.get(t)!])} pop={popAt(i)} m={m} />;
+        const r = road.get(tiles.find((t) => t.app === app)!)!;
         return (
           <div
             key={app.name}
@@ -601,7 +658,7 @@ function Roadmap({ apps }: { apps: Project[] }) {
             style={css({
               "--gx": g.x, "--gy": g.y, "--gw": g.w, "--gf": g.f ?? 2.6,
               "--x": r.x, "--y": r.y, "--w": r.w, "--row": STAGES.indexOf(app.stage ?? "arbeit"),
-              "--d": `${popAt(i)}s`, "--m": `${move + i * (i < mains.length ? 0.07 : 0.04)}s`,
+              "--d": `${popAt(i)}s`, "--m": `${m}s`,
             })}
           >
             <span className={`wr-app-icon${app.fill ? " fill" : ""}`}>{app.logo ? <img src={app.logo} alt="" draggable={false} /> : <b>{(app.label ?? app.name)[0]}</b>}</span>
@@ -610,6 +667,69 @@ function Roadmap({ apps }: { apps: Project[] }) {
         );
       })}
     </div>
+  );
+}
+
+/**
+ * An app that is partly further along: while the others fly to the roadmap it rises into the foreground,
+ * shakes, cracks and breaks. The big piece flies to its own stage, the broken-off quarter to the later one.
+ * Rest state (and reduced motion): just the two pieces on the roadmap.
+ */
+function Breaking({ app, grid, pieces, pop, m }: { app: Project; grid: Spot; pieces: [RoadTile, Spot][]; pop: number; m: number }) {
+  const shape = breakShapes(app.split!.corner);
+  const colors = logoColors(app.logo);
+  const front = { "--cx": MID - FRONT / 2, "--cw": FRONT, "--m": `${m}s` };
+  const icon = (clip?: string) => (
+    <span className={`wr-app-icon${app.fill ? " fill" : ""}`} style={clip ? { clipPath: clip } : undefined}>
+      {app.logo ? <img src={app.logo} alt="" draggable={false} /> : <b>{(app.label ?? app.name)[0]}</b>}
+    </span>
+  );
+  return (
+    <Fragment>
+      <i className="wr-split-dim" style={css(front)} aria-hidden="true" />
+      <div className="wr-app split-whole" style={css({ ...front, "--gx": grid.x, "--gy": grid.y, "--gw": grid.w, "--gf": grid.f ?? 2.6, "--d": `${pop}s` })}>
+        <span className="wr-split-shake">
+          {icon()}
+          <svg className="wr-split-crack" viewBox="0 0 100 100" aria-hidden="true">
+            <polyline className="glow" points={shape.line} pathLength={1} />
+            <polyline className="line" points={shape.line} pathLength={1} />
+          </svg>
+        </span>
+        <span className="wr-app-cap"><b>{app.label ?? app.name}</b>{app.cards > 0 && <small>{num(app.cards)} Karten</small>}</span>
+      </div>
+      {pieces.map(([t, r]) => {
+        const small = t.piece === "small";
+        const away = small ? 4.2 : -1.3;
+        return (
+          <div
+            key={t.piece}
+            className={`wr-app piece ${t.piece}`}
+            aria-hidden="true"
+            style={css({
+              ...front,
+              "--x": small && shape.dx > 0 ? r.x - TILE * (1 - SHARD_W) : r.x,
+              "--y": small && shape.dy > 0 ? r.y - TILE * (1 - SHARD_H) : r.y,
+              "--w": TILE, "--row": STAGES.indexOf(t.stage),
+              "--sx": shape.dx * away, "--sy": shape.dy * away, "--sr": `${shape.dx * (small ? 15 : -5)}deg`,
+            })}
+          >
+            {icon(small ? shape.small : shape.big)}
+          </div>
+        );
+      })}
+      <span className="wr-split-burst" style={css(front)} aria-hidden="true">
+        <b />
+        {Array.from({ length: 18 }, (_, k) => (
+          <i
+            key={k}
+            style={css({
+              "--a": `${(k / 18) * 360 + seeded(k + 70) * 16}deg`, "--r": 14 + seeded(k + 90) * 22, "--s": 1.1 + seeded(k + 110) * 2.2,
+              "--t": `${(seeded(k + 130) - 0.5) * 540}deg`, "--c": k % 3 === 0 || !colors.length ? "#ffffff" : colors[k % colors.length],
+            })}
+          />
+        ))}
+      </span>
+    </Fragment>
   );
 }
 

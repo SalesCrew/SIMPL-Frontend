@@ -1086,3 +1086,121 @@
 @keyframes wr-cap { from { opacity: 0; translate: 0 1.2em; } to { opacity: 1; translate: 0 0; } }
 @keyframes wr-cap-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes wr-live { 50% { box-shadow: 0 0 0 1.8cqw #45c28f26, 0 0 32px #45c28fdd; } }
+
+/* ---------- An app that breaks: a quarter of it is already further along ----------
+   Timeline from --m (when the others leave the grid): 0 to 0.65 s it rises into the foreground,
+   0.9 to 1.6 s it shakes and cracks, at 1.6 s it bursts, the pieces drift apart and at 2.05 s fly to the roadmap.
+   Rest state: only the two pieces, each on its stage; the whole tile, dim, crack and burst are hidden. */
+.wr-split-dim {
+  position: absolute;
+  inset: -9cqw -7cqw;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse 70% 42% at 50% 40%, #040b10f2, #040b10c4 55%, #040b1000);
+  animation: wr-split-dim 2.75s ease var(--m) both;
+}
+.wr-app.split-whole,
+.wr-app.piece {
+  z-index: 4;
+}
+.wr-app.split-whole {
+  visibility: hidden;
+  left: calc(var(--cx) * 1cqw);
+  top: calc(40% - var(--cw) * 0.5cqw);
+  width: calc(var(--cw) * 1cqw);
+  animation: wr-split-lift 1.62s var(--m) backwards;
+}
+.wr-split-shake { position: relative; display: block; animation: wr-split-shake 0.7s linear calc(var(--m) + 0.9s) both; }
+.wr-split-crack { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wr-split-crack polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wr-crack 0.66s linear calc(var(--m) + 0.92s) both;
+}
+.wr-split-crack .glow { stroke: #ffffffe6; stroke-width: 4.2; }
+.wr-split-crack .line { stroke: #0e141d; stroke-width: 1.7; }
+.wr-app.piece {
+  filter: drop-shadow(0 1cqw 1.8cqw #0008);
+  animation: wr-piece 2.9s var(--m) both;
+}
+.wr-app.piece .wr-app-icon { box-shadow: none; animation: none; }
+.wr-split-burst {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--cx) * 1cqw);
+  top: calc(40% - var(--cw) * 0.5cqw);
+  width: calc(var(--cw) * 1cqw);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.wr-split-burst b,
+.wr-split-burst b::after {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+}
+.wr-split-burst b {
+  background: radial-gradient(circle, #fff 0, #fffffff2 12%, #ffffff59 30%, #ffffff00 58%);
+  animation: wr-flash 0.5s ease-out calc(var(--m) + 1.6s) both;
+}
+/* Shockwave ring around the burst. */
+.wr-split-burst b::after {
+  content: "";
+  width: 100%;
+  box-shadow: inset 0 0 0 0.7cqw #ffffffcc, 0 0 2.4cqw #ffffff66;
+  animation: wr-ring 0.7s cubic-bezier(0.1, 0.7, 0.3, 1) calc(var(--m) + 1.62s) both;
+}
+.wr-split-burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * 1cqw);
+  aspect-ratio: 1;
+  background: var(--c);
+  clip-path: polygon(0 18%, 100% 0, 72% 100%);
+  opacity: 0;
+  animation: wr-shard 0.95s cubic-bezier(0.12, 0.75, 0.3, 1) calc(var(--m) + 1.6s) both;
+}
+@keyframes wr-split-dim { 0% { opacity: 0; } 16%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes wr-split-lift {
+  0% { visibility: visible; left: calc(var(--gx) * 1cqw); top: calc(var(--gy) * 1cqw); width: calc(var(--gw) * 1cqw); font-size: calc(var(--gf) * 1cqw); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  40%, 100% { visibility: visible; left: calc(var(--cx) * 1cqw); top: calc(40% - var(--cw) * 0.5cqw); width: calc(var(--cw) * 1cqw); font-size: 2.6cqw; }
+}
+@keyframes wr-split-shake {
+  0%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  8% { translate: -0.5cqw 0.2cqw; rotate: -1.5deg; }
+  16% { translate: 0.5cqw -0.2cqw; rotate: 1.5deg; }
+  24% { translate: -0.3cqw -0.3cqw; rotate: -0.8deg; }
+  32%, 44% { translate: 0 0; rotate: 0deg; scale: 1.01; }
+  52% { translate: -0.8cqw 0.4cqw; rotate: -2.5deg; scale: 1.02; }
+  60% { translate: 0.9cqw -0.3cqw; rotate: 3deg; scale: 1.03; }
+  68% { translate: -0.9cqw -0.4cqw; rotate: -3deg; scale: 1.04; }
+  76% { translate: 1cqw 0.5cqw; rotate: 3.5deg; scale: 1.05; }
+  84% { translate: -1.1cqw 0.2cqw; rotate: -3.5deg; scale: 1.06; }
+  92% { translate: 0.8cqw -0.5cqw; rotate: 2.5deg; scale: 1.07; }
+}
+@keyframes wr-crack { 0% { stroke-dashoffset: 1; } 18%, 52% { stroke-dashoffset: 0.52; } 82%, 100% { stroke-dashoffset: 0; } }
+@keyframes wr-piece {
+  0%, 55.1% { opacity: 0; left: calc(var(--cx) * 1cqw); top: calc(40% - var(--cw) * 0.5cqw); width: calc(var(--cw) * 1cqw); translate: 0 0; rotate: 0deg; }
+  55.2% { opacity: 1; left: calc(var(--cx) * 1cqw); top: calc(40% - var(--cw) * 0.5cqw); width: calc(var(--cw) * 1cqw); translate: 0 0; rotate: 0deg; animation-timing-function: cubic-bezier(0.15, 0.85, 0.3, 1); }
+  63% { translate: calc(var(--sx) * 1cqw) calc(var(--sy) * 1cqw); rotate: var(--sr); animation-timing-function: ease-in-out; }
+  70.7% { left: calc(var(--cx) * 1cqw); top: calc(40% - var(--cw) * 0.5cqw); width: calc(var(--cw) * 1cqw); translate: calc(var(--sx) * 1.18cqw) calc(var(--sy) * 1.18cqw); rotate: calc(var(--sr) * 1.15); animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1); }
+  100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes wr-flash { 0% { opacity: 0; scale: 0.2; } 12% { opacity: 1; scale: 0.8; } 100% { opacity: 0; scale: 1.5; } }
+@keyframes wr-ring { 0% { opacity: 0.95; scale: 0.15; } 100% { opacity: 0; scale: 2.3; } }
+@keyframes wr-shard {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateX(0) rotate(0deg); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateX(calc(var(--r) * 1cqw)) rotate(var(--t)); }
+}

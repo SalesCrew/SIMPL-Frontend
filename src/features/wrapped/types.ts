@@ -62,4 +62,8 @@ export type Project = {
   fill?: boolean;
   /** "tool": a small helper app without its own board project, drawn smaller. */
   kind?: "tool";
+  /** A quarter of the app is already further along: on the roadmap that corner of the logo breaks off and goes to this stage. */
+  split?: { stage: ProjectStage; corner: Corner };
 };
+/** Which quarter of the logo breaks off: top left, top right, bottom left, bottom right. */
+export type Corner = "tl" | "tr" | "bl" | "br";
