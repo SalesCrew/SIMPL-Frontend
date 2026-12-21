@@ -1,0 +1,27 @@
+{
+  "publishedAt": "2026-12-21T11:25:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Die Marktliste 2027 ist eingespielt",
+  "summary": "Die Kundenliste 2027 ist über „Universumsmarktliste aktualisieren“ in „Märkte“ übernommen: 283 Märkte aktualisiert, 4 neu angelegt, 2 inaktiv gesetzt. Vor allem Universums-Markt und Besuchsrhythmus sind jetzt auf dem Stand 2027.",
+  "cardId": "8128f968-4c04-40ec-989d-4ec37ddec47a",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "283 Märkte haben die Werte aus der Liste 2027 bekommen, vor allem „Universums-Markt“ (52 Märkte neu dabei, 75 nicht mehr) und „Besuchsrhythmus“ (171 geändert). Dazu kommen kleinere Korrekturen bei Standardmarkt-Nr., Name f. DB, Name, Adresse, Region und Mitarbeiter.",
+        "„Name“ kommt aus der Spalte „Name“ (E) und „Name f. DB“ aus „Kürzel f. DB“ (K). Beim ersten Versuch zeigte „Name“ auf „Einzelhändler“ (D), damit wären rund 6.300 Marktnamen überschrieben worden, etwa „Spar“ zu „Sparmarkt“.",
+        "4 Märkte sind neu angelegt: S9731, S9732, S9733 und S9734.",
+        "2 Märkte fehlen in der Liste und sind jetzt inaktiv: S101999 (der Standort läuft als S1019 weiter) und S6829. Ihre Besuche und Auswertungen bleiben gespeichert.",
+        "S1019, S3391 und S5008 waren reine Kühlermärkte und sind jetzt „Universum · Kühler“. Der Markt am Hohen Markt mit seinem Kühler läuft jetzt unter S0041, der alte, inaktive S0041 ist gelöscht.",
+        "Fünf Märkte, die in Spark schon inaktiv sind, bleiben inaktiv, obwohl sie in der Liste stehen: S6929, S6950, S9361, S9639 und S9669."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Ein paar Einzelfälle brauchen noch deine Entscheidung: die 3 Kühler von S6829 (eventuell zu S9725), die eigenen Kühlermärkte am selben Standort wie S6841 und S6950 (verknüpfen) und bei S9610 die neue Stammnr. ab 01.2027, die samt 3 Kühlern noch am alten Markt S0218 hängt.\n\nFlex-Kampagnen, die vor dem 21.12. angelegt wurden, enthalten die 4 neuen Märkte nicht."
+    }
+  ]
+}
