@@ -1090,7 +1090,8 @@
 /* ---------- An app that breaks: a quarter of it is already further along ----------
    Timeline from --m (when the others leave the grid): 0 to 0.65 s it rises into the foreground,
    0.9 to 1.6 s it shakes and cracks, at 1.6 s it bursts, the pieces drift apart and at 2.05 s fly to the roadmap.
-   Rest state: only the two pieces, each on its stage; the whole tile, dim, crack and burst are hidden. */
+   Rest state: only the two pieces, each on its stage; the whole tile, dim, crack and burst are hidden.
+   Shards and ring start visible, so they fill forwards only: nothing of the burst may show before it goes off. */
 .wr-split-dim {
   position: absolute;
   inset: -9cqw -7cqw;
@@ -1158,7 +1159,7 @@
   content: "";
   width: 100%;
   box-shadow: inset 0 0 0 0.7cqw #ffffffcc, 0 0 2.4cqw #ffffff66;
-  animation: wr-ring 0.7s cubic-bezier(0.1, 0.7, 0.3, 1) calc(var(--m) + 1.62s) both;
+  animation: wr-split-ring 0.7s cubic-bezier(0.1, 0.7, 0.3, 1) calc(var(--m) + 1.62s) forwards;
 }
 .wr-split-burst i {
   position: absolute;
@@ -1169,7 +1170,7 @@
   background: var(--c);
   clip-path: polygon(0 18%, 100% 0, 72% 100%);
   opacity: 0;
-  animation: wr-shard 0.95s cubic-bezier(0.12, 0.75, 0.3, 1) calc(var(--m) + 1.6s) both;
+  animation: wr-split-shard 0.95s cubic-bezier(0.12, 0.75, 0.3, 1) calc(var(--m) + 1.6s) forwards;
 }
 @keyframes wr-split-dim { 0% { opacity: 0; } 16%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes wr-split-lift {
@@ -1198,8 +1199,8 @@
   100% { opacity: 1; translate: 0 0; rotate: 0deg; }
 }
 @keyframes wr-flash { 0% { opacity: 0; scale: 0.2; } 12% { opacity: 1; scale: 0.8; } 100% { opacity: 0; scale: 1.5; } }
-@keyframes wr-ring { 0% { opacity: 0.95; scale: 0.15; } 100% { opacity: 0; scale: 2.3; } }
-@keyframes wr-shard {
+@keyframes wr-split-ring { 0% { opacity: 0.95; scale: 0.15; } 100% { opacity: 0; scale: 2.3; } }
+@keyframes wr-split-shard {
   0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateX(0) rotate(0deg); }
   70% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateX(calc(var(--r) * 1cqw)) rotate(var(--t)); }
