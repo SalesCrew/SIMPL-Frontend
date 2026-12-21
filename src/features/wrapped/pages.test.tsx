@@ -24,7 +24,7 @@ const stats: WrappedStats = {
     fastest: { title: "Tippfehler im Login", by: "Cleo", seconds: 95, date: "2030-04-01" },
     slowest: { title: "Großes Umbauprojekt", by: "Dan", days: 90, date: "2030-03-05", done: "2030-06-03" },
   },
-  awards: [[{ icon: "heart", tone: "rose", title: "Nett", name: "Ada", value: "3", note: "mal bitte" }]],
+  awards: [[{ icon: "spark", tone: "green", title: "Funke", name: "Bo", value: "X", note: "angestoßen" }, { icon: "heart", tone: "rose", title: "Nett", name: "Ada", value: "3", note: "mal bitte" }]],
   projects: [
     { name: "Alpha", cards: 30, label: "Alpha App", stage: "produktion", logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" },
     { name: "Beta", cards: 12, stage: "test" },
@@ -56,6 +56,7 @@ describe("SIMPL Wrapped", () => {
     expect(text("outro")).toContain("Projekte");
     expect(text("xmas")).toContain("Weihnachten");
     expect(text("xmas")).toContain("Rutsch!");
+    expect(text("awards-0")).toContain("lucide-sparkles"); // the spark icon renders, not an empty circle
     for (const p of pages) {
       expect(p.label.length).toBeGreaterThan(10);
       // No dashes anywhere the team reads or hears.

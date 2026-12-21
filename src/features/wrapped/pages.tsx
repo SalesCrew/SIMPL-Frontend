@@ -1,4 +1,4 @@
-import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Star, Sunrise, Type } from "lucide-react";
+import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Sparkles, Star, Sunrise, Type } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { LETTER } from "./letter";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
@@ -681,6 +681,7 @@ function Hearts() {
 const AWARD_ICON: Record<AwardIcon, ReactNode> = {
   sunrise: <Sunrise size={18} />, scissors: <Scissors size={18} />, scroll: <ScrollText size={18} />, heart: <Heart size={18} />,
   camera: <Camera size={18} />, text: <Type size={18} />, coffee: <Coffee size={18} />, message: <MessageSquare size={18} />,
+  spark: <Sparkles size={18} />,
 };
 
 function AwardCard({ award, delay }: { award: Award; delay: number }) {
