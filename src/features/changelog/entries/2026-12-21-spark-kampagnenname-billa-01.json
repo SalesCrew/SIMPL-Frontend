@@ -1,0 +1,27 @@
+{
+  "publishedAt": "2026-12-21T12:51:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Kampagnenname „2027_Coca-Cola_STANDARD Billa 01“ korrigiert",
+  "summary": "Die Billa-Kampagne für RED 01/2027 war mit einem Tippfehler im Namen angelegt. Sie heißt jetzt richtig „2027_Coca-Cola_STANDARD Billa 01“, sonst hat sich an ihr nichts geändert.",
+  "cardId": "10b6b4cf-84f5-4fc7-886a-70e3319719b1",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Beim Anlegen hatte sich im Namen ein Zeichen vertippt: Die Kampagne hieß „202/_Coca-Cola_STANDARD Billa 01“ statt „2027_Coca-Cola_STANDARD Billa 01“. Den Namen einer bestehenden Kampagne kann man im FB Management nicht selbst ändern."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Kampagne heißt jetzt „2027_Coca-Cola_STANDARD Billa 01“, auch in Listen und Exporten.",
+        "Zeitraum (04.01. bis 29.01.2027), Märkte und Status „Geplant“ sind gleich geblieben."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Die Kampagne startet wie geplant am 04.01.2027. Vertippt sich ein Kampagnenname, gib kurz Bescheid, dann korrigieren wir ihn."
+    }
+  ]
+}
