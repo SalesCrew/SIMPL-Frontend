@@ -38,6 +38,7 @@ import { BrandLogo } from "./components/BrandLogo";
 import { TeamAvatars } from "./components/TeamAvatars";
 import { NotificationBell } from "./components/NotificationBell";
 import { ChangelogButton } from "./features/changelog/ChangelogButton";
+import { WrappedButton } from "./features/wrapped/WrappedButton";
 import { CHANGELOG_TOUR } from "./features/feature-tour/acknowledgement";
 import { useFeatureTour } from "./features/feature-tour/useFeatureTour";
 import { useCardParty } from "./features/card-party/useCardParty";
@@ -627,6 +628,7 @@ export default function App() {
                 <kbd>⌘ K</kbd>
                 {view === "docs" && <DocsSearchPopover query={search} />}
               </div>}
+              <WrappedButton userId={current.id} />
               <NotificationBell
                 unreadCount={unread.length}
                 open={showNews}

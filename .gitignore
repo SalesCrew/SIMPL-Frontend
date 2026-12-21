@@ -7,3 +7,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Real team numbers for local previews; the repository is public.
+*.local.json

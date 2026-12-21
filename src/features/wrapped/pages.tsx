@@ -1,0 +1,505 @@
+import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, Scissors, ScrollText, Snail, Sunrise, Type } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { LETTER } from "./letter";
+import { at, Count, Letters, num, Rise, Say } from "./motion";
+import type { StoryPage } from "./Player";
+import type { Award, AwardIcon, WrappedStats } from "./types";
+
+const MONTH = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const MONTH_SHORT = ["Jän", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+const DAY = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+const DAY_SHORT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+
+const monthOf = (iso: string) => Number(iso.slice(5, 7)) - 1;
+const dayLong = (iso: string) => `${Number(iso.slice(8, 10))}. ${MONTH[monthOf(iso)]}`;
+const dayShort = (iso: string) => `${Number(iso.slice(8, 10))}. ${MONTH_SHORT[monthOf(iso)]}`;
+const argmax = (values: number[]) => values.reduce((best, v, i) => (v > values[best] ? i : best), 0);
+const css = (vars: Record<string, string | number>) => vars as CSSProperties;
+/** "einer Stunde", "3 Stunden" – rounded the way people say it. */
+const hoursText = (hours: number) => (hours < 1.25 ? "einer Stunde" : `${Math.round(hours)} Stunden`);
+const hoursShort = (hours: number) => (hours < 1.25 ? "1 h" : `${Math.round(hours)} h`);
+const DAY_MS = 86_400_000;
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
+/** 133 s → "2 Minuten" for a sentence, "2:13" + "Min." for a big number. */
+const quickWords = (sec: number) => (sec < 60 ? `${sec} Sekunden` : sec < 120 ? "einer Minute" : sec < 3600 ? `${Math.floor(sec / 60)} Minuten` : `${Math.round(sec / 3600)} Stunden`);
+const quickValue = (sec: number): [string, string] =>
+  sec < 60 ? [String(sec), "Sek."] : sec < 3600 ? [`${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`, "Min."] : [String(Math.round(sec / 3600)), "Std."];
+const seeded = (i: number) => { const x = Math.sin(i * 12.9898 + 4.1414) * 43758.5453; return x - Math.floor(x); };
+
+export function buildPages(s: WrappedStats): StoryPage[] {
+  const top = s.creators[0];
+  const peakMonth = s.months.reduce((a, b) => (b.created > a.created ? b : a));
+  const lowMonth = s.months.reduce((a, b) => (b.created < a.created ? b : a));
+  const busyDay = argmax(s.weekdays.created);
+  const doneDay = argmax(s.weekdays.done);
+  const weekend = s.weekdays.created[5] + s.weekdays.created[6];
+  const peakHour = argmax(s.hours.created);
+  const chars = s.text.descriptions + s.text.comments;
+  const bookPages = Math.round(chars / 1800);
+  const word = s.words[0];
+  const first = s.milestones[0];
+  const perWeek = Math.round(s.done / Math.max(1, daysBetween(s.since, s.asOf) / 7));
+  const rec = s.records;
+
+  const pages: StoryPage[] = [
+    {
+      key: "cover", scene: "cover", duration: 5200, label: `SIMPL Wrapped ${s.year}. Unser Jahr in Karten.`,
+      render: () => (
+        <div className="wr-p wr-center wr-cover">
+          <FloatingCards />
+          <Rise className="wr-eyebrow">SIMPL Wrapped · {s.workspace}</Rise>
+          <h2 className="wr-year"><Letters text={String(s.year)} /></h2>
+          <Say className="wr-say-foot" delay={1.05} text="Unser Jahr in **Karten.** Los geht’s." />
+        </div>
+      ),
+    },
+    {
+      key: "total", scene: "total", label: `${s.cards} Karten, ${s.done} davon fertig, ${s.open} offen.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Seit dem {dayLong(s.since)}</Rise>
+          <Say text={`**${num(s.cards)} Karten.** ${num(s.done)} davon sind schon **fertig.**`} />
+          <div className="wr-hero"><Count to={s.cards} delay={0.5} duration={1.6} /></div>
+          <CardGrid total={s.cards} done={s.done} />
+          <Rise className="wr-note" delay={2.4}><b>{s.open}</b> {s.open === 1 ? "ist" : "sind"} noch offen. Fürs neue Jahr.</Rise>
+        </div>
+      ),
+    },
+    {
+      key: "months", scene: "months", label: `Rekordmonat ${MONTH[monthOf(peakMonth.m)]} mit ${peakMonth.created} neuen Karten.`,
+      render: () => {
+        const max = peakMonth.created;
+        return (
+          <div className="wr-p">
+            <Rise className="wr-eyebrow">Neue Karten pro Monat</Rise>
+            <Say text={`Der **${MONTH[monthOf(peakMonth.m)]}** hat alles gesprengt: **${peakMonth.created}** neue Karten.`} />
+            <div className="wr-bars">
+              {s.months.map((m, i) => (
+                <div key={m.m} className={`wr-bar${m === peakMonth ? " top" : ""}`} style={css({ "--h": m.created / max, "--d": `${0.9 + i * 0.09}s` })}>
+                  <span className="wr-bar-n">{m.created}</span>
+                  <i />
+                  <span className="wr-bar-l">{MONTH_SHORT[monthOf(m.m)]}</span>
+                </div>
+              ))}
+            </div>
+            <Rise className="wr-chip" delay={2.3}>{MONTH[monthOf(lowMonth.m)]}: nur {lowMonth.created}.{[6, 7].includes(monthOf(lowMonth.m)) ? " Sommer halt." : ""}</Rise>
+          </div>
+        );
+      },
+    },
+    {
+      key: "people", scene: "people", duration: 8500, label: `${top.name} hat die meisten Karten angelegt: ${top.n}.`,
+      render: () => {
+        const podium = [s.creators[1], s.creators[0], s.creators[2]].filter(Boolean);
+        const rest = s.creators.slice(3);
+        return (
+          <div className="wr-p">
+            <Rise className="wr-eyebrow">Wer am meisten angelegt hat</Rise>
+            <Say text={`**${top.name}** hat die meisten Karten angelegt: **${top.n}.**`} />
+            <div className="wr-podium">
+              {podium.map((p) => {
+                const place = s.creators.indexOf(p) + 1;
+                return (
+                  <div key={p.name} className={`wr-step wr-step-${place}`} style={at(place === 1 ? 1.5 : place === 2 ? 1.15 : 0.9)}>
+                    <span className="wr-avatar">{p.name[0]}</span>
+                    <b className="wr-step-name">{p.name}</b>
+                    <span className="wr-step-block">
+                      <span className="wr-step-n"><Count to={p.n} delay={place === 1 ? 1.6 : 1.2} duration={1} /></span>
+                      <small>{place}.</small>
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+            <ol className="wr-rest">
+              {rest.map((p, i) => (
+                <li key={p.name} style={css({ "--w": p.n / top.n, "--d": `${2.2 + i * 0.12}s` })}>
+                  <span className="wr-rank">{i + 4}</span>
+                  <span className="wr-name">{p.name}</span>
+                  <i className="wr-track"><i /></i>
+                  <b>{p.n}</b>
+                </li>
+              ))}
+            </ol>
+          </div>
+        );
+      },
+    },
+    {
+      key: "week", scene: "week", label: `${DAY[busyDay]} ist Kartentag, erledigt wird am ${DAY[doneDay]}.`,
+      render: () => {
+        const max = Math.max(...s.weekdays.created, ...s.weekdays.done);
+        return (
+          <div className="wr-p">
+            <Rise className="wr-eyebrow">Die Woche</Rise>
+            <Say text={`Der **${DAY[busyDay]}** ist Kartentag. Erledigt wird am **${DAY[doneDay]}.**`} />
+            <div className="wr-week">
+              {DAY_SHORT.map((d, i) => (
+                <div key={d} className={`wr-day${i === busyDay ? " busy" : ""}${i === doneDay ? " doneday" : ""}${i >= 5 ? " weekend" : ""}`} style={at(1 + i * 0.1)}>
+                  <div className="wr-day-bars">
+                    <i className="c" style={css({ "--h": s.weekdays.created[i] / max })} />
+                    <i className="d" style={css({ "--h": s.weekdays.done[i] / max })} />
+                  </div>
+                  <span>{d}</span>
+                </div>
+              ))}
+            </div>
+            <Rise className="wr-legend" delay={2}><span><i className="c" />angelegt</span><span><i className="d" />erledigt</span></Rise>
+          </div>
+        );
+      },
+    },
+    {
+      key: "weekend", scene: "weekend", label: weekend === 0 ? "Am Wochenende wurde keine einzige Karte angelegt." : `Am Wochenende kamen ${weekend} Karten.`,
+      render: () => (
+        <div className="wr-p wr-center wr-weekend">
+          <Rise className="wr-eyebrow">Karten am Wochenende</Rise>
+          <div className="wr-zero"><Count to={weekend} delay={0.4} duration={0.8} /></div>
+          <Say text={weekend === 0 ? "**Null.** Das Wochenende war **heilig.**" : `Nur **${weekend}.** Das Wochenende war **fast** heilig.`} delay={0.9} />
+          <div className="wr-sleep" aria-hidden="true">
+            {["Sa", "So"].map((d, i) => <span key={d} style={at(1.6 + i * 0.2)}>{d}<i>z</i><i>z</i><i>z</i></span>)}
+          </div>
+          <Rise className="wr-note" delay={2.4}>{num(s.cards - weekend)} von {num(s.cards)} Karten kamen unter der Woche.</Rise>
+        </div>
+      ),
+    },
+    {
+      key: "clock", scene: "clock", label: `Um ${peakHour} Uhr kommen die meisten Karten. Die späteste wurde um ${s.latestDone} erledigt.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Die Uhrzeit</Rise>
+          <Say text={`Um **${peakHour} Uhr** kommen die meisten Karten rein.`} />
+          <Dial hours={s.hours.created} peak={peakHour} late={s.latestDone} />
+          <Rise className="wr-chip" delay={2.6}><Moon size={14} /> Die späteste wurde um <b>{s.latestDone}</b> erledigt.</Rise>
+        </div>
+      ),
+    },
+    {
+      key: "read", scene: "read", label: `Die Hälfte aller Karten war nach ${hoursText(s.read.medianMinutes / 60)} gelesen.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Vom Anlegen bis „Gelesen“</Rise>
+          <Say text={`Die Hälfte aller Karten war nach **${hoursText(s.read.medianMinutes / 60)}** gelesen.`} />
+          <Stopwatch minutes={s.read.medianMinutes} />
+          <Rise className="wr-chip" delay={2.6}><b>{s.read.withinFive}</b> sogar in unter 5 Minuten.</Rise>
+        </div>
+      ),
+    },
+    {
+      key: "done", scene: "done", duration: 7500, label: `Die Hälfte aller Karten war nach ${hoursText(s.speed.medianHours)} erledigt, ${s.speed.sameDay} noch am selben Tag.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Vom Anlegen bis „Fertig“</Rise>
+          <Say text={`Und nach **${hoursText(s.speed.medianHours)}** erledigt. **${s.speed.sameDay}** sogar noch am selben Tag.`} />
+          <Journey read={hoursShort(s.read.medianMinutes / 60)} done={hoursShort(s.speed.medianHours)} />
+          <div className="wr-pair">
+            <Rise className="wr-stat" delay={2.4}><small>Rekordtag</small><b>{s.speed.recordDay.n}</b><span>erledigt am {dayShort(s.speed.recordDay.date)}</span></Rise>
+            <Rise className="wr-stat" delay={2.6}><small>Pro Woche erledigt</small><b>{`≈ ${perWeek}`}</b><span>Karten im Schnitt</span></Rise>
+          </div>
+        </div>
+      ),
+    },
+    ...(rec ? [{
+      key: "records", scene: "records", duration: 10000,
+      label: `Am schnellsten erledigt: „${rec.fastest.title}“ nach ${quickWords(rec.fastest.seconds)}. Am längsten gewartet: „${rec.slowest.title}“, ${rec.slowest.days} Tage.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Die Rekorde</Rise>
+          <Say text={`Die schnellste Karte war nach **${quickWords(rec.fastest.seconds)}** fertig. Die geduldigste nach **${rec.slowest.days} Tagen.**`} />
+          <div className="wr-race">
+            <RecordCard tone="green" icon={<Rabbit />} kind="Am schnellsten erledigt" title={rec.fastest.title} by={rec.fastest.by} date={rec.fastest.date}
+              value={quickValue(rec.fastest.seconds)} delay={1.5} run={0.5} />
+            <RecordCard tone="orange" icon={<Snail />} kind="Am längsten gewartet" title={rec.slowest.title} by={rec.slowest.by} date={rec.slowest.date}
+              value={[String(rec.slowest.days), "Tage"]} delay={2.1} run={5.5} />
+          </div>
+          <Rise className="wr-chip" delay={4.4}>
+            {/zugang/i.test(rec.fastest.title) && /zugang/i.test(rec.slowest.title) ? "Beide wollten übrigens einen Zugang." : "Gut Ding braucht Weile."}
+          </Rise>
+        </div>
+      ),
+    } satisfies StoryPage] : []),
+    {
+      key: "word", scene: "word", label: `Das Wort des Jahres: ${word.w}, ${word.n}-mal in Kartentiteln.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Am häufigsten in Kartentiteln</Rise>
+          <Say text={`Das Wort des Jahres: **${word.w}.**`} />
+          <Cloud words={s.words} />
+          <Rise className="wr-chip" delay={2.6}><b>{word.n}-mal</b> in einem Kartentitel</Rise>
+        </div>
+      ),
+    },
+    {
+      key: "text", scene: "text", label: `${num(chars)} Zeichen geschrieben, das sind ${bookPages} Buchseiten.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Beschreibungen und Kommentare</Rise>
+          <div className="wr-hero wr-hero-sm"><Count to={chars} delay={0.3} duration={1.8} /><small>Zeichen</small></div>
+          <Say text={`Das sind **${bookPages} Buchseiten.** Ein kleiner Roman über Software.`} delay={1.4} />
+          <Book pages={bookPages} />
+          <Rise className="wr-chip" delay={3}>Dazu <b>{s.text.screenshots}</b> Screenshots.</Rise>
+        </div>
+      ),
+    },
+    {
+      key: "talk", scene: "talk", label: `Die meistdiskutierte Karte hatte ${s.discussed.comments} Kommentare.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">{num(s.comments)} Kommentare im Jahr</Rise>
+          <Say text={`Die meistdiskutierte Karte: **${s.discussed.comments} Kommentare.**`} />
+          <Discussion title={s.discussed.title} by={s.discussed.by} comments={s.discussed.comments} />
+        </div>
+      ),
+    },
+    ...s.awards.map((group, k): StoryPage => ({
+      key: `awards-${k}`, scene: k % 2 ? "awards2" : "awards", duration: 9000,
+      label: `Awards: ${group.map((a) => `${a.title} – ${a.name}`).join(", ")}.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Die Awards {s.awards.length > 1 ? `· ${k + 1}/${s.awards.length}` : ""}</Rise>
+          <Say text={k === 0 ? "Und die **Awards** gehen an …" : "Noch mehr **Awards.**"} />
+          <div className="wr-awards">{group.map((a, i) => <AwardCard key={a.title} award={a} delay={1 + i * 0.45} />)}</div>
+        </div>
+      ),
+    })),
+    {
+      key: "origin", scene: "origin", duration: 8000, label: `Karte 1 kam am ${dayLong(first.date)}. Karte 500 kommt ${s.year + 1}.`,
+      render: () => (
+        <div className="wr-p">
+          <Rise className="wr-eyebrow">Wie alles anfing</Rise>
+          <Say text={`Karte **#1** kam am **${dayLong(first.date)}:** „${first.title ?? ""}“.`} />
+          <ol className="wr-line">
+            {s.milestones.map((m, i) => (
+              <li key={m.k} style={at(1.2 + i * 0.28)}>
+                <b>#{m.k}</b><span>{m.by}</span><small>{dayShort(m.date)}</small>
+              </li>
+            ))}
+            <li className="next" style={at(1.2 + s.milestones.length * 0.28 + 0.2)}><b>#500</b><span>?</span><small>{s.year + 1}</small></li>
+          </ol>
+          <Say className="wr-say-small" delay={3} text={`Karte **500** kommt ${s.year + 1}. Wer sie anlegt, wird’s **merken.**`} />
+        </div>
+      ),
+    },
+    {
+      key: "letter", scene: "letter", duration: 21000,
+      label: `Eine Nachricht von ${LETTER.from}: ${LETTER.greeting.replaceAll("**", "")} ${LETTER.paragraphs(num(s.cards)).join(" ")} ${LETTER.closing} ${LETTER.from}`,
+      render: () => {
+        const paragraphs = LETTER.paragraphs(num(s.cards));
+        return (
+          <div className="wr-p wr-letter">
+            <Hearts />
+            <Rise className="wr-eyebrow">Eine Nachricht von {LETTER.from}</Rise>
+            <Say as="h2" className="wr-letter-hi" delay={0.5} text={LETTER.greeting} />
+            {paragraphs.map((t, i) => <Rise key={i} as="p" className="wr-letter-p" delay={1.5 + i * 2.4}>{t}</Rise>)}
+            <div className="wr-sign" style={at(1.5 + paragraphs.length * 2.4 + 0.3)}>
+              <span>{LETTER.closing}</span>
+              <b>{LETTER.from}</b>
+              <svg className="wr-swoosh" viewBox="0 0 200 24" aria-hidden="true"><path pathLength={1} d="M3 16 C 40 6, 80 22, 120 12 S 180 6, 197 14" /></svg>
+              <Heart className="wr-heart" aria-hidden="true" />
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      key: "outro", scene: "outro", label: `Danke, Team. Auf ${s.year + 1}.`,
+      render: ({ restart, close }) => (
+        <div className="wr-p wr-center wr-outro">
+          <Say as="h2" className="wr-say-big" text={`Danke, Team. Auf **${s.year + 1}.**`} />
+          <div className="wr-summary" style={at(0.9)}>
+            <header><span>SIMPL Wrapped</span><b>{s.year}</b></header>
+            <dl>
+              <div><dt>Karten</dt><dd>{num(s.cards)}</dd></div>
+              <div><dt>Fertig</dt><dd>{num(s.done)}</dd></div>
+              <div><dt>Gelesen nach</dt><dd>{hoursShort(s.read.medianMinutes / 60)}</dd></div>
+              <div><dt>Erledigt nach</dt><dd>{hoursShort(s.speed.medianHours)}</dd></div>
+              <div><dt>Top</dt><dd>{top.name}</dd></div>
+              <div><dt>Wort</dt><dd>{word.w}</dd></div>
+              <div><dt>Rekordmonat</dt><dd>{MONTH[monthOf(peakMonth.m)]}</dd></div>
+              <div><dt>Wochenende</dt><dd>{weekend}</dd></div>
+            </dl>
+          </div>
+          <Rise className="wr-actions" delay={1.6}>
+            <button type="button" className="wr-btn" onClick={restart}>Nochmal</button>
+            <button type="button" className="wr-btn wr-btn-main" onClick={close}>Zurück zum Board</button>
+          </Rise>
+        </div>
+      ),
+    },
+  ];
+  return pages;
+}
+
+// ---------- Visuals ----------
+
+function FloatingCards() {
+  // Spots above and below the title, so the cards never cross the text.
+  const cards: [string, number, number][] = [
+    ["green", 6, 13], ["blue", 60, 9], ["orange", 30, 25], ["purple", 72, 27],
+    ["rose", 8, 80], ["green", 50, 88], ["orange", 70, 74],
+  ];
+  return (
+    <div className="wr-floaters" aria-hidden="true">
+      {cards.map(([tone, x, y], i) => (
+        <span key={i} className={`wr-mini ${tone}`} style={css({ "--x": `${x}%`, "--y": `${y}%`, "--r": `${-12 + seeded(i + 9) * 24}deg`, "--d": `${0.15 + i * 0.12}s`, "--t": `${3.2 + seeded(i + 5) * 2.4}s`, "--s": 0.72 + seeded(i + 7) * 0.4 })}>
+          <i /><b /><b />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function CardGrid({ total, done }: { total: number; done: number }) {
+  return (
+    <div className="wr-grid" aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => (
+        <i key={i} className={i < done ? "on" : "open"} style={at(0.5 + (i / total) * 1.6)} />
+      ))}
+    </div>
+  );
+}
+
+function Dial({ hours, peak, late }: { hours: number[]; peak: number; late: string }) {
+  const max = Math.max(...hours);
+  const point = (h: number, r: number) => {
+    const a = (h / 24) * Math.PI * 2 - Math.PI / 2;
+    return [150 + Math.cos(a) * r, 150 + Math.sin(a) * r] as const;
+  };
+  const [lh, lm] = late.split(":").map(Number);
+  const [mx, my] = point(lh + lm / 60, 128);
+  return (
+    <div className="wr-dial">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="62" className="wr-dial-ring" />
+        {hours.map((v, h) => {
+          const [x0, y0] = point(h + 0.5, 70);
+          const [x1, y1] = point(h + 0.5, 70 + 4 + (v / max) * 62);
+          return <line key={h} x1={x0} y1={y0} x2={x1} y2={y1} className={h === peak ? "peak" : v ? "on" : "off"} style={at(0.9 + h * 0.035)} />;
+        })}
+        {[0, 6, 12, 18].map((h) => {
+          const [x, y] = point(h, 146);
+          return <text key={h} x={x} y={y + 4} className="wr-dial-h">{h}</text>;
+        })}
+        <circle cx={mx} cy={my} r="5" className="wr-dial-moon" style={at(2.6)} />
+      </svg>
+      <div className="wr-dial-c"><b><Count to={peak} delay={0.9} duration={1.1} /></b><span>Uhr</span></div>
+    </div>
+  );
+}
+
+function Stopwatch({ minutes }: { minutes: number }) {
+  const shown = Math.min(minutes, 60) / 60;
+  return (
+    <div className="wr-watch">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        {Array.from({ length: 60 }, (_, i) => {
+          const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+          const r0 = i % 5 ? 100 : 94;
+          return <line key={i} x1={120 + Math.cos(a) * r0} y1={120 + Math.sin(a) * r0} x2={120 + Math.cos(a) * 106} y2={120 + Math.sin(a) * 106} className={i / 60 < shown ? "on" : undefined} style={at(0.8 + (i / 60) * 1.4)} />;
+        })}
+        <circle cx="120" cy="120" r="84" className="wr-watch-track" />
+        <circle cx="120" cy="120" r="84" className="wr-watch-fill" pathLength={1} style={css({ "--p": shown })} />
+      </svg>
+      <div className="wr-watch-c"><b>{minutes < 75 ? <Count to={Math.round(minutes)} delay={0.8} duration={1.4} /> : Math.round(minutes / 60)}</b><span>{minutes < 75 ? "Minuten" : "Stunden"}</span></div>
+    </div>
+  );
+}
+
+function Journey({ read, done }: { read: string; done: string }) {
+  return (
+    <div className="wr-journey" aria-hidden="true">
+      <i className="wr-journey-line" />
+      <i className="wr-journey-dot" />
+      {[["Angelegt", "0"], ["Gelesen", read], ["Fertig", done]].map(([k, v], i) => (
+        <div key={k} className="wr-stop" style={at(0.9 + i * 0.55)}><i /><b>{v}</b><span>{k}</span></div>
+      ))}
+    </div>
+  );
+}
+
+function Cloud({ words }: { words: { w: string; n: number }[] }) {
+  const [win, ...rest] = words.slice(0, 14);
+  if (!win) return null;
+  const max = win.n;
+  const half = Math.ceil(rest.length / 2);
+  // The winner sits in the middle, the others around it; bigger words for more mentions.
+  const order = [...rest.slice(0, half), win, ...rest.slice(half)];
+  return (
+    <div className="wr-cloud" aria-hidden="true">
+      {order.map((w) => {
+        const i = words.indexOf(w);
+        return (
+          <span key={w.w} className={w === win ? "win" : undefined} style={css({ "--s": 0.3 + (w.n / max) * 0.34, "--d": `${w === win ? 1.7 : 0.6 + i * 0.07}s`, "--f": `${-seeded(i) * 6}s` })}>{w.w}</span>
+        );
+      })}
+    </div>
+  );
+}
+
+function Book({ pages }: { pages: number }) {
+  return (
+    <div className="wr-book" aria-hidden="true">
+      {Array.from({ length: Math.min(pages, 60) }, (_, i) => (
+        <i key={i} style={css({ "--d": `${1.6 + i * 0.03}s`, "--r": `${-3 + seeded(i) * 6}deg`, "--x": `${-6 + seeded(i + 4) * 12}px` })} />
+      ))}
+    </div>
+  );
+}
+
+function Discussion({ title, by, comments }: { title: string; by: string; comments: number }) {
+  const short = title.length > 70 ? `${title.slice(0, 68).trimEnd()} …` : title;
+  return (
+    <div className="wr-talk" aria-hidden="true">
+      <div className="wr-mock" style={at(0.9)}>
+        <span className="wr-mock-by"><i>{by[0]}</i>{by}</span>
+        <p>{short}</p>
+        <span className="wr-mock-foot"><MessageSquare size={14} /> <Count to={comments} delay={1.4} duration={2.4} /></span>
+      </div>
+      {Array.from({ length: comments }, (_, i) => (
+        <span key={i} className="wr-bubble" style={css({ "--x": `${8 + seeded(i) * 78}%`, "--y": `${seeded(i + 30) < 0.5 ? 4 + seeded(i + 2) * 18 : 72 + seeded(i + 2) * 20}%`, "--d": `${1.4 + i * 0.2}s`, "--w": `${38 + seeded(i + 11) * 44}px` })}><i /></span>
+      ))}
+    </div>
+  );
+}
+
+function RecordCard({ tone, icon, kind, title, by, date, value, delay, run }: {
+  tone: string; icon: ReactNode; kind: string; title: string; by: string; date: string; value: [string, string]; delay: number; run: number;
+}) {
+  return (
+    <div className={`wr-rec ${tone}`} style={css({ "--d": `${delay}s`, "--run": `${run}s`, "--d2": `${delay + 0.7}s` })}>
+      <div className="wr-rec-top">
+        <span className="wr-rec-k">{kind}</span>
+        <b className="wr-rec-v">{value[0]}<small>{value[1]}</small></b>
+      </div>
+      <p className="wr-rec-title">„{title}“</p>
+      <span className="wr-rec-by">angelegt von {by} · {dayShort(date)}</span>
+      <span className="wr-rec-track" aria-hidden="true"><i /><span className="wr-rec-runner">{icon}</span></span>
+    </div>
+  );
+}
+
+function Hearts() {
+  return (
+    <div className="wr-hearts" aria-hidden="true">
+      {Array.from({ length: 7 }, (_, i) => (
+        <Heart key={i} style={css({ "--x": `${8 + seeded(i + 40) * 84}%`, "--s": 0.6 + seeded(i + 50) * 0.9, "--d": `${-seeded(i + 60) * 9}s`, "--t": `${8 + seeded(i + 70) * 5}s` })} />
+      ))}
+    </div>
+  );
+}
+
+const AWARD_ICON: Record<AwardIcon, ReactNode> = {
+  sunrise: <Sunrise size={18} />, scissors: <Scissors size={18} />, scroll: <ScrollText size={18} />, heart: <Heart size={18} />,
+  camera: <Camera size={18} />, text: <Type size={18} />, coffee: <Coffee size={18} />, message: <MessageSquare size={18} />,
+};
+
+function AwardCard({ award, delay }: { award: Award; delay: number }) {
+  return (
+    <div className={`wr-award ${award.tone}`} style={at(delay)}>
+      <span className="wr-award-icon">{AWARD_ICON[award.icon]}</span>
+      <span className="wr-award-t">{award.title}</span>
+      <b className="wr-award-n">{award.name}</b>
+      <span className="wr-award-v"><b>{award.value}</b> {award.note}</span>
+    </div>
+  );
+}

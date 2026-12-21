@@ -1,0 +1,51 @@
+.wrapped-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 4px 0 11px;
+  overflow: hidden;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #3f8a69 0%, #245c45 60%, #1a4535 100%);
+  box-shadow: 0 1px 2px #1a453540, inset 0 1px 0 #ffffff2e;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 200ms ease;
+}
+.wrapped-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, #ffffff40 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: wrapped-sheen 5.5s ease-in-out 1.5s infinite;
+}
+.wrapped-button b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: #1d4a37;
+  font-size: 11px;
+  background: #c5dbb8;
+}
+.wrapped-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px #1a453538, inset 0 1px 0 #ffffff2e;
+}
+.wrapped-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fafbf9, 0 0 0 3.5px #9bb692;
+}
+@keyframes wrapped-sheen {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-button::after { animation: none; }
+}
