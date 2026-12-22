@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-22-spark-kuehler-schon-vergeben",
+  "app": "Coke Spark",
+  "baseUrl": "http://127.0.0.1:3037",
+  "expect": "Welcome back",
+  "hide": [
+    "nextjs-portal"
+  ],
+  "shots": [
+    {
+      "title": "Lies, wo der Kühler schon steht",
+      "text": "Öffne unter „Märkte“ den Markt und klick bei „Kühler Geräte“ auf „Kühler hinzufügen“. Ist eine der Nummern schon vergeben, steht nach „Speichern“ über dem Formular, bei welchem Markt der Kühler eingetragen ist.\n\nDeine Eingaben bleiben stehen. Hast du dich vertippt, korrigier die Nummer und speichere noch einmal.",
+      "alt": "Marktdetails mit Testdaten: rote Meldung, dass die internal_id 50000001 schon beim inaktiven Markt Testmarkt Alt eingetragen ist, darunter das Kühler-Formular",
+      "path": "/",
+      "actions": [
+        {
+          "waitFor": "input[type=email]"
+        },
+        {
+          "fill": [
+            "input[type=email]",
+            "admin@preview.invalid"
+          ]
+        },
+        {
+          "fill": [
+            "input[type=password]",
+            "vorschau"
+          ]
+        },
+        {
+          "click": "button[type=submit]"
+        },
+        {
+          "waitFor": "a[href=\"/admin/maerkte\"]"
+        },
+        {
+          "click": "a[href=\"/admin/maerkte\"]"
+        },
+        {
+          "waitFor": "text=\"Testmarkt Neu\""
+        },
+        {
+          "click": "text=\"Testmarkt Neu\""
+        },
+        {
+          "waitFor": "role=button[name=\"Kühler hinzufügen\"]"
+        },
+        {
+          "click": "role=button[name=\"Kühler hinzufügen\"]"
+        },
+        {
+          "fill": [
+            "input[placeholder=\"internal_id\"]",
+            "50000001"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"Serial Number\"]",
+            "TEST-0001"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"Tech. Ident. No.\"]",
+            "5000000000001"
+          ]
+        },
+        {
+          "fill": [
+            "input[placeholder=\"Model\"]",
+            "TESTKÜHLER 500"
+          ]
+        },
+        {
+          "click": "div:has(> input[placeholder=\"internal_id\"]) >> role=button[name=\"Speichern\"]"
+        },
+        {
+          "waitFor": "span:has-text(\"Kühler nicht gespeichert\")"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "span:has-text(\"Kühler nicht gespeichert\")",
+          "pad": 6,
+          "label": "Grund und Markt",
+          "text": "Die vergebene Nummer und der Markt, bei dem der Kühler schon steht.",
+          "marker": "bottom-right"
+        }
+      ],
+      "settle": 600
+    }
+  ]
+}

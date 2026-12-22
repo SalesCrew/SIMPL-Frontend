@@ -1,0 +1,50 @@
+{
+  "publishedAt": "2026-12-22T15:20:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Du siehst, bei welchem Markt ein Kühler schon eingetragen ist",
+  "summary": "Ist ein Kühler schon vergeben, kam beim Hinzufügen nur „Ein interner Fehler ist aufgetreten“. Jetzt nennt die Meldung die Nummer und den Markt, bei dem der Kühler steht.",
+  "cardId": "4fc8d3c0-8acd-47f5-9fed-5df4a51ecf54",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Jeder Kühler kann nur bei einem Markt eingetragen sein. Hing er noch am alten Standort, ließ er sich beim neuen Markt nicht hinzufügen. Den Grund hat Coke Spark aber nicht angezeigt."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Meldung erscheint, wenn die internal_id oder die Tech. Ident. No. schon vergeben ist, beim Hinzufügen und beim Bearbeiten.",
+        "Sie nennt Name, Adresse und Flex-Nummer des anderen Markts und sagt dazu, wenn er inaktiv oder gelöscht ist.",
+        "Bekommt ein Universumsmarkt seinen ersten Kühler und gehört die Stammnr. schon zu einem anderen Markt, steht auch das in der Meldung."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Steht der Kühler noch beim alten Markt, leg ihn nicht mit einer anderen Nummer neu an. Gib uns kurz Bescheid, dann hängen wir ihn um."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-22-spark-kuehler-schon-vergeben/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Marktdetails mit Testdaten: rote Meldung, dass die internal_id 50000001 schon beim inaktiven Markt Testmarkt Alt eingetragen ist, darunter das Kühler-Formular",
+      "title": "Lies, wo der Kühler schon steht",
+      "text": "Öffne unter „Märkte“ den Markt und klick bei „Kühler Geräte“ auf „Kühler hinzufügen“. Ist eine der Nummern schon vergeben, steht nach „Speichern“ über dem Formular, bei welchem Markt der Kühler eingetragen ist.\n\nDeine Eingaben bleiben stehen. Hast du dich vertippt, korrigier die Nummer und speichere noch einmal.",
+      "annotations": [
+        {
+          "label": "Grund und Markt",
+          "text": "Die vergebene Nummer und der Markt, bei dem der Kühler schon steht."
+        }
+      ],
+      "focus": {
+        "x": 0.7028,
+        "y": 0.6381,
+        "w": 0.2889,
+        "h": 0.0467
+      }
+    }
+  ]
+}
