@@ -21,6 +21,8 @@ const NAME = [
 type SimplSignatureProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
   /** Seconds to wait before the first move. */
   delay?: number;
+  /** How long the moves take: 1 is the full 2.3 seconds, 0.6 plays them in 1.4. */
+  pace?: number;
   /** The background it stands on: SIMPL's bright greens on dark, the standard logo colours on light. */
   on?: "dark" | "light";
   /** What screen readers say. */
@@ -30,17 +32,18 @@ type SimplSignatureProps = Omit<HTMLAttributes<HTMLSpanElement>, "children"> & {
 /**
  * The SIMPL brand sting: the card slides into the open S and its momentum carries the logo aside
  * while the name follows it in. About 2.3 seconds, then it rests on the standard logo.
+ * SIMPL Wrapped ends on it, and the loading screen (AccessLoading) plays it a little faster.
  *
  * Pure CSS (simpl-signature.css): it honours reduced motion, pauses with the story, and plays once per
  * mount, so give it a new `key` to play it again. Size it with `width` (or `--sig-width`); the height follows.
  */
-export function SimplSignature({ delay = 0, on = "dark", label = "SIMPL", className, style, ...rest }: SimplSignatureProps) {
+export function SimplSignature({ delay = 0, pace = 1, on = "dark", label = "SIMPL", className, style, ...rest }: SimplSignatureProps) {
   return (
     <span
       {...rest}
       className={className ? `simpl-signature ${className}` : "simpl-signature"}
       data-on={on}
-      style={{ "--sig-delay": `${delay}s`, ...style } as CSSProperties}
+      style={{ "--sig-delay": `${delay}s`, "--sig-pace": pace, ...style } as CSSProperties}
     >
       <svg viewBox="90 28 1430 444" role="img" aria-label={label}>
         <g className="sig-lockup">

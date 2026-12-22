@@ -1,7 +1,10 @@
 import { RefreshCw } from "lucide-react";
-import { BrandLogo } from "./BrandLogo";
+import { SimplSignature } from "./SimplSignature";
 
-/** Presentation only: the account and workspace gates remain in App/useWorkspace. */
+/**
+ * Presentation only: the account and workspace gates remain in App/useWorkspace.
+ * The logo builds itself once while the gates run; nothing waits for it to finish.
+ */
 export function AccessLoading({
   message = "Zugriffsrechte werden geprüft",
   error,
@@ -14,9 +17,7 @@ export function AccessLoading({
   return (
     <main className="access-loading" data-state={error ? "error" : "loading"}>
       <div className="access-loading-content">
-        <div className="access-loading-brand" role="img" aria-label="SIMPL">
-          <BrandLogo />
-        </div>
+        <SimplSignature className="access-loading-brand" on="light" pace={0.6} />
         <div className="access-loading-track" aria-hidden="true"><span /></div>
         <div className="access-loading-status" role="status" aria-live="polite" aria-atomic="true">
           <h1>{error ? "Zugriff konnte nicht geprüft werden" : message}</h1>

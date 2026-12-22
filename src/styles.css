@@ -2235,15 +2235,8 @@ textarea {
   text-align: center;
   animation: access-loading-enter 0.25s ease-out both;
 }
-.access-loading-brand {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  color: #263d31;
-  font-size: 28px;
-  font-weight: var(--font-weight-bold);
-  line-height: 1;
-}
+/* The name in the same size as beside the 36px mark on the login page. */
+.access-loading-brand { --sig-width: 103px; margin-block: 2px; }
 .access-loading-track {
   width: 112px;
   height: 3px;

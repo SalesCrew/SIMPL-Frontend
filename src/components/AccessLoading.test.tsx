@@ -3,10 +3,11 @@ import { describe, expect, it } from "vitest";
 import { AccessLoading } from "./AccessLoading";
 
 describe("Clean access-check loading screen", () => {
-  it("shows just the shared logo, subtle indicator and accessible status", () => {
+  it("builds the SIMPL logo in its light colours above a subtle indicator and accessible status", () => {
     const html = renderToStaticMarkup(<AccessLoading />);
     expect(html).toContain('aria-label="SIMPL"');
-    expect(html).toContain('src="/images/simple-mark.png"');
+    expect(html).toContain('class="simpl-signature access-loading-brand" data-on="light"');
+    expect(html).not.toContain("<img");
     expect(html).toContain('class="access-loading-track" aria-hidden="true"');
     expect(html).toContain('role="status" aria-live="polite" aria-atomic="true"');
     expect(html).toContain("Zugriffsrechte werden geprüft");

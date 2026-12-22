@@ -1,7 +1,7 @@
 import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Sparkles, Star, Sunrise, Type } from "lucide-react";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { LETTER } from "./letter";
-import { SimplSignature } from "./SimplSignature";
+import { SimplSignature } from "../../components/SimplSignature";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
 import type { StoryPage } from "./Player";
 import type { Award, AwardIcon, Project, ProjectStage, Side, WrappedStats } from "./types";

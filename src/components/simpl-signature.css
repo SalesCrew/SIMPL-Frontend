@@ -1,4 +1,4 @@
-/* SIMPL signature: the brand sting for the end of a story.
+/* SIMPL signature: the brand sting, for the end of a story and for the loading screen.
    The logo appears with its middle card pulled out. The card slides into its slot, and its momentum
    carries the logo aside while the name follows it in. About 2.3 seconds, then it rests on the standard logo.
 
@@ -13,6 +13,7 @@
   --sig-soft: #8fe0b9;   /* the card in the middle */
   --sig-ink: #fff;       /* the name */
   --sig-delay: 0s;       /* wait before the first move; needs a unit */
+  --sig-pace: 1;         /* stretches every move alike, so the hand-over from card to logo stays seamless */
   display: inline-block;
   width: var(--sig-width, 9em);
   line-height: 0;
@@ -37,22 +38,22 @@
 .sig-mark {
   fill: var(--sig-strong);
   transform-origin: 246.2px 250.1px;
-  animation: sig-mark 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay) both;
+  animation: sig-mark calc(0.6s * var(--sig-pace)) cubic-bezier(0.22, 1, 0.36, 1) var(--sig-delay) both;
 }
 /* 0.45s  The card sets off along the slot and speeds up all the way (t squared). It docks at 1.05s, at full speed. */
 .sig-card {
   fill: var(--sig-soft);
-  animation: sig-card 0.6s cubic-bezier(0.333, 0, 0.667, 0.333) calc(var(--sig-delay) + 0.45s) both;
+  animation: sig-card calc(0.6s * var(--sig-pace)) cubic-bezier(0.333, 0, 0.667, 0.333) calc(var(--sig-delay) + 0.45s * var(--sig-pace)) both;
 }
 /* 1.05s  The key beat. The whole logo takes over exactly the speed the card arrives with and coasts to rest
           (cubic out). The two moves are tuned to each other: 2 * 340 / 0.6s = 3 * 465 / 1.23s. */
 .sig-lockup {
-  animation: sig-push 1.23s cubic-bezier(0.333, 1, 0.667, 1) calc(var(--sig-delay) + 1.05s) both;
+  animation: sig-push calc(1.23s * var(--sig-pace)) cubic-bezier(0.333, 1, 0.667, 1) calc(var(--sig-delay) + 1.05s * var(--sig-pace)) both;
 }
 /* 1.11s  The name rides along: one letter after the other, each closing up from behind. */
 .sig-name { fill: var(--sig-ink); }
 .sig-letter {
-  animation: sig-letter 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sig-delay) + 1.11s + var(--sig-i, 0) * 0.07s) both;
+  animation: sig-letter calc(0.7s * var(--sig-pace)) cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sig-delay) + (1.11s + var(--sig-i, 0) * 0.07s) * var(--sig-pace)) both;
 }
 .sig-letter:nth-child(2) { --sig-i: 1; }
 .sig-letter:nth-child(3) { --sig-i: 2; }
