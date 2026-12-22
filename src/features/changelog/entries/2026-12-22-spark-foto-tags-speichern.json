@@ -1,0 +1,28 @@
+{
+  "publishedAt": "2026-12-22T15:30:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Tags bei „Bilder Upload“ lassen sich wieder speichern",
+  "summary": "Hing an einem Foto aus einem früheren Besuch ein alter Tag, ging „Weiter“ nicht mehr und es kam „Die Tag-Auswahl passt nicht zur aktuellen Foto-Frage“. Das ist behoben.",
+  "cardId": "b6cb1395-fffb-47ec-95e7-ddffb44653d7",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Der Fragebogen zeigt auch Fotos aus früheren Besuchen im selben Markt und RED-Monat. Trug eines davon einen Tag, den die Frage nicht mehr anbietet, hat Coke Spark die Tags aller früheren Fotos abgelehnt. Den alten Tag konntest du nicht abwählen, weil er in der Auswahl nicht zu sehen war."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Tags, die schon an einem früheren Foto hängen, blockieren „Weiter“ und das Abschicken nicht mehr.",
+        "Frühere Fotos behalten ihre Tags, auch wenn die Frage sie nicht mehr anbietet.",
+        "Neu vergeben kannst du weiterhin nur Tags, die bei der Frage zur Auswahl stehen."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Hängst du gerade bei „Bilder Upload“ fest, tippe noch einmal auf „Weiter“. Deine Fotos musst du nicht löschen und nicht neu hochladen."
+    }
+  ]
+}
