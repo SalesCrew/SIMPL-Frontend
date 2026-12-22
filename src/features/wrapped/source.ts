@@ -5,8 +5,8 @@ import type { Project, ProjectStage, Side, WrappedStats } from "./types";
 export const WRAPPED_YEAR = 2026;
 /** Stamp in feature_tour_acknowledgements once someone has reached the last page. */
 export const WRAPPED_TOUR = "wrapped-2026";
-/** Everyone in Development sees the story from 22 December 2026, 17:00 Vienna time. */
-export const WRAPPED_STARTS_AT = Date.parse("2026-12-22T17:00:00+01:00");
+/** Everyone in Development sees the story from 22 December 2026, 18:40 Vienna time: ten minutes after the numbers are compiled for the last time. */
+export const WRAPPED_STARTS_AT = Date.parse("2026-12-22T18:40:00+01:00");
 
 export const isWrappedWorkspace = (workspace: { name: string }) => workspace.name.trim().toLowerCase() === "development";
 

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import type { ComponentProps, ComponentType } from "react";
 import { Tooltip } from "../../components/ui/Tooltip";
 import { demoMode } from "../../data";
 import { useFeatureTour } from "../feature-tour/useFeatureTour";
@@ -6,7 +7,14 @@ import { canPreviewWrapped, isWrappedWorkspace, loadWrappedStats, WRAPPED_STARTS
 import type { WrappedStats } from "./types";
 import "./wrapped-button.css";
 
-const Wrapped = lazy(() => import("./Wrapped"));
+const loadStory = () => import("./Wrapped");
+/** If the file cannot be loaded, the story closes again and the board stays; it returns with the next page load. */
+function StoryMissing({ onClose }: { onClose: () => void }) {
+  useEffect(onClose, []);
+  return null;
+}
+const Wrapped = lazy<ComponentType<ComponentProps<typeof import("./Wrapped")["default"]>>>(() =>
+  loadStory().catch(() => ({ default: StoryMissing })));
 
 /** True from `at` on; flips by itself when that moment passes while SIMPL is open. */
 function useStarted(at: number) {
@@ -67,6 +75,11 @@ export function WrappedButton({ accountId, workspaces, blocked }: {
       setMode("first");
     }
   }, [tour.show, blocked, mode]);
+
+  // A deploy removes the story's file from the server, so a tab that is already open fetches it early.
+  useEffect(() => {
+    if (accountId && workspaceId) loadStory().catch(() => { /* StoryMissing handles it if it is still missing later. */ });
+  }, [accountId, workspaceId]);
 
   const close = () => {
     setMode(null);

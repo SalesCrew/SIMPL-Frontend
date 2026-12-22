@@ -126,8 +126,8 @@ describe("SIMPL Wrapped", () => {
     expect(plain).toContain("1¼ laufen schon in Produktion.");
   });
 
-  it("starts for everyone on 22 December 2026 at 17:00 in Vienna, Kilian can look earlier", () => {
-    expect(new Date(WRAPPED_STARTS_AT).toISOString()).toBe("2026-12-22T16:00:00.000Z");
+  it("starts for everyone on 22 December 2026 at 18:40 in Vienna, Kilian can look earlier", () => {
+    expect(new Date(WRAPPED_STARTS_AT).toISOString()).toBe("2026-12-22T17:40:00.000Z");
     expect(canPreviewWrapped(PERSONAL_ANALYTICS_OWNER_ID)).toBe(true);
     expect(canPreviewWrapped("8bed383e-0000-0000-0000-000000000000")).toBe(false);
     expect(canPreviewWrapped("")).toBe(false);
