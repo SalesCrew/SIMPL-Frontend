@@ -1,0 +1,29 @@
+{
+  "publishedAt": "2026-12-22T14:50:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Das SM Dashboard zählt Besuche am richtigen Tag",
+  "summary": "Im „SM Dashboard“ zählt ein Besuch jetzt an dem Tag, an dem er stattgefunden hat, auch wenn der Fragebogen erst später abgesendet wird. Vorher landeten Nachträge im falschen Monat.",
+  "cardId": "2db59dd7-cc46-4388-b748-88768858b593",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Das Dashboard hat nach dem Tag des Absendens gezählt. Von 198 Eurospar-Besuchen im Oktober wurden 148 erst im Dezember nachgetragen. Im Oktober waren deshalb nur 49 Besuche zu sehen, der Rest stand im November und Dezember. Die Besuche selbst waren immer vollständig gespeichert."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Der Zeitraum „Von“ und „Bis“ richtet sich nach dem Besuchstag. Beispiel: Ein Besuch vom 7. Oktober, der am 9. Dezember abgesendet wird, zählt im Oktober.",
+        "Das gilt für alle Zahlen im „SM Dashboard“: Marktbesuche, Leistungsstunden, OOS, Warenverfügbarkeit, die Tabellen, die Filterauswahl und den Export.",
+        "Wird die Besuchszeit später korrigiert, zählt der korrigierte Tag.",
+        "„Marktbesuche“ zählt jeden Besuch, „Besuchte Märkte“ jeden Markt nur einmal. Bei Eurospar sind das im Oktober 198 Besuche in 34 Märkten."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun und nichts neu eintragen. Zahlen aus früheren Monaten können sich ändern, weil Nachträge jetzt im richtigen Monat stehen. Wenn du schon Auswertungen exportiert hast, exportiere sie für den Vergleich neu."
+    }
+  ]
+}
