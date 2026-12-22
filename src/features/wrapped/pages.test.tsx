@@ -54,6 +54,10 @@ describe("SIMPL Wrapped", () => {
     expect(text("projects")).toContain("In Testphase");
     expect(text("projects")).toContain("schon in Produktion");
     expect(text("outro")).toContain("Projekte");
+    // The word cloud: the winner is marked, every word is there.
+    expect(text("word")).toMatch(/class="win"[^>]*>Login</);
+    expect(text("word")).toMatch(/class="t0"[^>]*>Liste</);
+    expect(text("word")).toContain(">Export<");
     expect(text("xmas")).toContain("Weihnachten");
     expect(text("xmas")).toContain("Rutsch!");
     expect(text("sign")).toContain('aria-label="SIMPL"'); // the logo sting, between Christmas and the outro

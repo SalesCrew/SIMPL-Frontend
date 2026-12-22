@@ -1,5 +1,6 @@
-import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Snail, Sparkles, Star, Sunrise, Type } from "lucide-react";
+import { Camera, Coffee, Heart, MessageSquare, Moon, Rabbit, RotateCcw, Scissors, ScrollText, Search, Snail, Sparkles, Star, Sunrise, Type } from "lucide-react";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+import { Cloud } from "./Cloud";
 import { LETTER } from "./letter";
 import { SimplSignature } from "../../components/SimplSignature";
 import { at, Count, Letters, num, Rise, Say } from "./motion";
@@ -463,25 +464,6 @@ function Journey({ read, done }: { read: string; done: string }) {
   );
 }
 
-function Cloud({ words }: { words: { w: string; n: number }[] }) {
-  const [win, ...rest] = words.slice(0, 14);
-  if (!win) return null;
-  const max = win.n;
-  const half = Math.ceil(rest.length / 2);
-  // The winner sits in the middle, the others around it; bigger words for more mentions.
-  const order = [...rest.slice(0, half), win, ...rest.slice(half)];
-  return (
-    <div className="wr-cloud" aria-hidden="true">
-      {order.map((w) => {
-        const i = words.indexOf(w);
-        return (
-          <span key={w.w} className={w === win ? "win" : undefined} style={css({ "--s": 0.3 + (w.n / max) * 0.34, "--d": `${w === win ? 1.7 : 0.6 + i * 0.07}s`, "--f": `${-seeded(i) * 6}s` })}>{w.w}</span>
-        );
-      })}
-    </div>
-  );
-}
-
 function Book({ pages }: { pages: number }) {
   return (
     <div className="wr-book" aria-hidden="true">
@@ -770,7 +752,8 @@ function Tile({ tone, label, value, note, delay, tilt }: { tone: string; label: 
   return (
     <div className={`wr-tile ${tone}`} style={css({ "--d": `${delay}s`, "--r": `${tilt}deg` })}>
       <span>{label}</span>
-      <b>{value}</b>
+      {/* A long word gets smaller letters instead of being cut off. */}
+      <b style={value.length > 8 ? { fontSize: `${(56 / value.length).toFixed(2)}cqw` } : undefined}>{value}</b>
       <small>{note}</small>
     </div>
   );
@@ -834,7 +817,7 @@ function Hearts() {
 const AWARD_ICON: Record<AwardIcon, ReactNode> = {
   sunrise: <Sunrise size={18} />, scissors: <Scissors size={18} />, scroll: <ScrollText size={18} />, heart: <Heart size={18} />,
   camera: <Camera size={18} />, text: <Type size={18} />, coffee: <Coffee size={18} />, message: <MessageSquare size={18} />,
-  spark: <Sparkles size={18} />,
+  spark: <Sparkles size={18} />, search: <Search size={18} />,
 };
 
 function AwardCard({ award, delay }: { award: Award; delay: number }) {

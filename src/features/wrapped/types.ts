@@ -1,5 +1,5 @@
 export type Tone = "green" | "blue" | "purple" | "orange" | "rose";
-export type AwardIcon = "sunrise" | "scissors" | "scroll" | "heart" | "camera" | "text" | "coffee" | "message" | "spark";
+export type AwardIcon = "sunrise" | "scissors" | "scroll" | "heart" | "camera" | "text" | "coffee" | "message" | "spark" | "search";
 
 export interface Award {
   icon: AwardIcon;
