@@ -1,0 +1,154 @@
+{
+  "id": "2026-12-28-nespresso-sv-nummer",
+  "app": "Nespresso SalesCrew App",
+  "baseUrl": "http://127.0.0.1:34292",
+  "startPath": "http://127.0.0.1:34291/_fixture/login?as=anna&to=/promotors/onboarding-demo",
+  "expect": "Onboarding starten",
+  "hide": [
+    "nextjs-portal"
+  ],
+  "shots": [
+    {
+      "title": "Tipp die ersten vier Ziffern",
+      "text": "Bei „Anmeldungsdaten“ zeigt das Feld „SV-Nummer“ genau die Ziffern, die getippt werden, auch wenn erst zwei drin sind. Die letzten sechs Ziffern kommen weiter aus dem Geburtsdatum und stehen daneben.",
+      "alt": "Onboarding mit Testdaten, Schritt „Anmeldungsdaten“: Geburtsdatum 15.03.1990, im Feld „SV-Nummer“ stehen die getippten Ziffern 12, daneben 150390",
+      "path": "/promotors/onboarding-demo",
+      "actions": [
+        {
+          "click": "button:has-text(\"Onboarding starten\")"
+        },
+        {
+          "waitFor": "[placeholder=\"Vorname\"]"
+        },
+        {
+          "fill": [
+            "[placeholder=\"Vorname\"]",
+            "Test"
+          ]
+        },
+        {
+          "fill": [
+            "[placeholder=\"Nachname\"]",
+            "Fixture"
+          ]
+        },
+        {
+          "click": "button:has-text(\"Weiter\")"
+        },
+        {
+          "click": "button:has-text(\"Weiblich\")"
+        },
+        {
+          "click": "button:has-text(\"Weiter\")"
+        },
+        {
+          "fill": [
+            "[placeholder=\"Adresse\"]",
+            "Teststraße 1"
+          ]
+        },
+        {
+          "fill": [
+            "[placeholder=\"PLZ\"]",
+            "1010"
+          ]
+        },
+        {
+          "fill": [
+            "[placeholder=\"Ort\"]",
+            "Wien"
+          ]
+        },
+        {
+          "click": "button:has-text(\"Weiter\")"
+        },
+        {
+          "fill": [
+            "[placeholder=\"Telefonnummer\"]",
+            "0000 000000"
+          ]
+        },
+        {
+          "fill": [
+            "[placeholder^=\"E-Mail\"]",
+            "promotor@example.test"
+          ]
+        },
+        {
+          "click": "button:has-text(\"Weiter\")"
+        },
+        {
+          "click": "button:has-text(\"Geburtsdatum (TT.MM.JJJJ)\")"
+        },
+        {
+          "click": "div.grid-cols-7 button:text-is(\"15\")"
+        },
+        {
+          "click": "button:text-is(\"Mär\")"
+        },
+        {
+          "click": "button:text-is(\"1990\")"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "click": "input[aria-label=\"Erste vier Ziffern der SV-Nummer\"]"
+        },
+        {
+          "press": "1"
+        },
+        {
+          "press": "2"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "input[aria-label=\"Erste vier Ziffern der SV-Nummer\"]",
+            "input[aria-label=\"Erste vier Ziffern der SV-Nummer\"] + div"
+          ],
+          "pad": 5,
+          "marker": "top-right",
+          "label": "SV-Nummer",
+          "text": "Links deine Ziffern, rechts das Geburtsdatum."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Lösch mit der Rücktaste",
+      "text": "Nach „1234“ löscht die Rücktaste die letzte Ziffer, im Feld steht dann „123“. Das Geburtsdatum daneben bleibt, wie es ist.",
+      "alt": "Onboarding mit Testdaten, Schritt „Anmeldungsdaten“: nach 1234 und einer Rücktaste steht im Feld „SV-Nummer“ 123, daneben 150390",
+      "actions": [
+        {
+          "press": "3"
+        },
+        {
+          "press": "4"
+        },
+        {
+          "press": "Backspace"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "input[aria-label=\"Erste vier Ziffern der SV-Nummer\"]",
+            "input[aria-label=\"Erste vier Ziffern der SV-Nummer\"] + div"
+          ],
+          "pad": 5,
+          "marker": "top-right",
+          "label": "Rücktaste",
+          "text": "Löscht die letzte Ziffer, das Geburtsdatum bleibt."
+        }
+      ]
+    }
+  ]
+}

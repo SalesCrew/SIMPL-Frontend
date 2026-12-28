@@ -1,0 +1,71 @@
+{
+  "publishedAt": "2026-12-28T03:08:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Nespresso",
+  "title": "Nespresso: Die SV-Nummer im Onboarding lässt sich wieder normal eintippen",
+  "summary": "Im Promotor-Onboarding zeigt das Feld „SV-Nummer“ jetzt genau die Ziffern, die getippt werden. Vorher sind beim Tippen Ziffern aus dem Geburtsdatum dazugekommen.",
+  "cardId": "b3272a0b-9c2f-46cf-b2e4-4d8855542611",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei „Anmeldungsdaten“ tippt man die ersten vier Ziffern der SV-Nummer, die letzten sechs kommen aus dem Geburtsdatum. Solange noch keine vier Ziffern drin waren, hat das Feld Ziffern aus dem Geburtsdatum mit angezeigt. Bei Geburtsdatum 15.03.1990 wurde aus einer getippten „1“ zum Beispiel „1150“, und die Rücktaste hat die Zahl verändert, statt eine Ziffer zu löschen."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Das Feld zeigt genau die Ziffern, die getippt werden, auch solange noch keine vier drin sind.",
+        "Die Rücktaste löscht wieder die letzte Ziffer.",
+        "Wird das Geburtsdatum danach geändert, bleiben die schon getippten Ziffern stehen.",
+        "Gespeichert wird die SV-Nummer wie bisher: vier Ziffern plus Geburtsdatum (TTMMJJ). Im Profil und unter „Team“ ändert sich nichts."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Promotoren können die SV-Nummer im Onboarding jetzt wieder normal eintippen. Falls dir noch etwas komisch vorkommt, gib kurz Bescheid."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-28-nespresso-sv-nummer/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Onboarding mit Testdaten, Schritt „Anmeldungsdaten“: Geburtsdatum 15.03.1990, im Feld „SV-Nummer“ stehen die getippten Ziffern 12, daneben 150390",
+      "title": "Tipp die ersten vier Ziffern",
+      "text": "Bei „Anmeldungsdaten“ zeigt das Feld „SV-Nummer“ genau die Ziffern, die getippt werden, auch wenn erst zwei drin sind. Die letzten sechs Ziffern kommen weiter aus dem Geburtsdatum und stehen daneben.",
+      "annotations": [
+        {
+          "label": "SV-Nummer",
+          "text": "Links deine Ziffern, rechts das Geburtsdatum."
+        }
+      ],
+      "focus": {
+        "x": 0.3576,
+        "y": 0.4839,
+        "w": 0.2847,
+        "h": 0.0533
+      }
+    },
+    {
+      "image": "/changelog/2026-12-28-nespresso-sv-nummer/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Onboarding mit Testdaten, Schritt „Anmeldungsdaten“: nach 1234 und einer Rücktaste steht im Feld „SV-Nummer“ 123, daneben 150390",
+      "title": "Lösch mit der Rücktaste",
+      "text": "Nach „1234“ löscht die Rücktaste die letzte Ziffer, im Feld steht dann „123“. Das Geburtsdatum daneben bleibt, wie es ist.",
+      "annotations": [
+        {
+          "label": "Rücktaste",
+          "text": "Löscht die letzte Ziffer, das Geburtsdatum bleibt."
+        }
+      ],
+      "focus": {
+        "x": 0.3576,
+        "y": 0.4839,
+        "w": 0.2847,
+        "h": 0.0533
+      }
+    }
+  ]
+}
