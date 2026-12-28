@@ -1,0 +1,75 @@
+{
+  "publishedAt": "2026-12-28T12:20:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Nespresso",
+  "title": "Nespresso: Mit „Nicht zugeordnet“ siehst du, welche Dienste noch offen sind",
+  "summary": "Im Einsatzplan zeigt der Filter „Nicht zugeordnet“ nur die Dienste, für die noch kein Promotor eingeteilt ist. So siehst du beim Verplanen sofort, was noch offen ist.",
+  "cardId": "6e020bff-9d8d-4023-b29b-a1449556d035",
+  "sections": [
+    {
+      "title": "Was der Filter zeigt",
+      "items": [
+        "„Nicht zugeordnet“ zeigt nur Einsätze mit Status „Offen“, für die noch kein Promotor eingeteilt ist.",
+        "Steht bei einem Dienst „Noch kein Promotor“, ist er komplett leer.",
+        "Steht dort ein Name in Orange mit „vorgesehen“, ist die Person eingeladen, hat zugesagt oder steht im Import. Fix eingeteilt ist sie noch nicht, deshalb zählt der Dienst weiter als offen.",
+        "Der Filter gilt in der Liste und im Kalender und lässt sich mit KW, Region und „Market“ kombinieren."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Klick oben im Einsatzplan auf „Nicht zugeordnet“ und wähl bei Bedarf eine KW. Fang mit den Diensten ohne Namen an, bei den orangen ist schon jemand vorgesehen."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-28-nespresso-offene-dienste-filtern/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Einsatzplan mit Testdaten, Filter „Nicht zugeordnet“ aktiv: nur offene Dienste ohne eingeteilten Promotor",
+      "title": "Klick auf „Nicht zugeordnet“",
+      "text": "Oben im Einsatzplan blendet „Nicht zugeordnet“ alle Dienste aus, die schon vergeben sind. Übrig bleiben die offenen Dienste ohne eingeteilten Promotor.",
+      "annotations": [
+        {
+          "label": "Filter",
+          "text": "Zeigt nur Dienste ohne eingeteilten Promotor."
+        },
+        {
+          "label": "Leerer Dienst",
+          "text": "Hier ist noch niemand vorgesehen."
+        }
+      ],
+      "focus": {
+        "x": 0.075,
+        "y": 0.2136,
+        "w": 0.65,
+        "h": 0.2208
+      }
+    },
+    {
+      "image": "/changelog/2026-12-28-nespresso-offene-dienste-filtern/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Gefilterter Einsatzplan mit Testdaten: offene Dienste mit vorgesehenen Namen in Orange, einmal eingeladen und einmal aus dem Import",
+      "title": "Achte auf die orangen Namen",
+      "text": "Ein Name in Orange mit „vorgesehen“ heißt: Die Person ist eingeladen, hat zugesagt oder steht im Import, ist aber noch nicht fix eingeteilt. Der Dienst bleibt deshalb in der Liste, bis ihn jemand fix übernimmt.",
+      "annotations": [
+        {
+          "label": "Aus Import",
+          "text": "Name aus der Excel, noch keinem Promotor zugeordnet."
+        },
+        {
+          "label": "Eingeladen",
+          "text": "Eingeladen, aber noch nicht fix eingeteilt."
+        }
+      ],
+      "focus": {
+        "x": 0.0854,
+        "y": 0.4511,
+        "w": 0.1025,
+        "h": 0.2511
+      }
+    }
+  ]
+}
