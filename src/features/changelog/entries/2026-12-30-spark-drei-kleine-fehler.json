@@ -1,0 +1,83 @@
+{
+  "publishedAt": "2026-12-30T16:47:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Coke Spark",
+  "title": "Coke Spark: Drei Fehler bei Kundenpasswort, Tagesstart und Menü behoben",
+  "summary": "Das Passwort eines neuen Kundenkontos verschwindet nicht mehr, bevor du es gesichert hast. Dazu startet der Tag bei den GMs sauber, und neben dem Menü der SMs gehen Klicks wieder durch.",
+  "cardId": "617a4d6e-f96b-49dc-8a5a-5c6ec1bd3a2b",
+  "sections": [
+    {
+      "title": "Was los war",
+      "items": [
+        "Kundenkonto: Das Einmalpasswort konnte weg sein, bevor es jemand kopiert hatte. Ein neues ließ sich nicht setzen.",
+        "Tagesstart: Kam der Start eines GMs doppelt an, konnte einer davon mit einem Fehler enden. Bei langsamer Verbindung war der schon eingetippte Kilometerstand wieder leer.",
+        "Menü der SMs: Links und rechts neben der Leiste unten lag ein unsichtbarer Streifen, der Klicks geschluckt hat."
+      ]
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Das Passwort bleibt stehen, bis du auf „Gesichert“ klickst. Solange steht es auch in der exportierten Loginliste.",
+        "Pro GM und Tag gibt es genau einen Start, auch wenn er doppelt ankommt. Der eingetippte Kilometerstand bleibt stehen.",
+        "War beim Start kein Internet da, schickt die App ihn nach, sobald die Verbindung zurück ist.",
+        "Neben dem Menü kannst du wieder alles anklicken, am Handy und am Computer."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts umstellen. Bestehende Passwörter bleiben gültig, solange du nicht selbst auf „Passwort neu setzen“ klickst. Sicher ein neues Passwort, bevor du die Seite neu lädst oder dich abmeldest, danach zeigt die App es nicht mehr an."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-30-spark-drei-kleine-fehler/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Kundenzugang verwalten mit Testdaten: neues Konto Clara Beispiel, darunter das grüne Feld „Einmalpasswort“ mit den Knöpfen „Kopieren“ und „Gesichert“",
+      "title": "Sicher das Passwort des neuen Kontos",
+      "text": "Klick auf dein Profil und dann auf „Kundenzugang verwalten“. Leg das Konto wie gewohnt an. Das Einmalpasswort bleibt jetzt stehen, auch wenn du speicherst oder ein anderes Konto anklickst.",
+      "annotations": [
+        {
+          "label": "Einmalpasswort",
+          "text": "Bleibt sichtbar, bis du es gesichert hast."
+        },
+        {
+          "label": "Gesichert",
+          "text": "Erst mit diesem Klick verschwindet das Passwort."
+        }
+      ],
+      "focus": {
+        "x": 0.2634,
+        "y": 0.2906,
+        "w": 0.3556,
+        "h": 0.0978
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-spark-drei-kleine-fehler/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Kundenzugang verwalten mit Testdaten: Konto Anna Musterfrau mit der Rückfrage „Neues Passwort für Anna Musterfrau?“ und dem Knopf „Neu setzen“",
+      "title": "Setz bei Bedarf ein neues Passwort",
+      "text": "Ist ein Passwort verloren gegangen, wähl das Konto aus und klick auf „Passwort neu setzen“. Die App fragt noch einmal nach. Danach siehst du das neue Passwort im grünen Feld.",
+      "annotations": [
+        {
+          "label": "Passwort neu setzen",
+          "text": "Der neue Knopf beim ausgewählten Konto."
+        },
+        {
+          "label": "Neu setzen",
+          "text": "Ab jetzt gilt das neue Passwort. Die Seitenrechte bleiben gleich."
+        }
+      ],
+      "focus": {
+        "x": 0.5109,
+        "y": 0.2528,
+        "w": 0.0988,
+        "h": 0.1406
+      }
+    }
+  ]
+}
