@@ -1,0 +1,30 @@
+{
+  "publishedAt": "2026-12-30T15:49:00+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "Mars Rover",
+  "title": "Mars Rover: Wellen für 2027 zeigen den richtigen Status",
+  "summary": "Neue Wellen für Jänner 2027 standen als „Abgeschlossen“ da. Jetzt zählen die Kalenderwochen einer Welle im Jahr ihres eigenen Zeitraums: Wellen für 2027 sind „Bevorstehend“, und Wellen aus 2026 werden 2027 nicht wieder aktiv.",
+  "cardId": "c39cf0b4-7c27-48a6-861a-ab8710e329b2",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "Bei Vorbesteller-Wellen speichert der Rover die Verkaufstage als Kalenderwoche mit Tagen, zum Beispiel KW01 Montag bis Freitag, ohne Jahr. Für den Status hat er nur die Wochennummer mit der aktuellen Woche verglichen. Ende Dezember, in KW53, sahen KW1 bis KW4 deshalb schon vorbei aus, und „Billa Plus KW1-4“ stand als „Abgeschlossen“ da. Ab Jänner wären Wellen aus 2026 mit denselben Wochennummern wieder aktiv geworden. Außerdem wich der Wochenzähler vom echten Kalender ab: 2027 wäre er das ganze Jahr eine Woche voraus gewesen."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Jede Kalenderwoche einer Welle gilt im Jahr ihres Zeitraums (Von/Bis). KW01 einer Welle vom 4. bis 27. Jänner 2027 ist also die erste Woche 2027.",
+        "Wellen für 2027 stehen bis zu ihrem ersten Verkaufstag auf „Bevorstehend“ und sind ab Montag, 4. Jänner, „Aktiv“.",
+        "Wellen aus 2026 bleiben 2027 „Abgeschlossen“ und erscheinen bei den GLs nicht wieder in der Vorbesteller-Liste.",
+        "Es zählen die echte Kalenderwoche und der Tag in Österreich. „Billa Plus KW1-4“ bleibt also bis einschließlich Mittwoch, 27. Jänner, aktiv.",
+        "Die Erinnerung „Heute gibt es Vorbestellungen“ und die Marktvorschläge für die GLs richten sich nach denselben Tagen."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts tun. Die Wellen für 2027 sind richtig angelegt und bleiben, wie sie sind."
+    }
+  ]
+}
