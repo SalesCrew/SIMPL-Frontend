@@ -1,0 +1,119 @@
+{
+  "publishedAt": "2026-12-30T16:12:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Coke Spark",
+  "title": "Coke Spark: MHD-Kontrolle in der App ausfüllen statt auf Zetteln",
+  "summary": "Im MHD-Fragebogen gibt es jetzt die „MHD-Liste“: Du lädst das leere Excel hoch, die GMs tragen die Daten im Markt ein, und du holst alles als Excel wieder heraus.",
+  "cardId": "b898e6b0-b51d-4244-8deb-51ad44c07e9f",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Die Produkte kommen direkt aus deinem Excel. Bei jedem Produkt stehen die Felder „vorne“ und „hinten“.",
+        "Fehlt ein Produkt im Markt, reicht ein Tipp auf „nicht vorhanden“.",
+        "Stammnummer und Prüfdatum trägt die App selbst ein.",
+        "Der Excel-Export hat ein eigenes Blatt „MHD“ mit einer Zeile je Produkt und Position."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Leg im MHD-Fragebogen einmal die MHD-Liste an und lade dein leeres Excel hoch. Es braucht nur eine Spalte „Produkt“. Bestehende Fragebögen und Antworten bleiben, wie sie sind."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-30-spark-mhd-liste/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Neues MHD-Modul mit Testdaten: Matrix-Typ „MHD-Liste“ ist gewählt, darunter die Vorschau mit 22 erkannten Produkten und dem Knopf „22 Produkte übernehmen“",
+      "title": "Lade dein leeres Excel hoch",
+      "text": "Öffne im MHD-Fragebogen „Modul erstellen“, füg eine Frage „Matrix“ hinzu und wähl als Matrix-Typ „MHD-Liste“. Klick dann auf „Excel hochladen“. Du siehst zuerst, welche Produkte erkannt wurden, und übernimmst sie mit einem Klick.",
+      "annotations": [
+        {
+          "label": "MHD-Liste",
+          "text": "Der neue Matrix-Typ, nur im MHD-Fragebogen."
+        },
+        {
+          "label": "Übernehmen",
+          "text": "Erst mit diesem Klick kommt die Liste in den Fragebogen."
+        }
+      ],
+      "focus": {
+        "x": 0.1882,
+        "y": 0.3956,
+        "w": 0.1767,
+        "h": 0.3561
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-spark-mhd-liste/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Marktbesuch mit Testdaten: MHD-Liste mit Datumsfeldern für vorne und hinten, drei Produkte sind erledigt, eines davon steht auf „nicht vorhanden“",
+      "title": "Trag im Markt die Daten ein",
+      "text": "Die GMs tippen das Datum kurz, zum Beispiel „3.2.27“. Steht bei „vorne“ etwas, übernimmt „hinten“ dasselbe Datum. Ist es hinten ein anderes, tippen sie es einfach dazu.\n\nAbschließen geht erst, wenn jedes Produkt ein Datum hat oder auf „nicht vorhanden“ steht.",
+      "annotations": [
+        {
+          "label": "vorne und hinten",
+          "text": "„Hinten“ übernimmt das Datum von „vorne“."
+        },
+        {
+          "label": "nicht vorhanden",
+          "text": "Ein Tipp genügt, wenn der Markt das Produkt nicht führt."
+        }
+      ],
+      "focus": {
+        "x": 0.4694,
+        "y": 0.2689,
+        "w": 0.1875,
+        "h": 0.1922
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-spark-mhd-liste/step-3.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "FB Management mit Testdaten: ausgefüllte MHD-Liste eines Markts als Tabelle mit den Spalten vorne und hinten",
+      "title": "Schau die Antworten im Büro an",
+      "text": "Öffne im „FB Management“ die Kampagne und klick auf den Markt. Du siehst jedes Produkt mit beiden Daten. Mit „Bearbeiten“ besserst du einen Tippfehler aus.",
+      "annotations": [
+        {
+          "label": "Datum je Produkt",
+          "text": "Vorne und hinten, oder „nicht vorhanden“."
+        },
+        {
+          "label": "Bearbeiten",
+          "text": "Öffnet dieselbe Liste wie im Markt."
+        }
+      ],
+      "focus": {
+        "x": 0.1674,
+        "y": 0.5448,
+        "w": 0.784,
+        "h": 0.2444
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-spark-mhd-liste/step-4.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "FB Management mit Testdaten: geöffneter Dialog „Excel Export“ mit dem Knopf „Export starten“",
+      "title": "Hol alles als Excel heraus",
+      "text": "Klick oben auf „Excel Export“ und dann auf „Export starten“. In der Datei findest du das Blatt „MHD“: Stammnummer, Produkt, vorne/hinten, Mindestens haltbar bis und Geprüft am, so wie auf dem Zettel.",
+      "annotations": [
+        {
+          "label": "Export starten",
+          "text": "Lädt die Excel-Datei mit dem Blatt „MHD“ herunter."
+        }
+      ],
+      "focus": {
+        "x": 0.6604,
+        "y": 0.8789,
+        "w": 0.0931,
+        "h": 0.0489
+      }
+    }
+  ]
+}

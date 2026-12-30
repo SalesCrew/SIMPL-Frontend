@@ -1,0 +1,224 @@
+{
+  "id": "2026-12-30-spark-mhd-liste",
+  "app": "Coke Spark",
+  "baseUrl": "http://127.0.0.1:3037",
+  "expect": "Welcome back",
+  "hide": [
+    "nextjs-portal"
+  ],
+  "shots": [
+    {
+      "title": "Lade dein leeres Excel hoch",
+      "text": "Öffne im MHD-Fragebogen „Modul erstellen“, füg eine Frage „Matrix“ hinzu und wähl als Matrix-Typ „MHD-Liste“. Klick dann auf „Excel hochladen“. Du siehst zuerst, welche Produkte erkannt wurden, und übernimmst sie mit einem Klick.",
+      "alt": "Neues MHD-Modul mit Testdaten: Matrix-Typ „MHD-Liste“ ist gewählt, darunter die Vorschau mit 22 erkannten Produkten und dem Knopf „22 Produkte übernehmen“",
+      "path": "/local-login.html?as=gm-admin@preview.test&to=%2Fadmin%2Fmhd",
+      "actions": [
+        {
+          "waitFor": "text=\"Modul erstellen\""
+        },
+        {
+          "click": "text=\"Modul erstellen\""
+        },
+        {
+          "fill": [
+            "input[placeholder=\"Modulname eingeben...\"]",
+            "MHD Kontrolle"
+          ]
+        },
+        {
+          "click": "role=button[name=\"Matrix\"]"
+        },
+        {
+          "wait": 400
+        },
+        {
+          "fill": [
+            "[placeholder=\"Frage eingeben...\"] >> nth=-1",
+            "MHD Kontrolle: Mindestens haltbar bis"
+          ]
+        },
+        {
+          "click": "role=button[name=\"MHD-Liste\"]"
+        },
+        {
+          "upload": [
+            "[aria-label=\"Excel mit MHD-Produkten\"]",
+            "coke-spark-mhd-blanko-beispiel.xlsx"
+          ]
+        },
+        {
+          "waitFor": "role=button[name=\"22 Produkte übernehmen\"]"
+        },
+        {
+          "wait": 400
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "role=button[name=\"MHD-Liste\"]",
+          "shape": "box",
+          "pad": 3,
+          "label": "MHD-Liste",
+          "text": "Der neue Matrix-Typ, nur im MHD-Fragebogen."
+        },
+        {
+          "selector": "role=button[name=\"22 Produkte übernehmen\"]",
+          "shape": "box",
+          "pad": 3,
+          "label": "Übernehmen",
+          "text": "Erst mit diesem Klick kommt die Liste in den Fragebogen."
+        }
+      ],
+      "settle": 500
+    },
+    {
+      "title": "Trag im Markt die Daten ein",
+      "text": "Die GMs tippen das Datum kurz, zum Beispiel „3.2.27“. Steht bei „vorne“ etwas, übernimmt „hinten“ dasselbe Datum. Ist es hinten ein anderes, tippen sie es einfach dazu.\n\nAbschließen geht erst, wenn jedes Produkt ein Datum hat oder auf „nicht vorhanden“ steht.",
+      "alt": "Marktbesuch mit Testdaten: MHD-Liste mit Datumsfeldern für vorne und hinten, drei Produkte sind erledigt, eines davon steht auf „nicht vorhanden“",
+      "path": "/local-login.html?as=gm@preview.test&to=%2Fgm%2Fmarktbesuch%3Fchain%3DTestkette%26address%3DTestweg%25202%252C%25204020%2520Linz%26marketId%3D11111111-1111-4111-8111-111111111111%26campaignIds%3D22222222-2222-4222-8222-222222222222",
+      "actions": [
+        {
+          "waitFor": "text=\"Timer starten\""
+        },
+        {
+          "click": "text=\"Timer starten\""
+        },
+        {
+          "waitFor": "input[aria-label=\"Coke Reg. 0,5L PET, vorne: mindestens haltbar bis\"]"
+        },
+        {
+          "wait": 700
+        },
+        {
+          "fill": [
+            "input[aria-label=\"Coke Reg. 0,5L PET, vorne: mindestens haltbar bis\"]",
+            "3.2.27"
+          ]
+        },
+        {
+          "fill": [
+            "input[aria-label=\"Coke Zero 0,5L PET, vorne: mindestens haltbar bis\"]",
+            "10.2.27"
+          ]
+        },
+        {
+          "fill": [
+            "input[aria-label=\"Coke Zero 0,5L PET, hinten: mindestens haltbar bis\"]",
+            "5.3.27"
+          ]
+        },
+        {
+          "click": ".mhd-list-row:not(.mhd-list-head) >> nth=3 >> .mhd-list-missing"
+        },
+        {
+          "wait": 900
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "input[aria-label=\"Coke Reg. 0,5L PET, vorne: mindestens haltbar bis\"]",
+            "input[aria-label=\"Coke Reg. 0,5L PET, hinten: mindestens haltbar bis\"]"
+          ],
+          "shape": "box",
+          "pad": 3,
+          "label": "vorne und hinten",
+          "text": "„Hinten“ übernimmt das Datum von „vorne“."
+        },
+        {
+          "selector": ".mhd-list-row:not(.mhd-list-head) >> nth=3 >> .mhd-list-missing",
+          "shape": "box",
+          "pad": 3,
+          "label": "nicht vorhanden",
+          "text": "Ein Tipp genügt, wenn der Markt das Produkt nicht führt."
+        }
+      ],
+      "settle": 500
+    },
+    {
+      "title": "Schau die Antworten im Büro an",
+      "text": "Öffne im „FB Management“ die Kampagne und klick auf den Markt. Du siehst jedes Produkt mit beiden Daten. Mit „Bearbeiten“ besserst du einen Tippfehler aus.",
+      "alt": "FB Management mit Testdaten: ausgefüllte MHD-Liste eines Markts als Tabelle mit den Spalten vorne und hinten",
+      "path": "/local-login.html?as=gm-admin@preview.test&to=%2Fadmin%2Ffbmanagement",
+      "actions": [
+        {
+          "waitFor": "text=\"Testmarkt Steyr\""
+        },
+        {
+          "click": "text=\"Testmarkt Steyr\""
+        },
+        {
+          "waitFor": "table >> nth=-1 >> tr >> nth=1 >> td >> nth=1"
+        },
+        {
+          "wait": 700
+        },
+        {
+          "scrollIntoView": "table >> nth=-1 >> tr >> nth=9 >> td >> nth=1"
+        },
+        {
+          "wait": 300
+        },
+        {
+          "scrollIntoView": "role=button[name=\"Bearbeiten\"] >> nth=-1"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selectors": [
+            "table >> nth=-1 >> tr >> nth=1 >> td >> nth=1",
+            "table >> nth=-1 >> tr >> nth=4 >> td >> nth=2"
+          ],
+          "shape": "box",
+          "pad": 2,
+          "label": "Datum je Produkt",
+          "text": "Vorne und hinten, oder „nicht vorhanden“."
+        },
+        {
+          "selector": "role=button[name=\"Bearbeiten\"] >> nth=-1",
+          "shape": "box",
+          "pad": 3,
+          "label": "Bearbeiten",
+          "text": "Öffnet dieselbe Liste wie im Markt."
+        }
+      ],
+      "settle": 500
+    },
+    {
+      "title": "Hol alles als Excel heraus",
+      "text": "Klick oben auf „Excel Export“ und dann auf „Export starten“. In der Datei findest du das Blatt „MHD“: Stammnummer, Produkt, vorne/hinten, Mindestens haltbar bis und Geprüft am, so wie auf dem Zettel.",
+      "alt": "FB Management mit Testdaten: geöffneter Dialog „Excel Export“ mit dem Knopf „Export starten“",
+      "path": "/local-login.html?as=gm-admin@preview.test&to=%2Fadmin%2Ffbmanagement",
+      "actions": [
+        {
+          "waitFor": "text=\"Testmarkt Steyr\""
+        },
+        {
+          "wait": 600
+        },
+        {
+          "click": "role=button[name=\"Excel Export\"]"
+        },
+        {
+          "waitFor": "role=button[name=\"Export starten\"]"
+        },
+        {
+          "wait": 600
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "role=button[name=\"Export starten\"]",
+          "shape": "box",
+          "pad": 4,
+          "label": "Export starten",
+          "text": "Lädt die Excel-Datei mit dem Blatt „MHD“ herunter."
+        }
+      ],
+      "settle": 500
+    }
+  ]
+}
