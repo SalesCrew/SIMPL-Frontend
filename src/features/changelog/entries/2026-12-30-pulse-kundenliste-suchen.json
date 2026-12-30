@@ -1,0 +1,74 @@
+{
+  "publishedAt": "2026-12-30T16:40:03+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "PULSE",
+  "title": "PULSE: Kundenliste von A bis Z, mit Suche in der Auswahl",
+  "summary": "Beim Anlegen einer Projektvorlage stehen die Kunden jetzt alphabetisch. Lange Auswahllisten haben in ganz PULSE ein Suchfeld.",
+  "cardId": "23251a3f-d686-4531-8b15-c4f455a96746",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Kunden, Projektvorlagen, Personen und Locations stehen in den Auswahllisten alphabetisch.",
+        "Listen ab sechs Einträgen haben ein Suchfeld, zum Beispiel auch die Rechnungsperiode. Kürzere Listen bleiben, wie sie waren.",
+        "Gleichnamige Märkte erkennst du jetzt auch bei Projekten und Locations am internen Namen."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts einstellen. Lade PULSE einmal neu, falls der Tab schon länger offen ist."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-30-pulse-kundenliste-suchen/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE mit Testdaten: In „Neue Projektvorlage“ ist die Kundenliste offen, oben das Suchfeld, darunter die Kunden alphabetisch",
+      "title": "Öffne die Kundenliste",
+      "text": "Die Kunden stehen jetzt von A bis Z, und zwar nach dem Namen, den du in der Liste siehst. Ganz oben ist ein Suchfeld, du kannst sofort lostippen.",
+      "annotations": [
+        {
+          "label": "Suchfeld",
+          "text": "Hier tippst du, was du suchst."
+        },
+        {
+          "label": "Von A bis Z",
+          "text": "Sortiert nach dem angezeigten Namen."
+        }
+      ],
+      "focus": {
+        "x": 0.4875,
+        "y": 0.205,
+        "w": 0.3021,
+        "h": 0.31
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-pulse-kundenliste-suchen/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE mit Testdaten: Im Suchfeld steht „frisch wien“, die Liste zeigt nur noch zwei Frischmärkte in Wien",
+      "title": "Tippe einen Teil des Namens",
+      "text": "Du kannst mehrere Wörter eingeben, die Reihenfolge ist egal. „frisch wien“ zeigt zum Beispiel alle Frischmärkte in Wien. Mit Enter oder einem Klick wählst du den Kunden aus.",
+      "annotations": [
+        {
+          "label": "Deine Suche",
+          "text": "Groß oder klein geschrieben ist egal."
+        },
+        {
+          "label": "Treffer",
+          "text": "Nur passende Kunden bleiben stehen."
+        }
+      ],
+      "focus": {
+        "x": 0.4875,
+        "y": 0.205,
+        "w": 0.3021,
+        "h": 0.1211
+      }
+    }
+  ]
+}

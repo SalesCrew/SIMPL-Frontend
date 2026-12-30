@@ -1,0 +1,84 @@
+{
+  "id": "2026-12-30-pulse-kundenliste-suchen",
+  "app": "PULSE",
+  "baseUrl": "http://127.0.0.1:5199",
+  "startPath": "/?company=merch&view=templates",
+  "expect": "Projektvorlagen",
+  "shots": [
+    {
+      "title": "Öffne die Kundenliste",
+      "path": "/?company=merch&view=templates",
+      "text": "Die Kunden stehen jetzt von A bis Z, und zwar nach dem Namen, den du in der Liste siehst. Ganz oben ist ein Suchfeld, du kannst sofort lostippen.",
+      "alt": "PULSE mit Testdaten: In „Neue Projektvorlage“ ist die Kundenliste offen, oben das Suchfeld, darunter die Kunden alphabetisch",
+      "actions": [
+        {
+          "click": "role=button[name=\"Neue Vorlage\"]"
+        },
+        {
+          "click": "role=combobox[name=\"Vorlagenkunde\"]"
+        },
+        {
+          "waitFor": ".menu-search"
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".menu-search",
+          "pad": -2,
+          "marker": "top-right",
+          "label": "Suchfeld",
+          "text": "Hier tippst du, was du suchst."
+        },
+        {
+          "pad": 1,
+          "marker": "bottom-right",
+          "label": "Von A bis Z",
+          "text": "Sortiert nach dem angezeigten Namen.",
+          "selectors": [
+            "[role=option] >> nth=0",
+            "[role=option] >> nth=6"
+          ]
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Tippe einen Teil des Namens",
+      "text": "Du kannst mehrere Wörter eingeben, die Reihenfolge ist egal. „frisch wien“ zeigt zum Beispiel alle Frischmärkte in Wien. Mit Enter oder einem Klick wählst du den Kunden aus.",
+      "alt": "PULSE mit Testdaten: Im Suchfeld steht „frisch wien“, die Liste zeigt nur noch zwei Frischmärkte in Wien",
+      "actions": [
+        {
+          "fill": [
+            ".menu-search input",
+            "frisch wien"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".menu-search",
+          "pad": -2,
+          "marker": "top-right",
+          "label": "Deine Suche",
+          "text": "Groß oder klein geschrieben ist egal."
+        },
+        {
+          "pad": 1,
+          "marker": "bottom-right",
+          "label": "Treffer",
+          "text": "Nur passende Kunden bleiben stehen.",
+          "selectors": [
+            "[role=option] >> nth=0",
+            "[role=option] >> nth=1"
+          ]
+        }
+      ]
+    }
+  ]
+}
