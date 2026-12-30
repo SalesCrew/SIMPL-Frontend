@@ -1,0 +1,25 @@
+{
+  "publishedAt": "2026-12-30T16:07:00+01:00",
+  "audience": "everyone",
+  "kind": "feature",
+  "area": "Inkognito",
+  "title": "Inkognito: SPAR-Touren 2027 komplett neu eingeteilt",
+  "summary": "Alle 882 SPAR-Filialen sind für 2027 neu auf 154 Touren verteilt. Die Tournummern stehen in der Excel-Liste, eine Landkarte zeigt jede Tour.",
+  "cardId": "9cc15a6b-69cb-4995-840e-380d2443d31e",
+  "sections": [
+    {
+      "title": "Was neu ist",
+      "items": [
+        "Die alten Tournummern sind gelöscht und alle Touren neu vergeben. Der Name ist das Bundesland plus laufende Nummer, zum Beispiel B1 oder W1. Steiermark ist ST, damit sie nicht mit Salzburg verwechselt wird.",
+        "In Wien hat jede Tour 8 Filialen, überall sonst sind es 3 bis 6. Zusammen sind Filialen, zwischen denen man kurz fährt. Keine Tour geht über eine Bundeslandgrenze.",
+        "Auf der Landkarte klickst du eine Tour an und siehst Reihenfolge, Fahrzeit und Kilometer. Unter „Bitte prüfen“ steht, was man sich noch ansehen sollte.",
+        "In der Excel-Liste steht die neue Nummer bei jeder Filiale. Zwei neue Blätter zeigen alle Touren und die Reihenfolge der Filialen."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "In SIMPL ändert sich nichts. Landkarte und neue Excel sind eigene Dateien und liegen nicht auf der Karte."
+    }
+  ]
+}
