@@ -1,0 +1,49 @@
+{
+  "id": "2026-12-30-spark-sollzeit-auswahl",
+  "app": "Coke Spark",
+  "baseUrl": "http://127.0.0.1:3037",
+  "expect": "Welcome back",
+  "hide": ["nextjs-portal"],
+  "shots": [
+    {
+      "title": "Wähle 3,5 h oder eine längere Zeit",
+      "text": "Öffne in der „Verplanung“ mit „Einsatz planen“ die Seitenleiste und klick auf „Sollzeit“. Scroll in der Liste nach unten: Nach 3 h kommen 3,5 h und weitere Zeiten bis 8 h.",
+      "alt": "Seitenleiste „Einsatz planen“ mit Testdaten: geöffnete Sollzeit-Liste mit dem Feld „Eigene Zeit eintippen“ und dem Eintrag 3,5 h",
+      "path": "/",
+      "actions": [
+        { "waitFor": "input[type=email]" },
+        { "fill": ["input[type=email]", "sm-admin@preview.test"] },
+        { "fill": ["input[type=password]", "preview"] },
+        { "click": "button[type=submit]" },
+        { "waitFor": "a[href=\"/admin/sm/verplanung\"]" },
+        { "click": "a[href=\"/admin/sm/verplanung\"]" },
+        { "waitFor": "text=\"Synthetic Billa\" >> nth=0" },
+        { "wait": 800 },
+        { "click": "role=button[name=\"Einsatz planen\"] >> nth=0" },
+        { "click": "role=button[name=\"Sollzeit\"]" },
+        { "waitFor": "role=option[name=\"5 h\"]" },
+        { "scrollIntoView": "role=option[name=\"5 h\"]" },
+        { "wait": 400 }
+      ],
+      "annotations": [
+        { "selector": "role=option[name=\"3,5 h\"]", "pad": 1, "label": "3,5 h", "text": "Neu in der Liste, danach geht es in halben Stunden weiter." }
+      ],
+      "settle": 600
+    },
+    {
+      "title": "Tipp eine eigene Zeit ein",
+      "text": "Passt keine Zeit aus der Liste, tippst du sie ganz oben ein, zum Beispiel „3,25“, „3:20“ oder „45 Min“. Mit Enter oder „Übernehmen“ steht sie im Feld „Sollzeit“.\n\nVertippst du dich, sagt dir ein Hinweis, was nicht passt.",
+      "alt": "Geöffnete Sollzeit-Liste mit Testdaten: Im Feld ganz oben steht 3:20, darunter „= 3 h 20 Min“ und rechts der Knopf „Übernehmen“",
+      "continue": true,
+      "actions": [
+        { "fill": ["input[aria-label=\"Eigene Sollzeit\"]", "3:20"] },
+        { "waitFor": ".sm-plan-dropdown-custom-field button" },
+        { "wait": 300 }
+      ],
+      "annotations": [
+        { "selectors": [".sm-plan-dropdown-custom-field", ".sm-plan-dropdown-custom-hint"], "pad": 2, "label": "Eigene Zeit", "text": "Unter dem Feld siehst du sofort, welche Zeit gespeichert wird." }
+      ],
+      "settle": 400
+    }
+  ]
+}

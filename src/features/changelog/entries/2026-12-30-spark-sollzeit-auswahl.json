@@ -1,0 +1,66 @@
+{
+  "publishedAt": "2026-12-30T15:40:00+01:00",
+  "audience": "everyone",
+  "kind": "improvement",
+  "area": "Coke Spark",
+  "title": "Coke Spark: 3,5 h und eigene Zeiten bei der Sollzeit in der Verplanung",
+  "summary": "Bei „Einsatz planen“ war bei 3 h Schluss. Jetzt kannst du 3,5 h und längere Zeiten bis 8 h auswählen oder oben eine eigene Zeit eintippen.",
+  "cardId": "1a28cb8d-2b95-40f0-a04b-b83e6bc3c5ce",
+  "sections": [
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Nach 3 h geht die Liste mit 3,5 h in halben Stunden bis 8 h weiter. Du kannst sie scrollen.",
+        "Ganz oben tippst du bei Bedarf eine eigene Zeit ein, bis höchstens 24 h.",
+        "Das gilt für „Einsatz planen“, „Serie planen“ und wenn du einen geplanten Einsatz bearbeitest."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Eine Zahl ohne Zusatz zählt als Stunden. Minuten schreibst du mit Zusatz, zum Beispiel „45 Min“. Bereits geplante Einsätze bleiben unverändert."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-30-spark-sollzeit-auswahl/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Seitenleiste „Einsatz planen“ mit Testdaten: geöffnete Sollzeit-Liste mit dem Feld „Eigene Zeit eintippen“ und dem Eintrag 3,5 h",
+      "title": "Wähle 3,5 h oder eine längere Zeit",
+      "text": "Öffne in der „Verplanung“ mit „Einsatz planen“ die Seitenleiste und klick auf „Sollzeit“. Scroll in der Liste nach unten: Nach 3 h kommen 3,5 h und weitere Zeiten bis 8 h.",
+      "annotations": [
+        {
+          "label": "3,5 h",
+          "text": "Neu in der Liste, danach geht es in halben Stunden weiter."
+        }
+      ],
+      "focus": {
+        "x": 0.7319,
+        "y": 0.6706,
+        "w": 0.2507,
+        "h": 0.0367
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-spark-sollzeit-auswahl/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "Geöffnete Sollzeit-Liste mit Testdaten: Im Feld ganz oben steht 3:20, darunter „= 3 h 20 Min“ und rechts der Knopf „Übernehmen“",
+      "title": "Tipp eine eigene Zeit ein",
+      "text": "Passt keine Zeit aus der Liste, tippst du sie ganz oben ein, zum Beispiel „3,25“, „3:20“ oder „45 Min“. Mit Enter oder „Übernehmen“ steht sie im Feld „Sollzeit“.\n\nVertippst du dich, sagt dir ein Hinweis, was nicht passt.",
+      "annotations": [
+        {
+          "label": "Eigene Zeit",
+          "text": "Unter dem Feld siehst du sofort, welche Zeit gespeichert wird."
+        }
+      ],
+      "focus": {
+        "x": 0.7326,
+        "y": 0.5976,
+        "w": 0.2514,
+        "h": 0.0574
+      }
+    }
+  ]
+}
