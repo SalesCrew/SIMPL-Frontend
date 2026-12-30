@@ -1,0 +1,93 @@
+{
+  "id": "2026-12-30-pulse-erneut-anmelden",
+  "app": "PULSE",
+  "baseUrl": "http://127.0.0.1:5193",
+  "startPath": "/_fixture/login?s=9&to=%2F%3Fcompany%3Dmerch%26view%3Deditor%26invoice%3Dmerch-i4",
+  "expect": "Field Service",
+  "shots": [
+    {
+      "title": "Gib dein Passwort ein",
+      "text": "Ist deine Anmeldung abgelaufen, erscheint sofort dieses Fenster über der offenen Seite. Name und E-Mail stehen schon da, du tippst nur dein Passwort ein. Abmelden musst du dich dafür nicht mehr.",
+      "alt": "PULSE mit Testdaten: Über einem Rechnungsentwurf liegt das Fenster „Bitte neu anmelden“ mit Passwortfeld, „Anmelden“ und „Anderes Konto“",
+      "path": "/_fixture/login?s=9&to=%2F%3Fcompany%3Dmerch%26view%3Deditor%26invoice%3Dmerch-i4",
+      "actions": [
+        {
+          "waitFor": "role=textbox[name=\"Projektname (intern)\"]"
+        },
+        {
+          "fill": [
+            "role=textbox[name=\"Projektname (intern)\"]",
+            "Field Service · Jänner"
+          ]
+        },
+        {
+          "wait": 9500
+        },
+        {
+          "click": "role=button[name=\"Entwurf speichern\"]"
+        },
+        {
+          "waitFor": ".relogin"
+        },
+        {
+          "wait": 500
+        }
+      ],
+      "annotations": [
+        {
+          "selector": ".relogin .login-input",
+          "pad": 5,
+          "label": "Passwort",
+          "text": "Eintippen und auf „Anmelden“ klicken.",
+          "marker": "bottom-right"
+        },
+        {
+          "selector": ".relogin-account button",
+          "pad": 8,
+          "marker": "top-right",
+          "label": "Anderes Konto",
+          "text": "Führt zur normalen Login-Seite. Nicht Gespeichertes geht dabei verloren."
+        }
+      ]
+    },
+    {
+      "continue": true,
+      "title": "Mach genau dort weiter",
+      "text": "Nach dem Anmelden bist du auf derselben Seite. Was du eingetippt hast, ist noch da, und was du zuletzt angeklickt hast, läuft von selbst weiter. Hier wurde der Entwurf fertig gespeichert.",
+      "alt": "PULSE mit Testdaten: derselbe Rechnungsentwurf nach dem Anmelden, der neue Projektname steht noch da, oben steht „Alle Änderungen gespeichert“",
+      "actions": [
+        {
+          "fill": [
+            ".relogin input[name=password]",
+            "beispiel"
+          ]
+        },
+        {
+          "click": ".relogin >> role=button[name=\"Anmelden\"]"
+        },
+        {
+          "waitFor": ".toast"
+        },
+        {
+          "wait": 700
+        }
+      ],
+      "annotations": [
+        {
+          "selector": "role=textbox[name=\"Projektname (intern)\"]",
+          "pad": 5,
+          "marker": "top-right",
+          "label": "Deine Eingabe",
+          "text": "Ist noch da."
+        },
+        {
+          "selector": ".save-state",
+          "pad": 6,
+          "marker": "top-right",
+          "label": "Gespeichert",
+          "text": "Das Speichern lief nach dem Anmelden von selbst weiter."
+        }
+      ]
+    }
+  ]
+}

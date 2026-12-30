@@ -1,0 +1,78 @@
+{
+  "publishedAt": "2026-12-30T15:58:06+01:00",
+  "audience": "everyone",
+  "kind": "fix",
+  "area": "PULSE",
+  "title": "PULSE: Ist die Anmeldung abgelaufen, meldest du dich direkt auf der Seite neu an",
+  "summary": "Läuft deine Anmeldung ab, zeigt PULSE sofort ein Login-Fenster. Danach geht es auf derselben Seite weiter, und deine Eingaben bleiben erhalten.",
+  "cardId": "c508cf81-9755-4d35-abc3-928671d7200f",
+  "sections": [
+    {
+      "title": "Was los war",
+      "text": "War die Anmeldung abgelaufen, blieb die offene Seite einfach stehen. Neue Bereiche zeigten nur „Bitte anmelden“, und man musste sich zuerst abmelden, um sich neu anmelden zu können."
+    },
+    {
+      "title": "Was sich ändert",
+      "items": [
+        "Das Login-Fenster kommt sofort, wenn du nach Ablauf etwas öffnest oder speicherst, und auch, wenn du in den Tab zurückkommst.",
+        "Speichern, Öffnen und Herunterladen laufen nach dem Anmelden von selbst weiter.",
+        "Nur bei „PDF öffnen“ klickst du danach noch einmal auf den Knopf."
+      ]
+    },
+    {
+      "title": "Für dich",
+      "tone": "tip",
+      "text": "Du musst nichts einstellen. Lade PULSE einmal neu, falls der Tab schon länger offen ist."
+    }
+  ],
+  "steps": [
+    {
+      "image": "/changelog/2026-12-30-pulse-erneut-anmelden/step-1.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE mit Testdaten: Über einem Rechnungsentwurf liegt das Fenster „Bitte neu anmelden“ mit Passwortfeld, „Anmelden“ und „Anderes Konto“",
+      "title": "Gib dein Passwort ein",
+      "text": "Ist deine Anmeldung abgelaufen, erscheint sofort dieses Fenster über der offenen Seite. Name und E-Mail stehen schon da, du tippst nur dein Passwort ein. Abmelden musst du dich dafür nicht mehr.",
+      "annotations": [
+        {
+          "label": "Passwort",
+          "text": "Eintippen und auf „Anmelden“ klicken."
+        },
+        {
+          "label": "Anderes Konto",
+          "text": "Führt zur normalen Login-Seite. Nicht Gespeichertes geht dabei verloren."
+        }
+      ],
+      "focus": {
+        "x": 0.3674,
+        "y": 0.4179,
+        "w": 0.2653,
+        "h": 0.1604
+      }
+    },
+    {
+      "image": "/changelog/2026-12-30-pulse-erneut-anmelden/step-2.jpg",
+      "width": 1440,
+      "height": 900,
+      "alt": "PULSE mit Testdaten: derselbe Rechnungsentwurf nach dem Anmelden, der neue Projektname steht noch da, oben steht „Alle Änderungen gespeichert“",
+      "title": "Mach genau dort weiter",
+      "text": "Nach dem Anmelden bist du auf derselben Seite. Was du eingetippt hast, ist noch da, und was du zuletzt angeklickt hast, läuft von selbst weiter. Hier wurde der Entwurf fertig gespeichert.",
+      "annotations": [
+        {
+          "label": "Deine Eingabe",
+          "text": "Ist noch da."
+        },
+        {
+          "label": "Gespeichert",
+          "text": "Das Speichern lief nach dem Anmelden von selbst weiter."
+        }
+      ],
+      "focus": {
+        "x": 0.1993,
+        "y": 0.1004,
+        "w": 0.2583,
+        "h": 0.6061
+      }
+    }
+  ]
+}
